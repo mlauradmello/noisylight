@@ -7,7 +7,7 @@
 <meta name="description" content="NoisyLight: semáforo de pedestres acessível que se ouve, se toca e se vê. Projeto do Grupo 15, CESAR School.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/nl.css?v=3">
+<link rel="stylesheet" href="css/nl.css?v=4">
 <style>
 :root{--primary:var(--noite);--primary-dark:var(--asfalto);--primary-soft:#E2D6BF;--surface:var(--papel);--line:var(--linha);
 --muted:var(--tinta-2);--ink:var(--tinta);--accent:var(--sinal);--accent-ink:var(--noite);--go:var(--siga);--stop:var(--pare);--amber:var(--sinal);
@@ -57,7 +57,6 @@
 .banner figcaption{position:absolute;right:16px;bottom:12px;background:rgba(246,240,228,.9);color:var(--noite);font:600 12px var(--f-mono);padding:4px 10px;border-radius:99px}
 .mapa{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--e2)}
 .mapa a{position:relative;grid-column:span 2;display:flex;flex-direction:column;gap:10px;min-height:220px;padding:var(--e3);border-radius:var(--raio);background:var(--papel);border:1px solid var(--linha);text-decoration:none;color:var(--noite);overflow:hidden;isolation:isolate;transition:transform .25s,border-color .25s,background .25s,color .25s}
-.mapa a:nth-child(1),.mapa a:nth-child(2){grid-column:span 3}
 .mapa a::after{content:"";position:absolute;z-index:-1;right:-70px;bottom:-70px;width:200px;height:200px;border-radius:50%;
   background:radial-gradient(circle,transparent 38%,rgba(255,132,0,.16) 39%,rgba(255,132,0,.16) 41%,transparent 42%,transparent 58%,rgba(255,132,0,.1) 59%,rgba(255,132,0,.1) 61%,transparent 62%);transition:transform .5s}
 .mapa a:hover{transform:translateY(-4px);border-color:var(--noite);background:var(--noite);color:#fff}
@@ -69,7 +68,7 @@
 .mapa a:hover p{color:rgba(234,224,206,.8)}
 .mapa .ir{margin-top:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor}
 .mapa .ir svg{width:20px;height:20px}
-@media(max-width:860px){.mapa{grid-template-columns:1fr 1fr}.mapa a,.mapa a:nth-child(1),.mapa a:nth-child(2){grid-column:span 1}}
+@media(max-width:860px){.mapa{grid-template-columns:1fr 1fr}.mapa a{grid-column:span 1}}
 @media(max-width:560px){.mapa{grid-template-columns:1fr}}
 
 </style>
@@ -79,7 +78,7 @@
 <header class="nav"><div class="nav-in">
   <a class="marca" href="index.html" aria-label="NoisyLight, página inicial"><img src="img/logo.png" alt=""><span>Noisy<i>Light</i></span></a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><i></i>Menu</button>
-  <nav aria-label="Páginas do site"><ul class="menu" id="menu"><li><a href="index.html" aria-current=page><small>01</small>Início</a></li><li><a href="problema.html"><small>02</small>O Problema</a></li><li><a href="solucao.html"><small>03</small>A Solução</a></li><li><a href="desenvolvimento.html"><small>04</small>Desenvolvimento</a></li><li><a href="projeto.html"><small>05</small>O Projeto</a></li><li><a href="materiais.html"><small>06</small>Materiais</a></li></ul></nav>
+  <nav aria-label="Páginas do site"><ul class="menu" id="menu"><li><a href="index.html" aria-current=page><small>01</small>Início</a></li><li><a href="problema.html"><small>02</small>O Problema</a></li><li><a href="solucao.html"><small>03</small>A Solução</a></li><li><a href="desenvolvimento.html"><small>04</small>Desenvolvimento</a></li><li><a href="projeto.html"><small>05</small>O Projeto</a></li><li><a href="apresentacoes.html"><small>06</small>Apresentações</a></li><li><a href="materiais.html"><small>07</small>Materiais</a></li></ul></nav>
 </div></header>
 <main id="conteudo" tabindex="-1">
 
@@ -131,7 +130,8 @@
     <a class="surge" href="solucao.html"><span class="n">03</span><b>A Solução</b><p>O que o NoisyLight faz, como funciona e para quem foi pensado.</p><span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <a class="surge" href="desenvolvimento.html"><span class="n">04</span><b>Desenvolvimento</b><p>Da pesquisa ao protótipo montado: as etapas do SR1 e do SR2.</p><span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <a class="surge" href="projeto.html"><span class="n">05</span><b>O Projeto</b><p>Contexto acadêmico, objetivo, equipe e lições aprendidas.</p><span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="surge" href="materiais.html"><span class="n">06</span><b>Materiais</b><p>Quadros no Figma, apresentação, diário de bordo, Notion e código.</p><span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="surge" href="apresentacoes.html"><span class="n">06</span><b>Apresentações</b><p>Os slides do projeto: a primeira apresentação e a apresentação 3D do protótipo.</p><span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="surge" href="materiais.html"><span class="n">07</span><b>Materiais</b><p>Quadros no Figma, apresentação, diário de bordo, Notion e código.</p><span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </nav>
 </div></section>
 <nav class="wrap proxima" aria-label="Continuar navegando"><span></span><a class="dir" href="problema.html"><small>Próxima · 02 →</small><b>O Problema</b></a></nav>
@@ -139,12 +139,12 @@
 <footer class="rodape"><div class="wrap">
   <div><a class="marca" href="index.html" style="margin-bottom:16px"><img src="img/logo.png" alt=""><span>Noisy<i>Light</i></span></a>
     <p>Projeto do Grupo 15 de Projeto 1 (2026.2) da CESAR School.</p></div>
-  <div><h4>Páginas</h4><ul><li><a href="index.html">01 · Início</a></li><li><a href="problema.html">02 · O Problema</a></li><li><a href="solucao.html">03 · A Solução</a></li><li><a href="desenvolvimento.html">04 · Desenvolvimento</a></li><li><a href="projeto.html">05 · O Projeto</a></li><li><a href="materiais.html">06 · Materiais</a></li></ul></div>
-  <div><h4>Materiais</h4><ul><li><a href="materiais.html#figma">Quadros no Figma</a></li><li><a href="materiais.html">Apresentação e Notion</a></li><li><a href="https://github.com/TiagoOEmilio/Noisy-light" target="_blank" rel="noopener">Código no GitHub</a></li></ul></div>
+  <div><h4>Páginas</h4><ul><li><a href="index.html">01 · Início</a></li><li><a href="problema.html">02 · O Problema</a></li><li><a href="solucao.html">03 · A Solução</a></li><li><a href="desenvolvimento.html">04 · Desenvolvimento</a></li><li><a href="projeto.html">05 · O Projeto</a></li><li><a href="apresentacoes.html">06 · Apresentações</a></li><li><a href="materiais.html">07 · Materiais</a></li></ul></div>
+  <div><h4>Materiais</h4><ul><li><a href="materiais.html#figma">Quadros no Figma</a></li><li><a href="apresentacoes.html">Apresentações</a></li><li><a href="materiais.html">Diário de bordo e Notion</a></li><li><a href="https://github.com/TiagoOEmilio/Noisy-light" target="_blank" rel="noopener">Código no GitHub</a></li></ul></div>
   <div class="base"><span>NoisyLight · Grupo 15 · CESAR School</span><span>Ilustração do Recife: Pedro Melo</span></div>
 </div></footer>
 <div class="lbx" id="lbx" role="dialog" aria-label="Foto ampliada" tabindex="-1"><img alt=""><p></p></div>
-<script src="js/nl.js?v=3"></script>
+<script src="js/nl.js?v=4"></script>
 <script src="js/three.min.js?v=149"></script><script src="js/modelo3d.js?v=1"></script>
 </body>
 </html>

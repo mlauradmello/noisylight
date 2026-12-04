@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apresentações · NoisyLight</title>
+<meta name="description" content="As apresentações do NoisyLight: a primeira, no Canva, e a apresentação 3D do protótipo físico.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nl.css?v=4">
+<style>
+:root{--primary:var(--noite);--primary-dark:var(--asfalto);--primary-soft:#E2D6BF;--surface:var(--papel);--line:var(--linha);
+--muted:var(--tinta-2);--ink:var(--tinta);--accent:var(--sinal);--accent-ink:var(--noite);--go:var(--siga);--stop:var(--pare);--amber:var(--sinal);
+--font-title:var(--f-tit);--font-body:var(--f-txt);--font-mono:var(--f-mono);--tinta-l:var(--sinal-txt);--bg:var(--calcada)}
+
+.ap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:var(--e5);align-items:center}
+.ap+.ap{margin-top:var(--e6)}
+.ap .n{font:600 13px var(--f-mono);letter-spacing:.14em;color:var(--sinal-txt);display:block;margin-bottom:10px}
+.ap h2{font-size:clamp(30px,3.8vw,44px);margin:12px 0 var(--e2)}
+.ap .etapas3d{list-style:none;margin:var(--e2) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ap .etapas3d li{font:600 13px var(--f-tit);padding:6px 12px;border-radius:99px;background:var(--papel);border:1px solid var(--linha);color:var(--noite)}
+.ap .etapas3d li span{font-family:var(--f-mono);color:var(--sinal-txt);margin-right:6px}
+.tela{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--noite);border:1px solid var(--linha);box-shadow:0 24px 60px rgba(19,36,74,.2)}
+.tela img,.tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.tela .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(12,24,51,0),rgba(12,24,51,.55));border:0;cursor:pointer}
+.tela .play span{display:inline-flex;align-items:center;gap:10px;background:var(--sinal);color:var(--noite);font:700 16px var(--f-tit);padding:14px 22px;border-radius:99px;box-shadow:0 0 0 10px rgba(255,132,0,.22);transition:transform .2s}
+.tela .play:hover span{transform:scale(1.05)}
+.tela.canva{display:grid;place-items:center;background:var(--noite);isolation:isolate}
+.tela.canva::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--pontos-escuro);background-size:24px 24px}
+.tela.canva .slide{width:62%;aspect-ratio:16/9;border-radius:12px;background:var(--calcada);display:grid;place-items:center;gap:6px;padding:18px;text-align:center;box-shadow:16px 16px 0 rgba(255,132,0,.85)}
+.tela.canva .slide img{position:static;width:58px;height:58px}
+.tela.canva .slide b{font:800 clamp(18px,2.4vw,28px) var(--f-tit);color:var(--noite)}
+.dica-ap{margin-top:12px;font-size:14px;color:var(--tinta-2)}
+.dica-ap kbd{font:600 12px var(--f-mono);border:1px solid var(--linha);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--papel)}
+@media(max-width:860px){.ap{grid-template-columns:1fr;gap:var(--e3)}}
+.tela.canva{text-decoration:none}
+
+</style>
+</head>
+<body data-p="apresentacoes">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav"><div class="nav-in">
+  <a class="marca" href="index.html" aria-label="NoisyLight, página inicial"><img src="img/logo.png" alt=""><span>Noisy<i>Light</i></span></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><i></i>Menu</button>
+  <nav aria-label="Páginas do site"><ul class="menu" id="menu"><li><a href="index.html"><small>01</small>Início</a></li><li><a href="problema.html"><small>02</small>O Problema</a></li><li><a href="solucao.html"><small>03</small>A Solução</a></li><li><a href="desenvolvimento.html"><small>04</small>Desenvolvimento</a></li><li><a href="projeto.html"><small>05</small>O Projeto</a></li><li><a href="apresentacoes.html" aria-current=page><small>06</small>Apresentações</a></li><li><a href="materiais.html"><small>07</small>Materiais</a></li></ul></nav>
+</div></header>
+<main id="conteudo" tabindex="-1">
+<header class="capa"><div class="wrap"><svg class="aneis" viewBox="0 0 760 760" aria-hidden="true"><circle cx="380" cy="380" r="70"/><circle cx="380" cy="380" r="140"/><circle cx="380" cy="380" r="215"/><circle cx="380" cy="380" r="290"/><circle cx="380" cy="380" r="365"/><circle class="pulso" cx="380" cy="380" r="365"/></svg>
+  <span class="num" aria-hidden="true">06 / 07</span>
+  <p class="olho">Apresentações</p><h1>Os <em>slides</em> do projeto</h1>
+  <p class="lead">As duas apresentações do NoisyLight: a primeira, feita no Canva, e a apresentação interativa em 3D do protótipo físico, que ainda está em construção.</p>
+</div><div class="zebra" aria-hidden="true"></div></header>
+<section class="secao" aria-label="Apresentações"><div class="wrap">
+  <article class="ap surge">
+    <div><span class="n">01 · Primeira apresentação</span><span class="tag claro">Canva</span>
+      <h2>Primeira apresentação</h2>
+      <p class="lead">Slides da apresentação do projeto.</p>
+      <div class="row"><a class="btn" href="https://canva.link/6mcspez633246b5" target="_blank" rel="noopener">Abrir no Canva<span class="sr"> (abre em nova aba)</span></a></div></div>
+    <a class="tela canva" href="https://canva.link/6mcspez633246b5" target="_blank" rel="noopener" aria-label="Abrir a primeira apresentação no Canva (nova aba)">
+      <span class="slide"><img src="img/logo.png" alt=""><b>NoisyLight</b></span></a>
+  </article>
+
+  <article class="ap inv surge">
+    <div><span class="n">02 · Apresentação do protótipo</span><span class="tag futuro">Em construção</span>
+      <h2>Apresentação 3D do protótipo</h2>
+      <p class="lead">Uma apresentação interativa que mostra o protótipo físico em 3D e separa o que já foi construído do que ainda está previsto.</p>
+      <ol class="etapas3d" aria-label="Etapas da apresentação"><li><span>01</span>Apresentação</li><li><span>02</span>Estrutura</li><li><span>03</span>Funcionalidades</li><li><span>04</span>Interior</li><li><span>05</span>Circuito</li><li><span>06</span>Funcionamento</li></ol>
+      <div class="row"><a class="btn sinal" href="apresentacao-3d/" target="_blank" rel="noopener">Abrir em tela cheia<span class="sr"> (abre em nova aba)</span></a></div>
+      <p class="dica-ap">Use <kbd>←</kbd> <kbd>→</kbd> ou o botão Próximo para avançar. <kbd>F</kbd> deixa em tela cheia.</p></div>
+    <div class="tela" id="tela3d">
+      <img src="img/apresentacao-3d-capa.jpg" alt="Primeiro slide da apresentação 3D: o logo e o nome NoisyLight ao lado do modelo do semáforo">
+      <button class="play" type="button" id="carrega3d"><span>▶ Ver a apresentação aqui</span></button>
+    </div>
+  </article>
+</div></section>
+<nav class="wrap proxima" aria-label="Continuar navegando"><a href="projeto.html"><small>← 05 · Anterior</small><b>O Projeto</b></a><a class="dir" href="materiais.html"><small>Próxima · 07 →</small><b>Materiais</b></a></nav>
+</main>
+<footer class="rodape"><div class="wrap">
+  <div><a class="marca" href="index.html" style="margin-bottom:16px"><img src="img/logo.png" alt=""><span>Noisy<i>Light</i></span></a>
+    <p>Projeto do Grupo 15 de Projeto 1 (2026.2) da CESAR School.</p></div>
+  <div><h4>Páginas</h4><ul><li><a href="index.html">01 · Início</a></li><li><a href="problema.html">02 · O Problema</a></li><li><a href="solucao.html">03 · A Solução</a></li><li><a href="desenvolvimento.html">04 · Desenvolvimento</a></li><li><a href="projeto.html">05 · O Projeto</a></li><li><a href="apresentacoes.html">06 · Apresentações</a></li><li><a href="materiais.html">07 · Materiais</a></li></ul></div>
+  <div><h4>Materiais</h4><ul><li><a href="materiais.html#figma">Quadros no Figma</a></li><li><a href="apresentacoes.html">Apresentações</a></li><li><a href="materiais.html">Diário de bordo e Notion</a></li><li><a href="https://github.com/TiagoOEmilio/Noisy-light" target="_blank" rel="noopener">Código no GitHub</a></li></ul></div>
+  <div class="base"><span>NoisyLight · Grupo 15 · CESAR School</span><span>Ilustração do Recife: Pedro Melo</span></div>
+</div></footer>
+<div class="lbx" id="lbx" role="dialog" aria-label="Foto ampliada" tabindex="-1"><img alt=""><p></p></div>
+<script src="js/nl.js?v=4"></script>
+<script>
+(function(){var b=document.getElementById('carrega3d');if(!b)return;b.addEventListener('click',function(){
+var t=document.getElementById('tela3d'),f=document.createElement('iframe');f.src='apresentacao-3d/';f.title='Apresentação 3D do protótipo NoisyLight';
+f.setAttribute('allow','fullscreen');f.setAttribute('allowfullscreen','');t.innerHTML='';t.appendChild(f);f.focus();});})();
+</script>
+</body>
+</html>
