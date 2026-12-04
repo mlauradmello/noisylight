@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoisyLight · Status Report 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-title:"Lexend",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Atkinson Hyperlegible Next",Arial,sans-serif;
+  --font-mono:"Atkinson Hyperlegible Mono",ui-monospace,monospace;
+  --bg:#EAE0CE;--surface:#F6F0E4;--ink:#1B1B2F;--muted:#5A5648;--line:#D4C8B0;
+  --primary:#13244A;--primary-dark:#0C1833;--primary-soft:#E2D6BF;
+  --accent:#FF8400;--accent-ink:#13244A;--go:#2E9E62;--stop:#D64533;--amber:#FF8400;
+  --ambar:#E8AC4F;--tinta-l:#9A4705;--topo:80px;
+}
+
+/* =====================================================
+   PERSONALIZE AQUI: cores e fontes da página
+   Troque os códigos abaixo pelas cores do seu site.
+   ===================================================== */
+
+
+*{box-sizing:border-box}
+/* sem rolagem interna: quem rola é só a página do Google Sites */
+html,body{height:auto;margin:0}
+body{font-family:var(--font-body);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-title);line-height:1.2;margin:0}
+p{margin:0 0 12px}
+a{color:var(--primary)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+
+.app{position:relative;scroll-margin-top:var(--topo)}
+
+/* ---------- Barra superior ---------- */
+.top{position:relative;background:var(--primary);color:#fff;z-index:5}
+.brandrow{display:flex;align-items:center;gap:12px;padding:14px 22px}
+.brandrow strong{font-family:var(--font-title);font-size:18px;font-weight:600}
+.crumb{color:rgba(255,255,255,.7);font-size:14px}
+
+/* ---------- Índice vertical orgânico (lado direito) ---------- */
+.side{
+  position:absolute;top:0;right:10px;z-index:30;
+  display:flex;flex-direction:column;gap:7px;
+  padding:16px 9px;
+  background:rgba(21,37,90,.94);
+  border-radius:34px 28px 36px 26px / 42px 34px 46px 30px;
+  box-shadow:0 10px 26px rgba(13,26,68,.32);
+  transform-origin:top right;
+  transition:transform .35s cubic-bezier(.3,.7,.2,1);
+  will-change:transform;
+}
+.side button{
+  --dx:0px;
+  position:relative;flex:none;width:40px;height:40px;border:0;padding:0;
+  display:grid;place-items:center;font-size:19px;line-height:1;color:#fff;
+  background:rgba(255,255,255,.14);
+  border-radius:46% 54% 50% 50% / 54% 46% 54% 46%;
+  transform:translateX(var(--dx));
+  transition:transform .25s cubic-bezier(.3,1.3,.5,1),background .2s,border-radius .4s,box-shadow .2s;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.side button:nth-child(even){border-radius:54% 46% 48% 52% / 48% 54% 46% 52%}
+.side button:hover,.side button:focus-visible{
+  background:rgba(255,255,255,.3);
+  transform:translateX(calc(var(--dx) - 4px)) scale(1.12);
+  border-radius:50%;
+}
+.side button.on{
+  background:var(--accent);color:var(--accent-ink);
+  box-shadow:0 0 0 3px rgba(255,255,255,.85);
+  transform:translateX(calc(var(--dx) - 3px)) scale(1.1);
+}
+.side .lb{
+  position:absolute;right:calc(100% + 12px);top:50%;
+  transform:translateY(-50%) translateX(8px);
+  background:var(--surface);color:var(--primary);
+  border:1px solid var(--line);border-radius:99px;padding:5px 13px;
+  font-family:var(--font-title);font-weight:600;font-size:13.5px;line-height:1.3;
+  white-space:nowrap;opacity:0;pointer-events:none;
+  box-shadow:0 4px 12px rgba(13,26,68,.18);
+  transition:opacity .18s,transform .18s;
+}
+.side button:hover .lb,.side button:focus-visible .lb{opacity:1;transform:translateY(-50%)}
+
+/* ---------- Conteúdo ---------- */
+.scroller{position:relative;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+/* espaço à direita para o índice não cobrir o texto em telas estreitas */
+@media(max-width:1040px){.wrap{padding-right:68px}}
+@media(max-width:520px){.wrap{padding-right:58px}.side{right:6px;padding:14px 7px}.side button{width:36px;height:36px;font-size:17px}}
+.hero{background:var(--primary);padding:30px 0 36px}
+.hero h1{font-size:clamp(32px,5.4vw,52px);font-weight:700;color:var(--accent);padding-bottom:18px;border-bottom:5px solid #fff}
+.hero p{max-width:60ch;color:rgba(255,255,255,.88);font-size:17px;margin:16px 0 0}
+
+section.chapter{padding:40px 0 32px;border-top:1px solid var(--line);scroll-margin-top:calc(12px + var(--topo))}
+section.chapter:first-of-type{border-top:0}
+.chapter h2{font-size:clamp(24px,3.6vw,32px);font-weight:600;color:var(--primary);margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.chapter h2 .em{font-size:1.15em}
+.chapter h3{font-size:19px;font-weight:700;margin:24px 0 10px}
+.lead{max-width:68ch}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+
+/* ---------- Botões ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;background:var(--primary);color:#fff;text-decoration:none;border:2px solid var(--primary);border-radius:99px;padding:10px 20px;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 3px 0 var(--primary-dark);transition:background .2s,border-color .2s,color .2s,transform .15s,box-shadow .15s}
+a.btn::after{content:"↗";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18);font-size:14px;transition:transform .2s,background .2s}
+.btn:hover,.btn:focus-visible{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:translateY(-3px);box-shadow:0 7px 0 rgba(0,0,0,.14)}
+a.btn:hover::after{transform:translate(2px,-2px) scale(1.08);background:rgba(43,23,0,.14)}
+.btn:active{transform:translateY(0);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn.ghost{background:var(--primary-soft);border-color:var(--primary-soft);color:var(--primary);box-shadow:none}
+.btn.ghost:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:22px}
+
+/* Acordeão */
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;transition:border-color .2s}
+details.acc summary{list-style:none;padding:14px 18px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font-size:22px;line-height:1;color:var(--primary);transition:transform .2s}
+details.acc[open] summary::after{transform:rotate(45deg)}
+details.acc[open],details.acc:hover{border-color:var(--primary)}
+details.acc .body{padding:0 18px 16px;color:var(--muted)}
+
+/* Abas */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 15px;font-weight:600;font-size:14.5px;transition:all .15s}
+.tabs button:hover{border-color:var(--primary)}
+.tabs button[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.panel[hidden]{display:none}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin-bottom:6px}
+
+/* Linha do tempo (4 pontos) */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0 16px}
+.tl::before{content:"";position:absolute;left:12.5%;right:12.5%;top:19px;height:4px;background:var(--line);border-radius:4px}
+.tl .fill{position:absolute;left:12.5%;top:19px;height:4px;background:var(--primary);border-radius:4px;width:0;transition:width .4s}
+.tl button{position:relative;background:none;border:0;text-align:center;padding:0 4px}
+.tl .dot{width:42px;height:42px;margin:0 auto 8px;border-radius:50%;background:var(--surface);border:3px solid var(--line);display:grid;place-items:center;font-size:19px;transition:all .25s}
+.tl button:hover .dot{border-color:var(--accent)}
+.tl button[aria-selected="true"] .dot{border-color:var(--primary);background:var(--primary-soft);transform:scale(1.12)}
+.tl button.past .dot{border-color:var(--primary)}
+.tl b{display:block;font-family:var(--font-title);font-size:14.5px}
+.tl small{color:var(--muted);font-size:13.5px}
+@media(max-width:520px){.tl b{font-size:12.5px}.tl small{font-size:12px}.tl .dot{width:36px;height:36px;font-size:16px}.tl::before,.tl .fill{top:16px}}
+.usos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.usos li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.usos li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:13px;font-weight:700}
+
+/* Cartas viráveis */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.flip{perspective:1000px;height:210px;cursor:pointer;border-radius:16px;outline-offset:4px}
+.flip .in{position:relative;display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;border-radius:16px;padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.flip .f{background:var(--surface);border:1px solid var(--line);justify-content:space-between;transform:rotateY(0deg);transition:border-color .2s,box-shadow .2s}
+.flip:hover .f{border-color:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.flip .b{background:var(--primary);color:#fff;transform:rotateY(180deg);justify-content:center;gap:8px}
+.flip .big{font-size:38px;line-height:1}
+.flip .ttl{font-family:var(--font-title);font-weight:700;font-size:17px;line-height:1.25}
+.flip .tap{font-size:13px;color:var(--muted)}
+.flip .b .ttl{font-size:16px;color:var(--accent)}
+.flip .b p{margin:0;font-size:15px;line-height:1.5}
+.hint{color:var(--muted);font-size:14px}
+
+/* Método 635 */
+.m635{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;background:var(--primary-soft);border-radius:99px;padding:4px;margin-bottom:16px}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:background .2s,color .2s}
+.seg button:hover{background:rgba(255,255,255,.7)}
+.seg button[aria-pressed="true"]{background:var(--primary);color:#fff}
+.nums{display:flex;gap:26px;flex-wrap:wrap}
+.nums div{text-align:center}
+.nums .n{font-family:var(--font-title);font-size:60px;font-weight:800;line-height:1;color:var(--primary);transition:transform .25s}
+.nums .n.pop{transform:scale(1.18)}
+.nums .l{display:block;color:var(--muted);font-size:14px}
+.ppl{display:flex;flex-wrap:wrap;gap:8px;max-width:260px}
+.ppl span{width:44px;height:44px;border-radius:50%;background:var(--primary-soft);display:grid;place-items:center;font-size:22px;animation:popIn .3s both}
+@keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Matriz */
+.matrix{display:grid;grid-template-columns:28px 1fr;gap:6px;margin-top:8px}
+.ylab{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;color:var(--muted);font-weight:700;font-size:13.5px}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quad{min-height:120px;border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;transition:background .2s,border-color .2s,transform .15s}
+.quad:hover{border-color:var(--accent);transform:translateY(-2px)}
+.quad[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft)}
+.quad b{font-family:var(--font-title);font-size:16px}
+.quad small{color:var(--muted)}
+.xlab{grid-column:2;text-align:center;color:var(--muted);font-weight:700;font-size:13.5px}
+.qdetail{margin-top:14px;min-height:60px}
+
+/* Simulador da travessia */
+.sim{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+@media(max-width:680px){.sim{grid-template-columns:1fr;justify-items:center}}
+.post{background:var(--ink);border-radius:20px;padding:16px 18px;width:150px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.led{width:84px;height:84px;border-radius:14px;background:#1c2842;display:grid;place-items:center;transition:box-shadow .3s,background .3s}
+.led svg{width:58px;height:58px;opacity:.18;transition:opacity .3s}
+.led.stop.on{background:#3a1614;box-shadow:0 0 26px 4px rgba(216,67,59,.65)}
+.led.stop.on svg{opacity:1}
+.led.go.on{background:#0f2f24;box-shadow:0 0 26px 4px rgba(23,165,107,.65)}
+.led.go.on svg{opacity:1}
+.count{color:#fff;font-family:var(--font-title);font-size:20px;height:26px}
+.press{width:74px;height:74px;border-radius:50%;border:5px solid #56637f;background:var(--amber);font-size:26px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2);transition:transform .1s}
+.press:active{transform:scale(.94)}
+.press:disabled{opacity:.55;cursor:default}
+.press.buzz{animation:buzz .12s linear infinite}
+@keyframes buzz{0%{transform:translateX(-2px)}50%{transform:translateX(2px)}100%{transform:translateX(-2px)}}
+.simside{width:100%}
+.msg{font-family:var(--font-title);font-size:24px;font-weight:700;min-height:34px;margin-bottom:4px}
+.msg.go{color:var(--go)}.msg.stop{color:var(--stop)}
+.ctrl{display:grid;gap:14px;margin-top:14px}
+.ctrl label{display:block;font-weight:600;font-size:14.5px}
+.ctrl input[type=range]{width:100%;accent-color:var(--primary)}
+.meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.meter b{display:block;height:100%;width:50%;background:var(--primary);transition:width .2s}
+.log{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.log li{padding:4px 0;border-bottom:1px solid var(--line)}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14.5px}
+.check input{accent-color:var(--primary);width:18px;height:18px}
+
+/* Passos */
+.steps{display:grid;gap:10px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-family:var(--font-title);font-weight:700;font-size:14px}
+
+.crit{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.crit span{background:var(--primary-soft);color:var(--primary);border-radius:99px;padding:5px 13px;font-weight:700;font-size:14px}
+/* sem rolagem interna também na caixa do prompt */
+pre.prompt{white-space:pre-wrap;font-family:var(--font-body);font-size:14.5px;background:#FBF7EE;border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
+
+/* Refinamento */
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px;align-items:start}
+.feat{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,background .2s,transform .15s}
+.feat:hover{border-color:var(--accent);transform:translateY(-2px)}
+.feat[aria-expanded="true"]{border-color:var(--primary);background:var(--primary-soft)}
+.feat .h{display:flex;gap:10px;align-items:center;font-weight:700}
+.feat .h::after{content:"+";margin-left:auto;font-size:20px;color:var(--primary);transition:transform .2s}
+.feat[aria-expanded="true"] .h::after{transform:rotate(45deg)}
+.feat .d{display:none;margin-top:8px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.feat[aria-expanded="true"] .d{display:block}
+
+.chapter h2.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,35%{background:rgba(232,135,58,.35);box-shadow:0 0 0 10px rgba(232,135,58,.35);border-radius:10px}100%{background:transparent;box-shadow:0 0 0 10px transparent}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+
+/* ---------- Sinal Claro ---------- */
+body{font-size:16.5px}
+.top{background:var(--primary-dark)}
+.brandrow{max-width:900px;margin:0 auto;padding:14px 20px}
+.brandrow strong{font-weight:700;letter-spacing:-.01em}
+.brandrow strong i{font-style:normal;color:var(--accent)}
+.crumb{font:600 12px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ambar)}
+.hero{position:relative;overflow:hidden;padding:34px 0 60px}
+.hero .olho{font:600 13px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.hero h1{color:#EAE0CE;border-bottom:0;padding-bottom:0;font-weight:800;letter-spacing:-.025em}
+.hero p{color:rgba(234,224,206,.86)}
+.hero .olho+h1+p{margin-top:16px}
+.zebra{position:absolute;left:0;right:0;bottom:18px;height:10px;background:repeating-linear-gradient(90deg,rgba(234,224,206,.85) 0 34px,transparent 34px 58px)}
+.hero.so-titulo{padding-bottom:58px}
+.chapter h2{font-weight:700;letter-spacing:-.015em}
+.chapter h3{font-family:var(--font-title);font-weight:600;color:var(--primary)}
+.card{border-radius:18px}
+.hint{font-size:14.5px}
+.side{background:rgba(19,36,74,.95)}
+.side .lb{font-family:var(--font-title)}
+.press{background:#fff;border-color:#DCE3F2}
+pre.prompt{background:#FBF7EE}
+details.acc summary{font-family:var(--font-title);font-weight:600;color:var(--primary)}
+.tabs button{font-family:var(--font-title);font-weight:600}
+body.sem-indice .wrap{padding-right:20px}
+.flips{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.olhinho{font:600 12px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-l);margin:0 0 8px}
+
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top" id="topbar"><div class="brandrow"><strong>Noisy<i>Light</i></strong><span class="crumb">Status Report 1</span></div></header>
+  <main class="scroller" id="scroller">
+
+    <div class="hero"><div class="wrap"><p class="olho">NoisyLight · Grupo 15</p><h1>📋 Status Report 1</h1><p>Do levantamento de dados até a ideia que vai virar protótipo. Use o índice no lado direito para ir direto a cada etapa e explore os exemplos interativos ao longo da página.</p></div><div class="zebra" aria-hidden="true"></div></div>
+    <div class="wrap">
+
+
+      <!-- 1. DESK RESEARCH -->
+      <section class="chapter" id="desk" data-emoji="💻" data-label="Desk Research">
+        <h2><span class="em">💻</span>Desk Research</h2>
+        <p class="lead">A Desk Research, também conhecida como pesquisa secundária, coleta e analisa dados que já existem, em vez de gerar dados novos por entrevistas ou experimentos. Ela usa fontes como livros, artigos, relatórios, bancos de dados e a internet para reunir informações sobre um tema.</p>
+        <h3>Importância da Desk Research</h3>
+        <details class="acc"><summary>Base para pesquisas futuras</summary><div class="body">Ajuda a identificar lacunas de conhecimento e direcionar pesquisas primárias.</div></details>
+        <details class="acc"><summary>Entendimento do contexto</summary><div class="body">Permite conhecer o cenário atual de um tema e suas principais tendências.</div></details>
+        <details class="acc"><summary>Validação de informações</summary><div class="body">Pode ser usada para confirmar ou refutar dados obtidos em outras pesquisas.</div></details>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/S7IpwcTpGrtbXx2uACrJDu/Template-Desk-Research--Grupo-15-?node-id=0-1&t=XAmPUvHaXbpoKHM5-1">Nossa Desk Research no Figma</a></div>
+      </section>
+
+      <!-- 2. MÁQUINA DO TEMPO -->
+      <section class="chapter" id="tempo" data-emoji="🕰️" data-label="Máquina do Tempo">
+        <h2><span class="em">🕰️</span>Máquina do Tempo</h2>
+        <p class="lead">A Máquina do Tempo apresenta uma narrativa temporal sobre um tema. Ela ajuda a entender de onde viemos, onde estamos e para onde queremos ir. A equipe constrói uma linha do tempo que favorece empatia, reflexão sistêmica e alinhamento de visão.</p>
+
+        <div class="card" style="margin-top:16px">
+          <div class="tl" id="tl" role="tablist" aria-label="Momentos da Máquina do Tempo">
+            <span class="fill" id="tlFill"></span>
+            <button role="tab" aria-selected="true" data-i="0"><span class="dot">🚩</span><b>Ponto de partida</b><small>O tema</small></button>
+            <button role="tab" aria-selected="false" data-i="1"><span class="dot">⏪</span><b>Passado</b><small>Contexto</small></button>
+            <button role="tab" aria-selected="false" data-i="2"><span class="dot">📍</span><b>Presente</b><small>Problema</small></button>
+            <button role="tab" aria-selected="false" data-i="3"><span class="dot">⏩</span><b>Futuro</b><small>Visão</small></button>
+          </div>
+          <p id="tlText" style="margin:0;min-height:52px"></p>
+        </div>
+
+        <h3>É uma ferramenta útil para</h3>
+        <ul class="usos">
+          <li>Contextualizar o problema em diferentes tempos</li>
+          <li>Explorar problemas amplos ou mal definidos</li>
+          <li>Gerar visão compartilhada de futuro</li>
+          <li>Explorar insights de usuários de forma sistêmica</li>
+          <li>Contextos ricos em experiência humana</li>
+          <li>Início de projeto (descoberta)</li>
+        </ul>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/MA9gsu4PcatRt36EYV1vEZ/M%C3%A1quina-do-Tempo--Grupo-15-?node-id=0-1&t=Nuetdqt2oWS4vnqd-1">Nossa Máquina do Tempo no Figma</a></div>
+      </section>
+
+      <!-- 3. CANVAS -->
+      <section class="chapter" id="canvas" data-emoji="🗂️" data-label="Canvas do Problema">
+        <h2><span class="em">🗂️</span>Canvas do Problema</h2>
+        <p class="lead">O Canvas do Problema Cabeludo é uma ferramenta visual para organizar e compreender um problema real antes de pensar na solução. A equipe amplia a compreensão do problema considerando diferentes perspectivas e necessidades, valida se ele é relevante e direciona uma proposta que gere valor para o público-alvo.</p>
+        <p class="hint">Clique nas cartas para virar.</p>
+        <div class="flips">
+          <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Quem é afetado">
+            <div class="in">
+              <div class="f"><span class="big">👥</span><div><div class="ttl">Quem é afetado</div><div class="tap">Clique para virar</div></div></div>
+              <div class="b"><div class="ttl">Quem é afetado</div><p>Identifica as pessoas que sentem o problema no dia a dia.</p></div>
+            </div>
+          </div>
+          <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Principais desafios">
+            <div class="in">
+              <div class="f"><span class="big">🧗</span><div><div class="ttl">Principais desafios</div><div class="tap">Clique para virar</div></div></div>
+              <div class="b"><div class="ttl">Principais desafios</div><p>Mapeia o que dificulta a vida de quem enfrenta o problema.</p></div>
+            </div>
+          </div>
+          <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Gambiarras">
+            <div class="in">
+              <div class="f"><span class="big">🩹</span><div><div class="ttl">Gambiarras</div><div class="tap">Clique para virar</div></div></div>
+              <div class="b"><div class="ttl">Gambiarras</div><p>Registra as estratégias improvisadas que as pessoas já usam para se virar.</p></div>
+            </div>
+          </div>
+          <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Oportunidades">
+            <div class="in">
+              <div class="f"><span class="big">🌱</span><div><div class="ttl">Oportunidades</div><div class="tap">Clique para virar</div></div></div>
+              <div class="b"><div class="ttl">Oportunidades</div><p>Aponta caminhos de solução que surgem a partir do problema.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/RCYgGcX1OIskHzDBSyJlQX/Canvas-do-Problema-Cabeludo--Grupo-15-?node-id=0-1&t=XPV1qqg0Cda6DIpx-1">Nosso Canvas do Problema no Figma</a></div>
+      </section>
+
+      <!-- 4. MÉTODO 635 -->
+      <section class="chapter" id="m635" data-emoji="💡" data-label="Método 635">
+        <h2><span class="em">💡</span>Método 635</h2>
+        <p class="lead">O Método 635 é uma técnica de Brainwriting para gerar muitas ideias em pouco tempo, evitando que as vozes mais "altas" do grupo dominem a conversa, algo comum no Brainstorming tradicional. O nome é um código: 6 pessoas, 3 ideias, 5 minutos. O método continua funcionando com grupos maiores, e no nosso caso foram 7 pessoas, 3 ideias e 5 minutos.</p>
+        <div class="m635 card" style="margin-top:16px">
+          <div>
+            <div class="seg" role="group" aria-label="Versão do método">
+              <button id="segOrig" aria-pressed="false">Método original</button>
+              <button id="segOurs" aria-pressed="true">Nossa versão</button>
+            </div>
+            <div class="nums">
+              <div><div class="n" id="nP">7</div><span class="l">pessoas</span></div>
+              <div><div class="n">3</div><span class="l">ideias</span></div>
+              <div><div class="n">5</div><span class="l">minutos</span></div>
+            </div>
+          </div>
+          <div class="ppl" id="ppl" aria-hidden="true"></div>
+        </div>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/A8waM0lKYR9iTLCsMCuZ31/M%C3%A9todo-365--Grupo-15-?node-id=0-1&t=jTaNWVd9j8N4Uz81-1">Nosso Método 635 no Figma</a></div>
+      </section>
+
+      <!-- 5. MATRIZ -->
+      <section class="chapter" id="matriz" data-emoji="📈" data-label="Matriz de priorização">
+        <h2><span class="em">📈</span>Matriz de priorização</h2>
+        <p class="lead">Depois de gerar dezenas de ideias, percebemos que não dá para abraçar o mundo. Elaboramos a Matriz de Priorização (Valor vs. Esforço), que dá racionalidade à escolha e separa o que é "sonho" do que é "entregável".</p>
+        <p class="hint">Clique em um quadrante para entender como ler a matriz.</p>
+
+        <div class="matrix">
+          <div class="ylab">Valor (baixo → alto)</div>
+          <div class="board" id="board">
+            <button class="quad" data-q="0" aria-pressed="false"><b>Entregável</b><small>alto valor, baixo esforço</small></button>
+            <button class="quad" data-q="1" aria-pressed="false"><b>Grande aposta</b><small>alto valor, alto esforço</small></button>
+            <button class="quad" data-q="2" aria-pressed="false"><b>Extra</b><small>baixo valor, baixo esforço</small></button>
+            <button class="quad" data-q="3" aria-pressed="false"><b>Sonho</b><small>baixo valor, alto esforço</small></button>
+          </div>
+          <div></div>
+          <div class="xlab">Esforço (baixo → alto)</div>
+        </div>
+        <div class="card qdetail" id="qdetail" aria-live="polite">Cada quadrante mostra o quanto uma ideia entrega de valor em relação ao esforço necessário para realizá-la.</div>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/dfdoMRPCSP4g6FO6eouGfs/Matriz-de-prioriza%C3%A7%C3%A3o-do-m%C3%A9todo-635--Grupo-15-?node-id=0-1&t=181xHhN5XIAEedMk-1">Nossa Matriz no Figma</a></div>
+      </section>
+
+      <!-- 6. DON'T BUILD THIS -->
+      <section class="chapter" id="dbt" data-emoji="🤖" data-label="Don’t Build This">
+        <h2><span class="em">🤖</span>Don’t Build This (Validação)</h2>
+        <p class="lead">Depois de uma semana gerando e priorizando ideias, descobrimos se o que planejamos sobrevive ao mundo real. Validamos em três tópicos, para evitar custos mais altos no fim do projeto, usando uma plataforma de análise crítica com Inteligência Artificial que encontra furos e problemas de mercado que não enxergamos.</p>
+
+        <div class="tabs" role="tablist" data-tabs="pilares">
+          <button role="tab" aria-selected="true" data-p="p1">Viabilidade técnica</button>
+          <button role="tab" aria-selected="false" data-p="p2">Viabilidade de negócio</button>
+          <button role="tab" aria-selected="false" data-p="p3">Desejabilidade</button>
+        </div>
+        <div class="card">
+          <div class="panel" id="p1">Dá para construir? Avalia se a tecnologia e os recursos disponíveis sustentam a ideia.</div>
+          <div class="panel" id="p2" hidden>Se sustenta? Avalia se existe um modelo viável para o cliente e para o projeto.</div>
+          <div class="panel" id="p3" hidden>As pessoas querem? Avalia se a solução responde a uma necessidade real do público.</div>
+        </div>
+
+        <h3>Como foi o processo</h3>
+        <ol class="steps">
+          <li>Cada integrante pegou a ideia central do projeto.</li>
+          <li>Cada um validou a ideia na IA.</li>
+          <li>Analisamos o prompt e a ideia de quem obteve o maior score e definimos como a ideia principal do projeto.</li>
+        </ol>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/Kk1CAwM17OUuGD5zy8Kbi0/Don-t-Build-This?node-id=0-1&t=lZrDO7UFh3V6LkHz-1">Don't Build This no Figma</a></div>
+
+        <h3>🚦 Travessia Inteligente Inclusiva Recife (TII Recife)</h3>
+        <div class="tabs" role="tablist" data-tabs="tii">
+          <button role="tab" aria-selected="true" data-p="t1">Contexto</button>
+          <button role="tab" aria-selected="false" data-p="t2">Problema</button>
+          <button role="tab" aria-selected="false" data-p="t3">Solução</button>
+          <button role="tab" aria-selected="false" data-p="t4">Funcionalidades</button>
+          <button role="tab" aria-selected="false" data-p="t5">Protótipo</button>
+          <button role="tab" aria-selected="false" data-p="t6">Evoluções</button>
+          <button role="tab" aria-selected="false" data-p="t7">Implantação</button>
+          <button role="tab" aria-selected="false" data-p="t8">Público e objetivo</button>
+        </div>
+        <div class="card panelbox">
+          <div class="panel" id="t1">Projeto acadêmico de inovação pública para a Prefeitura do Recife.</div>
+          <div class="panel" id="t2" hidden>Pessoas cegas e com baixa visão podem ter dificuldade para identificar o momento seguro de atravessar ruas e avenidas, principalmente em cruzamentos movimentados, durante a noite, em dias chuvosos ou sob forte incidência solar.</div>
+          <div class="panel" id="t3" hidden>Adaptar os semáforos inteligentes do Recife para oferecer comunicação sonora, tátil e visual.</div>
+          <div class="panel" id="t4" hidden><ul>
+            <li>Voz com identidade recifense para mensagens como "Aguarde", "Pode atravessar" e avisos sobre o tempo restante, sob demanda conforme o contexto.</li>
+            <li>Botão tátil acessível, localizado com auxílio de piso tátil.</li>
+            <li>Vibração no botão para transmitir informações de forma tátil.</li>
+            <li>Símbolos luminosos em LED: um pedestre andando (pode atravessar) e uma mão (deve parar).</li>
+            <li>LEDs de alta visibilidade para melhorar a percepção do sinal por pessoas com baixa visão.</li>
+            <li>Sensor de ruído para ajustar o volume das mensagens sonoras ao ambiente.</li></ul></div>
+          <div class="panel" id="t5" hidden>O protótipo será obrigatoriamente desenvolvido com Arduino Uno e deve demonstrar os principais recursos: semáforo, LEDs, botão, vibração, áudio, sensor de ruído e registro de acionamentos.</div>
+          <div class="panel" id="t6" hidden><ul>
+            <li>Autodiagnóstico dos equipamentos.</li>
+            <li>Coleta e análise de dados de utilização.</li>
+            <li>Indicador de confiabilidade dos equipamentos.</li>
+            <li>Plataforma de gestão urbana para a Prefeitura.</li></ul></div>
+          <div class="panel" id="t7" hidden>Começar com projetos-piloto em locais de grande circulação e relevância social, como hospitais, terminais integrados e escolas, e depois expandir para outros cruzamentos.</div>
+          <div class="panel" id="t8" hidden><p><b>Público-alvo:</b> pessoas cegas, pessoas com baixa visão e outros pedestres que possam se beneficiar de travessias mais acessíveis.</p><p style="margin:0"><b>Objetivo:</b> aumentar a autonomia, segurança e inclusão de pessoas com deficiência visual nas travessias urbanas do Recife.</p></div>
+        </div>
+
+        <h3>Simule a travessia</h3>
+        <p class="hint">Demonstração ilustrativa dos recursos do protótipo. A voz usada é a do seu navegador, não a voz recifense do projeto.</p>
+        <div class="card sim">
+          <div class="post">
+            <div class="led stop on" id="ledStop" title="Mão: aguarde">
+              <svg viewBox="0 0 24 24" fill="#ff6b62" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10h.5V3.5a1.5 1.5 0 0 1 3 0V10h.5V4.5a1.5 1.5 0 0 1 3 0V11h.3V7.5a1.5 1.5 0 0 1 3 0V15c0 4-3 7-7 7h-1c-3 0-5-1.6-6.4-4.3L3 14.6a1.5 1.5 0 0 1 2.6-1.4L7 15z"/></svg>
+            </div>
+            <div class="led go" id="ledGo" title="Pedestre andando: pode atravessar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#3de0a0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="13" cy="3.6" r="2" fill="#3de0a0" stroke="none"/>
+                <path d="M12.6 7.6 L11 14"/>
+                <path d="M11 14 L14.6 17.4 L14 22"/>
+                <path d="M11 14 L8 18 L5.8 20.6"/>
+                <path d="M12.3 9.2 L15.6 11.6 L17.8 10.4"/>
+                <path d="M12.1 9.2 L9.2 11 L7.6 13.6"/>
+              </svg>
+            </div>
+            <div class="count" id="count" aria-hidden="true"></div>
+            <button class="press" id="press" aria-label="Botão tátil de travessia">🔘</button>
+          </div>
+          <div class="simside">
+            <div class="msg stop" id="msg" role="status" aria-live="polite">Aguarde</div>
+            <p class="hint" id="submsg" style="margin:0">Aperte o botão para pedir a travessia.</p>
+            <div class="ctrl">
+              <div>
+                <label for="noise">Ruído do ambiente: <span id="noiseV">40</span>%</label>
+                <input type="range" id="noise" min="0" max="100" value="40">
+                <div class="hint" style="margin-top:4px">Volume das mensagens: <b id="volV">55</b>%</div>
+                <div class="meter"><b id="volBar"></b></div>
+              </div>
+              <label class="check"><input type="checkbox" id="sound" checked>Voz ligada</label>
+              <div>
+                <b style="font-size:14.5px">Registro de acionamentos</b>
+                <ul class="log" id="log"><li>Nenhum acionamento ainda.</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>💭 Feedback da IA (ChatGPT simulando o Don't Build This)</h3>
+        <p>A IA avaliou o projeto em seis critérios, cada um com nota de 0 a 100, e calculou a média como score geral.</p>
+        <div class="crit"><span>❤️ Desejabilidade</span><span>🔧 Viabilidade técnica</span><span>💰 Viabilidade de negócio</span><span>📈 Escalabilidade</span><span>🚀 Inovação</span><span>♿ Impacto social</span></div>
+        <details class="acc"><summary>Ver resumo do prompt utilizado</summary><div class="body">
+<pre class="prompt" id="promptTxt">Quero que você atue como uma plataforma de validação de startups, inovação pública e produtos tecnológicos. Avalie a proposta utilizando EXATAMENTE estes 6 critérios: Desejabilidade; Viabilidade Técnica (considerando que o protótipo será feito com Arduino Uno); Viabilidade de Negócio; Escalabilidade; Inovação; Impacto Social.
+
+Para cada critério, atribua uma nota de 0 a 100 e faça uma avaliação curta e objetiva. Calcule a média das 6 notas e apresente um SCORE GERAL de 0 a 100.
+
+Faça uma avaliação realista, considere pontos fortes e riscos, diferencie o que é protótipo do que é evolução futura e considere que o cliente é a Prefeitura do Recife.
+
+Responda em formato fixo: nome da ideia, problema/solução, feedback da IA, veredito (APROVADA / PRECISA DESENVOLVER / REPROVADA) e tabela de avaliação por critérios.</pre>
+          <button class="btn ghost" id="copyP">Copiar prompt</button>
+        </div></details>
+      </section>
+
+      <!-- 7. REFINAMENTO E BENCHMARK -->
+      <section class="chapter" id="bench" data-emoji="📊" data-label="Refinamento e Benchmark">
+        <h2><span class="em">📊</span>Refinamento da ideação e Benchmark</h2>
+        <div class="tabs" role="tablist" data-tabs="rb">
+          <button role="tab" aria-selected="true" data-p="r1">Refinamento da ideação</button>
+          <button role="tab" aria-selected="false" data-p="r2">Benchmark</button>
+        </div>
+        <div class="card">
+          <div class="panel" id="r1">
+            <p>É a etapa em que as ideias iniciais são analisadas, ajustadas e melhoradas para ficarem mais claras, viáveis e impactantes. Nem toda ideia é aplicável, então selecionamos, combinamos e aprimoramos as melhores, transformando conceitos criativos em soluções concretas.</p>
+            <p style="margin:0">Com isso, refinamos a ideia central do projeto. Estes são os seis elementos da ideia principal refinada (clique para ver os detalhes):</p>
+            <div class="feats" id="feats">
+              <button class="feat" aria-expanded="false"><span class="h"><span>🗣️</span>Voz com identidade recifense</span><span class="d">Mensagens como "Aguarde" e "Pode atravessar", além de avisos de tempo restante, sob demanda conforme o contexto.</span></button>
+              <button class="feat" aria-expanded="false"><span class="h"><span>🔘</span>Botão tátil</span><span class="d">Acessível e localizado com auxílio de piso tátil.</span></button>
+              <button class="feat" aria-expanded="false"><span class="h"><span>📳</span>Vibração no botão</span><span class="d">Transmite informações de forma tátil.</span></button>
+              <button class="feat" aria-expanded="false"><span class="h"><span>🚶</span>Símbolos luminosos em LED</span><span class="d">Um pedestre andando indica que pode atravessar e uma mão indica que deve parar.</span></button>
+              <button class="feat" aria-expanded="false"><span class="h"><span>💡</span>LEDs de alta visibilidade</span><span class="d">Melhoram a percepção do sinal por pessoas com baixa visão.</span></button>
+              <button class="feat" aria-expanded="false"><span class="h"><span>🔊</span>Sensor de ruído</span><span class="d">Ajusta o volume das mensagens sonoras de acordo com o ambiente.</span></button>
+            </div>
+          </div>
+          <div class="panel" id="r2" hidden>
+            <p>O Benchmark pesquisa o que outras pessoas, empresas ou projetos já fizeram em situações semelhantes. Com essa análise dá para aprender com boas práticas, evitar erros comuns e adaptar ideias de forma inovadora ao nosso projeto.</p>
+            <div class="row" style="margin-top:8px">
+  <a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/wje7HPm62oMb1ueUBNRLAu/Benchmark?node-id=0-1&t=oM7CGOKYJ6GfKNh2-0">Nosso Benchmark no Figma</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div style="height:24px"></div>
+    </div>
+  
+  </main>
+  <nav class="side" id="index" aria-label="Índice do Status Report 1"></nav>
+</div>
+<script>
+(function(){
+  const $ = (s,r=document)=>r.querySelector(s);
+  const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Dentro do Google Sites (iframe): sem barra de rolagem própria */
+  if(window.top !== window.self){
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+  }
+
+  /* ---------- Índice vertical ----------
+     O índice fica na lateral direita e acompanha a parte da página que
+     está visível na tela. O iframe do Google Sites não rola, então o código
+     não "sente" a rolagem da página. Para descobrir qual parte do iframe
+     está visível, espalhamos marcadores invisíveis pela página e observamos
+     quais deles aparecem (IntersectionObserver). */
+  const STEP = 12;    // precisão da detecção, em px
+
+  const app = $('#app'), index = $('#index');
+  const chapters = $$('section.chapter');
+  let vTop = 0, vBottom = window.innerHeight, lastId = null;
+
+  /* altura total da área do iframe: pode ser maior que o conteúdo (espaço em branco no fim) */
+  function fullH(){ return Math.max(app.offsetHeight, document.documentElement.clientHeight || 0, window.innerHeight || 0); }
+  let frozen = false;
+
+  function docY(el){ return el.getBoundingClientRect().top + (window.pageYOffset || 0); }
+
+  /* NAVEGAÇÃO SEM ROLAGEM (ordem e conteúdo intactos)
+     O Google Sites não deixa a página incorporada rolar a página de fora.
+     Então, em vez de rolar a janela até o capítulo, deslizamos o conteúdo
+     da página (com uma animação) até o capítulo ficar onde a pessoa está
+     olhando. A sequência dos capítulos não muda e nada é ocultado. */
+  const scroller = $('#scroller'), topbar = $('#topbar');
+  let shift = 0;
+  function topoPx(){
+    return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo')) || 0;
+  }
+  const GAP = 16;            // folga entre o topo visível e o título
+  let navToken = 0, lockUntil = 0;
+  function curShift(){
+    const t = getComputedStyle(scroller).transform;
+    if(!t || t === 'none') return 0;
+    try{ return new DOMMatrixReadOnly(t).m42; }catch(e){ return shift; }
+  }
+  /* mede, naquele instante, qual parte do iframe está visível na tela
+     (mais confiável do que usar o último valor guardado) */
+  function measureView(cb){
+    let done = false;
+    const fin = (t,b)=>{ if(done) return; done = true; cb(t,b); };
+    if(!('IntersectionObserver' in window)){ fin(vTop, vBottom); return; }
+    const o = new IntersectionObserver(es=>{
+      o.disconnect();
+      const r = es[es.length-1];
+      const ir = r.intersectionRect, br = r.boundingClientRect;
+      if(r.isIntersecting && ir.height >= 40) fin(Math.max(0, ir.top - br.top), ir.bottom - br.top);
+      else fin(vTop, vBottom);
+    });
+    o.observe(track);
+    setTimeout(()=>{ try{ o.disconnect(); }catch(e){} fin(vTop, vBottom); }, 700);
+  }
+  /* leva o TÍTULO (h2) do capítulo até logo abaixo do topo visível.
+     Depois que a animação termina, confere onde o título realmente parou e
+     corrige se precisar (até 3 vezes). */
+  function go(id, token, tries){
+    measureView((top,bottom)=>{
+      if(token !== navToken) return;
+      vTop = top; vBottom = bottom;
+      try{ place(); }catch(e){}
+      const h2 = $('h2', chapters.find(c=>c.id === id));
+      const want = vTop + topoPx() + GAP;
+      const now = docY(h2);
+      if(tries === 0 || Math.abs(now - want) > 6){
+        shift = Math.round(want - (now - curShift()));
+        scroller.style.transform = shift ? 'translateY(' + shift + 'px)' : 'none';
+        if(tries < 3){
+          lockUntil = Date.now() + 1000;
+          setTimeout(()=>go(id, token, tries+1), 800);
+        }
+      }
+    });
+  }
+  function bringTo(id){
+    const token = ++navToken;
+    lockUntil = Date.now() + 1000;
+    setActive(id);
+    const h2 = $('h2', chapters.find(c=>c.id === id));
+    h2.classList.remove('flash'); void h2.offsetWidth; h2.classList.add('flash');
+    setTimeout(()=>h2.classList.remove('flash'), 1700);
+    try{ if(io){ const rec = io.takeRecords(); if(rec.length) handleEntries(rec); } }catch(e){}
+    go(id, token, 0);
+  }
+  function goTo(sec){ bringTo(sec.id); }
+
+  /* "Início": o conteúdo volta à posição normal (sem espaços vazios)
+     e a janela desliza até o topo. */
+  function goTop(){
+    navToken++; lockUntil = 0;
+    shift = 0;
+    scroller.style.transform = 'none';
+    setActive('home');
+    app.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+    let tries = 0;
+    const check = ()=>{
+      if(vTop <= STEP*3 || tries >= 3) return;
+      tries++;
+      try{ app.scrollIntoView({behavior:'auto', block:'start'}); window.scrollTo(0,0); }catch(e){}
+      setTimeout(check, 600);
+    };
+    setTimeout(check, 1000);
+  }
+
+  /* monta o índice vertical (emoji + rótulo que aparece ao passar o mouse) */
+  function addItem(id, emoji, label, fn){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.target = id;
+    b.setAttribute('aria-label', label);
+    const ic = document.createElement('span'); ic.setAttribute('aria-hidden','true'); ic.textContent = emoji;
+    const lb = document.createElement('span'); lb.className = 'lb'; lb.setAttribute('aria-hidden','true'); lb.textContent = label;
+    b.appendChild(ic); b.appendChild(lb);
+    b.addEventListener('click', fn);
+    index.appendChild(b);
+  }
+  addItem('home', '🏠', 'Início', goTop);
+  chapters.forEach(sec=> addItem(sec.id, sec.dataset.emoji, sec.dataset.label, ()=>goTo(sec)));
+
+  /* formato orgânico: os botões formam uma curva suave (arco) em vez de uma coluna reta */
+  (function curve(){
+    const items = $$('button', index), n = items.length;
+    items.forEach((b,i)=>{
+      const t = n > 1 ? i/(n-1) : 0;
+      const dx = Math.round(Math.sin(t*Math.PI*1.5) * -6);   // ondulação de ±6px
+      b.style.setProperty('--dx', dx + 'px');
+    });
+  })();
+
+  function setActive(id){
+    if(id === lastId) return;
+    lastId = id;
+    $$('[data-target]').forEach(b=>{
+      const on = b.dataset.target === id;
+      b.classList.toggle('on', on);
+      if(on) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
+    });
+  }
+  function spy(){
+    if(Date.now() < lockUntil) return;
+    const y = vTop + topoPx() + 90;
+    const ord = chapters.slice().sort((p,q)=>docY(p)-docY(q));
+    let cur = ord[0].id;
+    ord.forEach(s=>{ if(docY(s) <= y) cur = s.id; });
+    const docH = app.offsetHeight;
+    if(vBottom >= docH - 4 && shift >= 0) cur = ord[ord.length-1].id;
+    if(vTop <= 30 && shift === 0) cur = 'home';
+    setActive(cur);
+  }
+
+  /* o índice fica centralizado na parte visível da página.
+     Enquanto o dedo/mouse está nele, fica parado (senão foge do toque).
+     Se a área visível for pequena, ele encolhe para caber. */
+  let pt = null;
+  index.addEventListener('pointerdown', ()=>{ frozen = true; clearTimeout(pt); });
+  const release = ()=>{ clearTimeout(pt); pt = setTimeout(()=>{ frozen = false; place(); }, 500); };
+  index.addEventListener('pointerup', release);
+  index.addEventListener('pointercancel', release);
+
+  function place(){
+    if(frozen) return;
+    const docH = fullH();
+    const navH = index.offsetHeight || 1;
+    const top0 = vTop + topoPx() + 8;
+    const avail = Math.max(120, vBottom - top0 - 8);
+    const s = Math.min(1, avail / navH);
+    const h = navH * s;
+    let y = top0 + (avail - h) / 2;
+    y = Math.max(top0, Math.min(docH - h - 8, y));
+    index.style.transform = 'translateY(' + Math.round(y) + 'px) scale(' + s.toFixed(3) + ')';
+  }
+  function onView(top, bottom){
+    vTop = top; vBottom = bottom;
+    try{ place(); }catch(e){}
+    try{ spy(); }catch(e){}
+  }
+
+  function handleEntries(entries){
+    entries.forEach(e=>{
+      const i = +e.target.dataset.i;
+      if(e.isIntersecting) vis.add(i); else vis.delete(i);
+    });
+    if(!vis.size) return;
+    let mn = 1e9, mx = -1;
+    vis.forEach(i=>{ if(i < mn) mn = i; if(i > mx) mx = i; });
+    onView(mn * STEP, (mx + 1) * STEP);
+  }
+  /* marcadores invisíveis */
+  const track = document.createElement('div');
+  track.setAttribute('aria-hidden','true');
+  track.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:0;pointer-events:none;';
+  app.appendChild(track);
+  const sents = [], vis = new Set();
+  let io = null;
+  if('IntersectionObserver' in window){
+    io = new IntersectionObserver(handleEntries);
+  }
+  function fit(){
+    if(!io) return;
+    const n = Math.ceil(fullH() / STEP);
+    track.style.height = fullH() + 'px';
+    while(sents.length < n){
+      const s = document.createElement('i');
+      s.dataset.i = sents.length;
+      s.style.cssText = 'position:absolute;left:0;width:1px;height:' + STEP + 'px;top:' + (sents.length * STEP) + 'px';
+      track.appendChild(s); sents.push(s); io.observe(s);
+    }
+    while(sents.length > n){
+      const s = sents.pop();
+      io.unobserve(s); vis.delete(+s.dataset.i); s.remove();
+    }
+  }
+  function relayout(){ try{ fit(); place(); spy(); }catch(e){} }
+  if('ResizeObserver' in window) new ResizeObserver(relayout).observe(app);
+  window.addEventListener('resize', relayout);
+  relayout();
+
+  /* ---------- Abas genéricas ---------- */
+  $$('[data-tabs]').forEach(group=>{
+    const tabs = $$('button', group);
+    tabs.forEach(t=>t.addEventListener('click', ()=>{
+      tabs.forEach(o=>{
+        const on = o === t;
+        o.setAttribute('aria-selected', on);
+        const p = document.getElementById(o.dataset.p);
+        if(p) p.hidden = !on;
+      });
+    }));
+  });
+
+  /* ---------- Linha do tempo ---------- */
+  const tlTexts = [
+    'Ponto de partida: o tema ou a questão que dá início à linha do tempo.',
+    'Passado (de onde viemos): o contexto que explica como chegamos até aqui.',
+    'Presente (onde estamos): o problema como ele existe hoje.',
+    'Futuro (para onde queremos ir): a visão que a equipe quer construir.'
+  ];
+  const tlBtns = $$('#tl button');
+  function setTl(i){
+    tlBtns.forEach((b,k)=>{
+      b.setAttribute('aria-selected', k===i);
+      b.classList.toggle('past', k<i);
+    });
+    $('#tlFill').style.width = (i*25) + '%';
+    $('#tlText').textContent = tlTexts[i];
+  }
+  tlBtns.forEach((b,k)=>b.addEventListener('click', ()=>setTl(k)));
+  setTl(0);
+
+  /* ---------- Cartas viráveis ---------- */
+  $$('.flip').forEach(c=>{
+    const toggle = ()=>{ c.setAttribute('aria-pressed', c.classList.toggle('on')); };
+    c.addEventListener('click', toggle);
+    c.addEventListener('keydown', e=>{
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  });
+
+  /* ---------- Método 635 ---------- */
+  const nP = $('#nP'), segO = $('#segOrig'), segU = $('#segOurs'), ppl = $('#ppl');
+  function setPeople(n, pop){
+    nP.textContent = n;
+    if(pop){ nP.classList.add('pop'); setTimeout(()=>nP.classList.remove('pop'), 250); }
+    segO.setAttribute('aria-pressed', n===6);
+    segU.setAttribute('aria-pressed', n===7);
+    ppl.innerHTML = '';
+    for(let i=0;i<n;i++){
+      const s = document.createElement('span');
+      s.textContent = '🧑';
+      s.style.animationDelay = (i*60) + 'ms';
+      ppl.appendChild(s);
+    }
+  }
+  segO.addEventListener('click', ()=>setPeople(6,true));
+  segU.addEventListener('click', ()=>setPeople(7,true));
+  setPeople(7,false);
+
+  /* ---------- Matriz: leitura dos quadrantes ---------- */
+  const qText = [
+    '<b>Entregável:</b> entrega muito valor e exige pouco esforço. São as ideias que dá para realizar dentro do projeto.',
+    '<b>Grande aposta:</b> entrega muito valor, mas exige muito esforço. Pedem planejamento e podem ficar como evolução futura.',
+    '<b>Extra:</b> exige pouco esforço, mas entrega pouco valor. Só entram se sobrar tempo.',
+    '<b>Sonho:</b> exige muito esforço para entregar pouco valor. É o que fica de fora por enquanto.'
+  ];
+  const quads = $$('.quad');
+  quads.forEach(q=>q.addEventListener('click', ()=>{
+    quads.forEach(o=>o.setAttribute('aria-pressed', o===q));
+    $('#qdetail').innerHTML = qText[+q.dataset.q];
+  }));
+
+  /* ---------- Simulador da travessia ---------- */
+  const ledStop = $('#ledStop'), ledGo = $('#ledGo'), msg = $('#msg'), submsg = $('#submsg');
+  const press = $('#press'), count = $('#count'), noise = $('#noise'), log = $('#log'), sound = $('#sound');
+  let state = 'wait', presses = 0, tmr2 = null;
+
+  function vol(){ return Math.min(1, 0.3 + 0.7*(+noise.value)/100); }
+  function updVol(){
+    $('#noiseV').textContent = noise.value;
+    const v = Math.round(vol()*100);
+    $('#volV').textContent = v;
+    $('#volBar').style.width = v + '%';
+  }
+  noise.addEventListener('input', updVol); updVol();
+
+  function speak(t){
+    if(!sound.checked || !('speechSynthesis' in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = 'pt-BR'; u.volume = vol();
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function buzz(ms){
+    try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){}
+    press.classList.add('buzz');
+    setTimeout(()=>press.classList.remove('buzz'), Math.min(ms,300));
+  }
+  function setWait(){
+    state = 'wait';
+    ledStop.classList.add('on'); ledGo.classList.remove('on');
+    msg.textContent = 'Aguarde'; msg.className = 'msg stop';
+    submsg.textContent = 'Aperte o botão para pedir a travessia.';
+    count.textContent = ''; press.disabled = false;
+  }
+  function setGo(){
+    state = 'go';
+    ledStop.classList.remove('on'); ledGo.classList.add('on');
+    msg.textContent = 'Pode atravessar'; msg.className = 'msg go';
+    speak('Pode atravessar');
+    let rem = 10;
+    count.textContent = rem + 's';
+    submsg.textContent = 'Tempo restante para atravessar.';
+    tmr2 = setInterval(()=>{
+      rem--; count.textContent = rem + 's';
+      buzz(60);
+      if(rem === 5) speak('Faltam 5 segundos');
+      if(rem <= 0){ clearInterval(tmr2); speak('Aguarde'); setWait(); }
+    }, 1000);
+  }
+  press.addEventListener('click', ()=>{
+    if(state !== 'wait') return;
+    state = 'req'; press.disabled = true;
+    presses++;
+    const li = document.createElement('li');
+    li.textContent = '#' + presses + ' às ' + new Date().toLocaleTimeString('pt-BR') + ' (ruído ' + noise.value + '%, volume ' + Math.round(vol()*100) + '%)';
+    if(presses === 1) log.innerHTML = '';
+    log.insertBefore(li, log.firstChild);
+    while(log.children.length > 5) log.removeChild(log.lastChild);
+    buzz(200);
+    msg.textContent = 'Pedido recebido'; msg.className = 'msg stop';
+    submsg.textContent = 'Aguarde o sinal abrir.';
+    speak('Aguarde');
+    setTimeout(setGo, 2500);
+  });
+  setWait();
+
+  /* ---------- Refinamento: cartões expansíveis ---------- */
+  $$('.feat').forEach(f=>f.addEventListener('click', ()=>{
+    f.setAttribute('aria-expanded', f.getAttribute('aria-expanded') !== 'true');
+  }));
+
+  /* ---------- Copiar prompt ---------- */
+  $('#copyP').addEventListener('click', function(){
+    const btn = this, txt = $('#promptTxt').textContent;
+    const done = ()=>{ btn.textContent = 'Copiado!'; setTimeout(()=>btn.textContent = 'Copiar prompt', 1800); };
+    const fallback = ()=>{
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); done();
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    }else fallback();
+  });
+})();
+</script>
+</body>
+</html>
