@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desenvolvimento · NoisyLight</title>
+<meta name="description" content="As etapas do NoisyLight: pesquisa, ideação, validação, refinamento, modelagem, protótipo, circuito e montagem física.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nl.css?v=3">
+<style>
+:root{--primary:var(--noite);--primary-dark:var(--asfalto);--primary-soft:#E2D6BF;--surface:var(--papel);--line:var(--linha);
+--muted:var(--tinta-2);--ink:var(--tinta);--accent:var(--sinal);--accent-ink:var(--noite);--go:var(--siga);--stop:var(--pare);--amber:var(--sinal);
+--font-title:var(--f-tit);--font-body:var(--f-txt);--font-mono:var(--f-mono);--tinta-l:var(--sinal-txt);--bg:var(--calcada)}
+
+.dev{display:grid;grid-template-columns:250px minmax(0,1fr);gap:var(--e6);padding:var(--e6) var(--e3) var(--e5)}
+@media(max-width:600px){.dev{padding-left:18px;padding-right:18px}}
+.trilho{position:sticky;top:96px;align-self:start}
+.trilho p{font:600 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sinal-txt);margin:0 0 14px}
+.trilho ol{list-style:none;margin:0;padding:0 0 0 0;position:relative}
+.trilho ol::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:8px;background:repeating-linear-gradient(180deg,rgba(19,36,74,.22) 0 4px,transparent 4px 9px);border-radius:4px}
+.trilho a{position:relative;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;padding:7px 8px 7px 0;text-decoration:none;color:var(--tinta-2);font:500 15px/1.25 var(--f-tit);border-radius:12px;transition:color .2s}
+.trilho a span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--calcada);border:1.5px solid var(--linha);font:600 12.5px var(--f-mono);color:var(--noite);position:relative;z-index:1;transition:all .25s}
+.trilho a small{display:block;font:600 10.5px var(--f-mono);letter-spacing:.1em;color:var(--sinal-txt);margin-top:2px}
+.trilho a:hover{color:var(--noite)}
+.trilho a.on{color:var(--noite);font-weight:700}
+.trilho a.on span{background:var(--sinal);border-color:var(--sinal);box-shadow:0 0 0 6px rgba(255,132,0,.18)}
+@media(max-width:980px){.dev{grid-template-columns:minmax(0,1fr);gap:var(--e3)}
+ .trilho{position:sticky;top:68px;z-index:20;margin:0 calc(-1*var(--e3));padding:10px var(--e3);background:rgba(234,224,206,.96);border-bottom:1px solid var(--linha)}
+ .trilho p{display:none}.trilho ol{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.trilho ol::-webkit-scrollbar{display:none}.trilho ol::before{display:none}
+ .trilho a{grid-template-columns:30px auto;white-space:nowrap;padding:4px 12px 4px 4px;border:1px solid var(--linha);border-radius:99px;background:var(--papel);font-size:13.5px}
+ .trilho a span{width:30px;height:30px;font-size:11px}.trilho a small{display:none}}
+.etapa{scroll-margin-top:100px;margin-bottom:var(--e6)}
+.etapa-cab{display:flex;align-items:flex-end;gap:var(--e3);padding-bottom:var(--e3);margin-bottom:var(--e3);border-bottom:2px solid var(--noite);position:relative}
+.etapa-cab .n{font:600 clamp(54px,7vw,88px)/.8 var(--f-mono);color:var(--sinal);letter-spacing:-.04em}
+.etapa-cab h2{font-size:clamp(28px,3.4vw,40px)}
+.etapa-cab .tag{margin-left:auto;align-self:center}
+.etapa-cab p{margin:6px 0 0;color:var(--tinta-2)}
+@media(max-width:980px){.etapa{scroll-margin-top:140px}}
+@media(max-width:600px){.trilho{margin:0 -18px;padding:10px 18px}}
+#etapas section.chapter{background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:var(--e4);margin-bottom:var(--e3);scroll-margin-top:140px}
+#etapas .chapter h2{font-size:26px;display:flex;gap:12px;align-items:center;margin-bottom:14px;color:var(--noite)}
+#etapas .chapter h2 .em{font-size:1.05em}
+#etapas .chapter h3{font-size:19px;margin:var(--e3) 0 10px}
+#etapas .lead{font-size:17px}
+#etapas .row{justify-content:flex-start}
+@media(max-width:600px){#etapas section.chapter{padding:var(--e3) 18px}}
+#etapas .tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0 16px}
+#etapas .tl::before{content:"";position:absolute;left:12.5%;right:12.5%;top:19px;height:4px;background:var(--line);border-radius:4px}
+#etapas .tl .fill{position:absolute;left:12.5%;top:19px;height:4px;background:var(--primary);border-radius:4px;width:0;transition:width .4s}
+#etapas .tl button{position:relative;background:none;border:0;text-align:center;padding:0 4px}
+#etapas .tl .dot{width:42px;height:42px;margin:0 auto 8px;border-radius:50%;background:var(--surface);border:3px solid var(--line);display:grid;place-items:center;font-size:19px;transition:all .25s}
+#etapas .tl button:hover .dot{border-color:var(--accent)}
+#etapas .tl button[aria-selected="true"] .dot{border-color:var(--primary);background:var(--primary-soft);transform:scale(1.12)}
+#etapas .tl button.past .dot{border-color:var(--primary)}
+#etapas .tl b{display:block;font-family:var(--font-title);font-size:14.5px}
+#etapas .tl small{color:var(--muted);font-size:13.5px}
+@media(max-width:520px){#etapas .tl b{font-size:12.5px}
+#etapas .tl small{font-size:12px}
+#etapas .tl .dot{width:36px;height:36px;font-size:16px}
+#etapas .tl::before,#etapas .tl .fill{top:16px}}
+#etapas .usos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+#etapas .usos li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+#etapas .usos li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:13px;font-weight:700}
+#etapas .flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+#etapas .flip{perspective:1000px;height:210px;cursor:pointer;border-radius:16px;outline-offset:4px}
+#etapas .flip .in{position:relative;display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+#etapas .flip.on .in{transform:rotateY(180deg)}
+#etapas .flip .f,#etapas .flip .b{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;border-radius:16px;padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+#etapas .flip .f{background:var(--surface);border:1px solid var(--line);justify-content:space-between;transform:rotateY(0deg);transition:border-color .2s,box-shadow .2s}
+#etapas .flip:hover .f{border-color:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+#etapas .flip .b{background:var(--primary);color:#fff;transform:rotateY(180deg);justify-content:center;gap:8px}
+#etapas .flip .big{font-size:38px;line-height:1}
+#etapas .flip .ttl{font-family:var(--font-title);font-weight:700;font-size:17px;line-height:1.25}
+#etapas .flip .tap{font-size:13px;color:var(--muted)}
+#etapas .flip .b .ttl{font-size:16px;color:var(--accent)}
+#etapas .flip .b p{margin:0;font-size:15px;line-height:1.5}
+#etapas .m635{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+#etapas .seg{display:inline-flex;background:var(--primary-soft);border-radius:99px;padding:4px;margin-bottom:16px}
+#etapas .seg button{border:0;background:none;padding:7px 16px;border-radius:99px;font-weight:700;font-size:14px;transition:background .2s,color .2s}
+#etapas .seg button:hover{background:rgba(255,255,255,.7)}
+#etapas .seg button[aria-pressed="true"]{background:var(--primary);color:#fff}
+#etapas .nums{display:flex;gap:26px;flex-wrap:wrap}
+#etapas .nums div{text-align:center}
+#etapas .nums .n{font-family:var(--font-title);font-size:60px;font-weight:800;line-height:1;color:var(--primary);transition:transform .25s}
+#etapas .nums .n.pop{transform:scale(1.18)}
+#etapas .nums .l{display:block;color:var(--muted);font-size:14px}
+#etapas .ppl{display:flex;flex-wrap:wrap;gap:8px;max-width:260px}
+#etapas .ppl span{width:44px;height:44px;border-radius:50%;background:var(--primary-soft);display:grid;place-items:center;font-size:22px;animation:popIn .3s both}
+@keyframes popIn{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+#etapas .matrix{display:grid;grid-template-columns:28px 1fr;gap:6px;margin-top:8px}
+#etapas .ylab{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;color:var(--muted);font-weight:700;font-size:13.5px}
+#etapas .board{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#etapas .quad{min-height:120px;border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px;transition:background .2s,border-color .2s,transform .15s}
+#etapas .quad:hover{border-color:var(--accent);transform:translateY(-2px)}
+#etapas .quad[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft)}
+#etapas .quad b{font-family:var(--font-title);font-size:16px}
+#etapas .quad small{color:var(--muted)}
+#etapas .xlab{grid-column:2;text-align:center;color:var(--muted);font-weight:700;font-size:13.5px}
+#etapas .qdetail{margin-top:14px;min-height:60px}
+#etapas .sim{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+@media(max-width:680px){#etapas .sim{grid-template-columns:1fr;justify-items:center}}
+#etapas .post{background:var(--ink);border-radius:20px;padding:16px 18px;width:150px;display:flex;flex-direction:column;align-items:center;gap:14px}
+#etapas .led{width:84px;height:84px;border-radius:14px;background:#1c2842;display:grid;place-items:center;transition:box-shadow .3s,background .3s}
+#etapas .led svg{width:58px;height:58px;opacity:.18;transition:opacity .3s}
+#etapas .led.stop.on{background:#3a1614;box-shadow:0 0 26px 4px rgba(216,67,59,.65)}
+#etapas .led.stop.on svg{opacity:1}
+#etapas .led.go.on{background:#0f2f24;box-shadow:0 0 26px 4px rgba(23,165,107,.65)}
+#etapas .led.go.on svg{opacity:1}
+#etapas .count{color:#fff;font-family:var(--font-title);font-size:20px;height:26px}
+#etapas .press{width:74px;height:74px;border-radius:50%;border:5px solid #56637f;background:var(--amber);font-size:26px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2);transition:transform .1s}
+#etapas .press:active{transform:scale(.94)}
+#etapas .press:disabled{opacity:.55;cursor:default}
+#etapas .press.buzz{animation:buzz .12s linear infinite}
+@keyframes buzz{0%{transform:translateX(-2px)}50%{transform:translateX(2px)}100%{transform:translateX(-2px)}}
+#etapas .simside{width:100%}
+#etapas .msg{font-family:var(--font-title);font-size:24px;font-weight:700;min-height:34px;margin-bottom:4px}
+#etapas .msg.go{color:var(--go)}
+#etapas .msg.stop{color:var(--stop)}
+#etapas .ctrl{display:grid;gap:14px;margin-top:14px}
+#etapas .ctrl label{display:block;font-weight:600;font-size:14.5px}
+#etapas .ctrl input[type=range]{width:100%;accent-color:var(--primary)}
+#etapas .meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+#etapas .meter b{display:block;height:100%;width:50%;background:var(--primary);transition:width .2s}
+#etapas .log{margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+#etapas .log li{padding:4px 0;border-bottom:1px solid var(--line)}
+#etapas .check{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14.5px}
+#etapas .check input{accent-color:var(--primary);width:18px;height:18px}
+#etapas .steps{display:grid;gap:10px;counter-reset:s;margin:0;padding:0;list-style:none}
+#etapas .steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+#etapas .steps li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-family:var(--font-title);font-weight:700;font-size:14px}
+#etapas .crit{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+#etapas .crit span{background:var(--primary-soft);color:var(--primary);border-radius:99px;padding:5px 13px;font-weight:700;font-size:14px}
+#etapas pre.prompt{white-space:pre-wrap;font-family:var(--font-body);font-size:14.5px;background:#FBF7EE;border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
+#etapas .feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px;align-items:start}
+#etapas .feat{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,background .2s,transform .15s}
+#etapas .feat:hover{border-color:var(--accent);transform:translateY(-2px)}
+#etapas .feat[aria-expanded="true"]{border-color:var(--primary);background:var(--primary-soft)}
+#etapas .feat .h{display:flex;gap:10px;align-items:center;font-weight:700}
+#etapas .feat .h::after{content:"+";margin-left:auto;font-size:20px;color:var(--primary);transition:transform .2s}
+#etapas .feat[aria-expanded="true"] .h::after{transform:rotate(45deg)}
+#etapas .feat .d{display:none;margin-top:8px;color:var(--muted);font-size:14.5px;line-height:1.5}
+#etapas .feat[aria-expanded="true"] .d{display:block}
+#etapas .chapter h2.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,35%{background:rgba(232,135,58,.35);box-shadow:0 0 0 10px rgba(232,135,58,.35);border-radius:10px}100%{background:transparent;box-shadow:0 0 0 10px transparent}}#etapas img.larga{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#fff;margin:6px 0 4px;cursor:zoom-in}
+#etapas .gal{display:grid;gap:10px;margin:6px 0 4px}
+#etapas .gal.g4{grid-template-columns:repeat(4,1fr)}
+#etapas .gal.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:640px){#etapas .gal.g4,#etapas .gal.g3{grid-template-columns:repeat(2,1fr)}}
+#etapas .gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;cursor:zoom-in;transition:transform .2s}
+#etapas .gal img:hover{transform:scale(1.02)}
+#etapas .pecas{margin:0;padding-left:20px}
+#etapas .pecas li{margin-bottom:6px}
+#etapas .grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+#etapas .grupo ul{margin:0;padding-left:20px}
+#etapas .aviso2{margin-top:14px;background:var(--primary);color:#EAE0CE;border-radius:16px;padding:16px 18px;line-height:1.55}
+#etapas .aviso2 b{color:var(--accent)}
+#etapas .press{background:#fff;border-color:#DCE3F2}
+#etapas .post{background:var(--noite)}
+
+</style>
+</head>
+<body data-p="desenvolvimento">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav"><div class="nav-in">
+  <a class="marca" href="index.html" aria-label="NoisyLight, página inicial"><img src="img/logo.png" alt=""><span>Noisy<i>Light</i></span></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><i></i>Menu</button>
+  <nav aria-label="Páginas do site"><ul class="menu" id="menu"><li><a href="index.html"><small>01</small>Início</a></li><li><a href="problema.html"><small>02</small>O Problema</a></li><li><a href="solucao.html"><small>03</small>A Solução</a></li><li><a href="desenvolvimento.html" aria-current=page><small>04</small>Desenvolvimento</a></li><li><a href="projeto.html"><small>05</small>O Projeto</a></li><li><a href="materiais.html"><small>06</small>Materiais</a></li></ul></nav>
+</div></header>
+<main id="conteudo" tabindex="-1">
+<header class="capa"><div class="wrap"><svg class="aneis" viewBox="0 0 760 760" aria-hidden="true"><circle cx="380" cy="380" r="70"/><circle cx="380" cy="380" r="140"/><circle cx="380" cy="380" r="215"/><circle cx="380" cy="380" r="290"/><circle cx="380" cy="380" r="365"/><circle class="pulso" cx="380" cy="380" r="365"/></svg>
+  <span class="num" aria-hidden="true">04 / 06</span>
+  <p class="olho">Desenvolvimento</p><h1>Da pesquisa ao <em>protótipo</em></h1>
+  <p class="lead">Do levantamento de dados até a ideia que vai virar protótipo, e do protótipo à montagem física. Etapas registradas nos Status Reports 1 e 2.</p><div class="row"><span class="tag claro">SR1 · Etapas 01 a 04</span><span class="tag sr2">SR2 · Etapas 05 a 08</span></div>
+</div><div class="zebra" aria-hidden="true"></div></header><div class="wrap dev">
+  <nav class="trilho" aria-label="Etapas do desenvolvimento"><p>Etapas</p><ol><li><a href="#e1"><span>01</span><div>Pesquisa<small>SR1</small></div></a></li><li><a href="#e2"><span>02</span><div>Ideação<small>SR1</small></div></a></li><li><a href="#e3"><span>03</span><div>Validação<small>SR1</small></div></a></li><li><a href="#e4"><span>04</span><div>Refinamento<small>SR1</small></div></a></li><li><a href="#e5"><span>05</span><div>Modelagem e planejamento<small>SR2</small></div></a></li><li><a href="#e6"><span>06</span><div>Protótipo não funcional<small>SR2</small></div></a></li><li><a href="#e7"><span>07</span><div>Circuito e componentes<small>SR2</small></div></a></li><li><a href="#e8"><span>08</span><div>Montagem física<small>SR2</small></div></a></li></ol></nav>
+  <div id="etapas"><section class="etapa" id="e1" aria-labelledby="h-e1">
+  <div class="etapa-cab surge"><span class="n" aria-hidden="true">01</span><div><h2 id="h-e1">Pesquisa</h2><p>Entender o tema, o contexto e quem é afetado.</p></div><span class="tag sr1">SR1</span></div>
+  <section class="chapter" id="desk" data-emoji="💻" data-label="Desk Research">
+        <h2><span class="em">💻</span>Desk Research</h2>
+        <p class="lead">A Desk Research, também conhecida como pesquisa secundária, coleta e analisa dados que já existem, em vez de gerar dados novos por entrevistas ou experimentos. Ela usa fontes como livros, artigos, relatórios, bancos de dados e a internet para reunir informações sobre um tema.</p>
+        <h3>Importância da Desk Research</h3>
+        <details class="acc"><summary>Base para pesquisas futuras</summary><div class="body">Ajuda a identificar lacunas de conhecimento e direcionar pesquisas primárias.</div></details>
+        <details class="acc"><summary>Entendimento do contexto</summary><div class="body">Permite conhecer o cenário atual de um tema e suas principais tendências.</div></details>
+        <details class="acc"><summary>Validação de informações</summary><div class="body">Pode ser usada para confirmar ou refutar dados obtidos em outras pesquisas.</div></details>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/S7IpwcTpGrtbXx2uACrJDu/Template-Desk-Research--Grupo-15-?node-id=0-1&t=XAmPUvHaXbpoKHM5-1">Nossa Desk Research no Figma</a></div>
+      </section><section class="chapter" id="tempo" data-emoji="🕰️" data-label="Máquina do Tempo">
+        <h2><span class="em">🕰️</span>Máquina do Tempo</h2>
+        <p class="lead">A Máquina do Tempo apresenta uma narrativa temporal sobre um tema. Ela ajuda a entender de onde viemos, onde estamos e para onde queremos ir. A equipe constrói uma linha do tempo que favorece empatia, reflexão sistêmica e alinhamento de visão.</p>
+
+        <div class="card" style="margin-top:16px">
+          <div class="tl" id="tl" role="tablist" aria-label="Momentos da Máquina do Tempo">
+            <span class="fill" id="tlFill"></span>
+            <button role="tab" aria-selected="true" data-i="0"><span class="dot">🚩</span><b>Ponto de partida</b><small>O tema</small></button>
+            <button role="tab" aria-selected="false" data-i="1"><span class="dot">⏪</span><b>Passado</b><small>Contexto</small></button>
+            <button role="tab" aria-selected="false" data-i="2"><span class="dot">📍</span><b>Presente</b><small>Problema</small></button>
+            <button role="tab" aria-selected="false" data-i="3"><span class="dot">⏩</span><b>Futuro</b><small>Visão</small></button>
+          </div>
+          <p id="tlText" style="margin:0;min-height:52px"></p>
+        </div>
+
+        <h3>É uma ferramenta útil para</h3>
+        <ul class="usos">
+          <li>Contextualizar o problema em diferentes tempos</li>
+          <li>Explorar problemas amplos ou mal definidos</li>
+          <li>Gerar visão compartilhada de futuro</li>
+          <li>Explorar insights de usuários de forma sistêmica</li>
+          <li>Contextos ricos em experiência humana</li>
+          <li>Início de projeto (descoberta)</li>
+        </ul>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/MA9gsu4PcatRt36EYV1vEZ/M%C3%A1quina-do-Tempo--Grupo-15-?node-id=0-1&t=Nuetdqt2oWS4vnqd-1">Nossa Máquina do Tempo no Figma</a></div>
+      </section><section class="chapter" id="canvas" data-emoji="🗂️" data-label="Canvas do Problema">
+        <h2><span class="em">🗂️</span>Canvas do Problema</h2>
+        <p class="lead">O Canvas do Problema Cabeludo é uma ferramenta visual para organizar e compreender um problema real antes de pensar na solução. A equipe amplia a compreensão do problema considerando diferentes perspectivas e necessidades, valida se ele é relevante e direciona uma proposta que gere valor para o público-alvo.</p>
+        <p class="hint">Clique nas cartas para virar.</p>
+        <div class="flips">
+          <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Quem é afetado">
+            <div class="in">
+              <div class="f"><span class="big">👥</span><div><div class="ttl">Quem é afetado</div><div class="tap">Clique para virar</div></div></div>
+              <div class="b"><div class="ttl">Quem é afetado</div><p>Identifica as pessoas que sentem o problema no dia a dia.</p></div>
+            </div>
+          </div>
+          <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Principais desafios">
+            <div class="in">
+              <div class="f"><span class="big">🧗</span><div><div class="ttl">Principais desafios</div><div class="tap">Clique para virar</div></div></div>
+              <div class="b"><div class="ttl">Principais desafios</div><p>Mapeia o que dificulta a vida de quem enfrenta o problema.</p></div>
+            </div>
+          </div>
+          <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Gambiarras">
+            <div class="in">
+              <div class="f"><span class="big">🩹</span><div><div class="ttl">Gambiarras</div><div class="tap">Clique para virar</div></div></div>
+              <div class="b"><div class="ttl">Gambiarras</div><p>Registra as estratégias improvisadas que as pessoas já usam para se virar.</p></div>
+            </div>
+          </div>
+          <div class="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Oportunidades">
+            <div class="in">
+              <div class="f"><span class="big">🌱</span><div><div class="ttl">Oportunidades</div><div class="tap">Clique para virar</div></div></div>
+              <div class="b"><div class="ttl">Oportunidades</div><p>Aponta caminhos de solução que surgem a partir do problema.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/RCYgGcX1OIskHzDBSyJlQX/Canvas-do-Problema-Cabeludo--Grupo-15-?node-id=0-1&t=XPV1qqg0Cda6DIpx-1">Nosso Canvas do Problema no Figma</a></div>
+      </section>
+</section><section class="etapa" id="e2" aria-labelledby="h-e2">
+  <div class="etapa-cab surge"><span class="n" aria-hidden="true">02</span><div><h2 id="h-e2">Ideação</h2><p>Gerar muitas ideias e escolher o que é entregável.</p></div><span class="tag sr1">SR1</span></div>
+  <section class="chapter" id="m635" data-emoji="💡" data-label="Método 635">
+        <h2><span class="em">💡</span>Método 635</h2>
+        <p class="lead">O Método 635 é uma técnica de Brainwriting para gerar muitas ideias em pouco tempo, evitando que as vozes mais "altas" do grupo dominem a conversa, algo comum no Brainstorming tradicional. O nome é um código: 6 pessoas, 3 ideias, 5 minutos. O método continua funcionando com grupos maiores, e no nosso caso foram 7 pessoas, 3 ideias e 5 minutos.</p>
+        <div class="m635 card" style="margin-top:16px">
+          <div>
+            <div class="seg" role="group" aria-label="Versão do método">
+              <button id="segOrig" aria-pressed="false">Método original</button>
+              <button id="segOurs" aria-pressed="true">Nossa versão</button>
+            </div>
+            <div class="nums">
+              <div><div class="n" id="nP">7</div><span class="l">pessoas</span></div>
+              <div><div class="n">3</div><span class="l">ideias</span></div>
+              <div><div class="n">5</div><span class="l">minutos</span></div>
+            </div>
+          </div>
+          <div class="ppl" id="ppl" aria-hidden="true"></div>
+        </div>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/A8waM0lKYR9iTLCsMCuZ31/M%C3%A9todo-365--Grupo-15-?node-id=0-1&t=jTaNWVd9j8N4Uz81-1">Nosso Método 635 no Figma</a></div>
+      </section><section class="chapter" id="matriz" data-emoji="📈" data-label="Matriz de priorização">
+        <h2><span class="em">📈</span>Matriz de priorização</h2>
+        <p class="lead">Depois de gerar dezenas de ideias, percebemos que não dá para abraçar o mundo. Elaboramos a Matriz de Priorização (Valor vs. Esforço), que dá racionalidade à escolha e separa o que é "sonho" do que é "entregável".</p>
+        <p class="hint">Clique em um quadrante para entender como ler a matriz.</p>
+
+        <div class="matrix">
+          <div class="ylab">Valor (baixo → alto)</div>
+          <div class="board" id="board">
+            <button class="quad" data-q="0" aria-pressed="false"><b>Entregável</b><small>alto valor, baixo esforço</small></button>
+            <button class="quad" data-q="1" aria-pressed="false"><b>Grande aposta</b><small>alto valor, alto esforço</small></button>
+            <button class="quad" data-q="2" aria-pressed="false"><b>Extra</b><small>baixo valor, baixo esforço</small></button>
+            <button class="quad" data-q="3" aria-pressed="false"><b>Sonho</b><small>baixo valor, alto esforço</small></button>
+          </div>
+          <div></div>
+          <div class="xlab">Esforço (baixo → alto)</div>
+        </div>
+        <div class="card qdetail" id="qdetail" aria-live="polite">Cada quadrante mostra o quanto uma ideia entrega de valor em relação ao esforço necessário para realizá-la.</div>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/dfdoMRPCSP4g6FO6eouGfs/Matriz-de-prioriza%C3%A7%C3%A3o-do-m%C3%A9todo-635--Grupo-15-?node-id=0-1&t=181xHhN5XIAEedMk-1">Nossa Matriz no Figma</a></div>
+      </section>
+</section><section class="etapa" id="e3" aria-labelledby="h-e3">
+  <div class="etapa-cab surge"><span class="n" aria-hidden="true">03</span><div><h2 id="h-e3">Validação</h2><p>Testar se a ideia sobrevive ao mundo real.</p></div><span class="tag sr1">SR1</span></div>
+  <section class="chapter" id="dbt" data-emoji="🤖" data-label="Don’t Build This">
+        <h2><span class="em">🤖</span>Don’t Build This (Validação)</h2>
+        <p class="lead">Depois de uma semana gerando e priorizando ideias, descobrimos se o que planejamos sobrevive ao mundo real. Validamos em três tópicos, para evitar custos mais altos no fim do projeto, usando uma plataforma de análise crítica com Inteligência Artificial que encontra furos e problemas de mercado que não enxergamos.</p>
+
+        <div class="tabs" role="tablist" data-tabs="pilares">
+          <button role="tab" aria-selected="true" data-p="p1">Viabilidade técnica</button>
+          <button role="tab" aria-selected="false" data-p="p2">Viabilidade de negócio</button>
+          <button role="tab" aria-selected="false" data-p="p3">Desejabilidade</button>
+        </div>
+        <div class="card">
+          <div class="panel" id="p1">Dá para construir? Avalia se a tecnologia e os recursos disponíveis sustentam a ideia.</div>
+          <div class="panel" id="p2" hidden>Se sustenta? Avalia se existe um modelo viável para o cliente e para o projeto.</div>
+          <div class="panel" id="p3" hidden>As pessoas querem? Avalia se a solução responde a uma necessidade real do público.</div>
+        </div>
+
+        <h3>Como foi o processo</h3>
+        <ol class="steps">
+          <li>Cada integrante pegou a ideia central do projeto.</li>
+          <li>Cada um validou a ideia na IA.</li>
+          <li>Analisamos o prompt e a ideia de quem obteve o maior score e definimos como a ideia principal do projeto.</li>
+        </ol>
+        <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/Kk1CAwM17OUuGD5zy8Kbi0/Don-t-Build-This?node-id=0-1&t=lZrDO7UFh3V6LkHz-1">Don't Build This no Figma</a></div>
+
+        <h3>🚦 Travessia Inteligente Inclusiva Recife (TII Recife)</h3>
+        <div class="tabs" role="tablist" data-tabs="tii">
+          <button role="tab" aria-selected="true" data-p="t1">Contexto</button>
+          <button role="tab" aria-selected="false" data-p="t2">Problema</button>
+          <button role="tab" aria-selected="false" data-p="t3">Solução</button>
+          <button role="tab" aria-selected="false" data-p="t4">Funcionalidades</button>
+          <button role="tab" aria-selected="false" data-p="t5">Protótipo</button>
+          <button role="tab" aria-selected="false" data-p="t6">Evoluções</button>
+          <button role="tab" aria-selected="false" data-p="t7">Implantação</button>
+          <button role="tab" aria-selected="false" data-p="t8">Público e objetivo</button>
+        </div>
+        <div class="card panelbox">
+          <div class="panel" id="t1">Projeto acadêmico de inovação pública para a Prefeitura do Recife.</div>
+          <div class="panel" id="t2" hidden>Pessoas cegas e com baixa visão podem ter dificuldade para identificar o momento seguro de atravessar ruas e avenidas, principalmente em cruzamentos movimentados, durante a noite, em dias chuvosos ou sob forte incidência solar.</div>
+          <div class="panel" id="t3" hidden>Adaptar os semáforos inteligentes do Recife para oferecer comunicação sonora, tátil e visual.</div>
+          <div class="panel" id="t4" hidden><ul>
+            <li>Voz com identidade recifense para mensagens como "Aguarde", "Pode atravessar" e avisos sobre o tempo restante, sob demanda conforme o contexto.</li>
+            <li>Botão tátil acessível, localizado com auxílio de piso tátil.</li>
+            <li>Vibração no botão para transmitir informações de forma tátil.</li>
+            <li>Símbolos luminosos em LED: um pedestre andando (pode atravessar) e uma mão (deve parar).</li>
+            <li>LEDs de alta visibilidade para melhorar a percepção do sinal por pessoas com baixa visão.</li>
+            <li>Sensor de ruído para ajustar o volume das mensagens sonoras ao ambiente.</li></ul></div>
+          <div class="panel" id="t5" hidden>O protótipo será obrigatoriamente desenvolvido com Arduino Uno e deve demonstrar os principais recursos: semáforo, LEDs, botão, vibração, áudio, sensor de ruído e registro de acionamentos.</div>
+          <div class="panel" id="t6" hidden><ul>
+            <li>Autodiagnóstico dos equipamentos.</li>
+            <li>Coleta e análise de dados de utilização.</li>
+            <li>Indicador de confiabilidade dos equipamentos.</li>
+            <li>Plataforma de gestão urbana para a Prefeitura.</li></ul></div>
+          <div class="panel" id="t7" hidden>Começar com projetos-piloto em locais de grande circulação e relevância social, como hospitais, terminais integrados e escolas, e depois expandir para outros cruzamentos.</div>
+          <div class="panel" id="t8" hidden><p><b>Público-alvo:</b> pessoas cegas, pessoas com baixa visão e outros pedestres que possam se beneficiar de travessias mais acessíveis.</p><p style="margin:0"><b>Objetivo:</b> aumentar a autonomia, segurança e inclusão de pessoas com deficiência visual nas travessias urbanas do Recife.</p></div>
+        </div>
+
+        <h3>Simule a travessia</h3>
+        <p class="hint">Demonstração ilustrativa dos recursos do protótipo. A voz usada é a do seu navegador, não a voz recifense do projeto.</p>
+        <div class="card sim">
+          <div class="post">
+            <div class="led stop on" id="ledStop" title="Mão: aguarde">
+              <svg viewBox="0 0 24 24" fill="#ff6b62" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10h.5V3.5a1.5 1.5 0 0 1 3 0V10h.5V4.5a1.5 1.5 0 0 1 3 0V11h.3V7.5a1.5 1.5 0 0 1 3 0V15c0 4-3 7-7 7h-1c-3 0-5-1.6-6.4-4.3L3 14.6a1.5 1.5 0 0 1 2.6-1.4L7 15z"/></svg>
+            </div>
+            <div class="led go" id="ledGo" title="Pedestre andando: pode atravessar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#3de0a0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="13" cy="3.6" r="2" fill="#3de0a0" stroke="none"/>
+                <path d="M12.6 7.6 L11 14"/>
+                <path d="M11 14 L14.6 17.4 L14 22"/>
+                <path d="M11 14 L8 18 L5.8 20.6"/>
+                <path d="M12.3 9.2 L15.6 11.6 L17.8 10.4"/>
+                <path d="M12.1 9.2 L9.2 11 L7.6 13.6"/>
+              </svg>
+            </div>
+            <div class="count" id="count" aria-hidden="true"></div>
+            <button class="press" id="press" aria-label="Botão tátil de travessia">🔘</button>
+          </div>
+          <div class="simside">
+            <div class="msg stop" id="msg" role="status" aria-live="polite">Aguarde</div>
+            <p class="hint" id="submsg" style="margin:0">Aperte o botão para pedir a travessia.</p>
+            <div class="ctrl">
+              <div>
+                <label for="noise">Ruído do ambiente: <span id="noiseV">40</span>%</label>
+                <input type="range" id="noise" min="0" max="100" value="40">
+                <div class="hint" style="margin-top:4px">Volume das mensagens: <b id="volV">55</b>%</div>
+                <div class="meter"><b id="volBar"></b></div>
+              </div>
+              <label class="check"><input type="checkbox" id="sound" checked>Voz ligada</label>
+              <div>
+                <b style="font-size:14.5px">Registro de acionamentos</b>
+                <ul class="log" id="log"><li>Nenhum acionamento ainda.</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>💭 Feedback da IA (ChatGPT simulando o Don't Build This)</h3>
+        <p>A IA avaliou o projeto em seis critérios, cada um com nota de 0 a 100, e calculou a média como score geral.</p>
+        <div class="crit"><span>❤️ Desejabilidade</span><span>🔧 Viabilidade técnica</span><span>💰 Viabilidade de negócio</span><span>📈 Escalabilidade</span><span>🚀 Inovação</span><span>♿ Impacto social</span></div>
+        <details class="acc"><summary>Ver resumo do prompt utilizado</summary><div class="body">
+<pre class="prompt" id="promptTxt">Quero que você atue como uma plataforma de validação de startups, inovação pública e produtos tecnológicos. Avalie a proposta utilizando EXATAMENTE estes 6 critérios: Desejabilidade; Viabilidade Técnica (considerando que o protótipo será feito com Arduino Uno); Viabilidade de Negócio; Escalabilidade; Inovação; Impacto Social.
+
+Para cada critério, atribua uma nota de 0 a 100 e faça uma avaliação curta e objetiva. Calcule a média das 6 notas e apresente um SCORE GERAL de 0 a 100.
+
+Faça uma avaliação realista, considere pontos fortes e riscos, diferencie o que é protótipo do que é evolução futura e considere que o cliente é a Prefeitura do Recife.
+
+Responda em formato fixo: nome da ideia, problema/solução, feedback da IA, veredito (APROVADA / PRECISA DESENVOLVER / REPROVADA) e tabela de avaliação por critérios.</pre>
+          <button class="btn ghost" id="copyP">Copiar prompt</button>
+        </div></details>
+      </section>
+</section><section class="etapa" id="e4" aria-labelledby="h-e4">
+  <div class="etapa-cab surge"><span class="n" aria-hidden="true">04</span><div><h2 id="h-e4">Refinamento</h2><p>Ajustar a ideia central e aprender com o que já existe.</p></div><span class="tag sr1">SR1</span></div>
+  <section class="chapter" id="bench" data-emoji="📊" data-label="Refinamento e Benchmark">
+        <h2><span class="em">📊</span>Refinamento da ideação e Benchmark</h2>
+        <div class="tabs" role="tablist" data-tabs="rb">
+          <button role="tab" aria-selected="true" data-p="r1">Refinamento da ideação</button>
+          <button role="tab" aria-selected="false" data-p="r2">Benchmark</button>
+        </div>
+        <div class="card">
+          <div class="panel" id="r1">
+            <p>É a etapa em que as ideias iniciais são analisadas, ajustadas e melhoradas para ficarem mais claras, viáveis e impactantes. Nem toda ideia é aplicável, então selecionamos, combinamos e aprimoramos as melhores, transformando conceitos criativos em soluções concretas.</p>
+            <p style="margin:0">Com isso, refinamos a ideia central do projeto. Estes são os seis elementos da ideia principal refinada (clique para ver os detalhes):</p>
+            <div class="feats" id="feats">
+              <button class="feat" aria-expanded="false"><span class="h"><span>🗣️</span>Voz com identidade recifense</span><span class="d">Mensagens como "Aguarde" e "Pode atravessar", além de avisos de tempo restante, sob demanda conforme o contexto.</span></button>
+              <button class="feat" aria-expanded="false"><span class="h"><span>🔘</span>Botão tátil</span><span class="d">Acessível e localizado com auxílio de piso tátil.</span></button>
+              <button class="feat" aria-expanded="false"><span class="h"><span>📳</span>Vibração no botão</span><span class="d">Transmite informações de forma tátil.</span></button>
+              <button class="feat" aria-expanded="false"><span class="h"><span>🚶</span>Símbolos luminosos em LED</span><span class="d">Um pedestre andando indica que pode atravessar e uma mão indica que deve parar.</span></button>
+              <button class="feat" aria-expanded="false"><span class="h"><span>💡</span>LEDs de alta visibilidade</span><span class="d">Melhoram a percepção do sinal por pessoas com baixa visão.</span></button>
+              <button class="feat" aria-expanded="false"><span class="h"><span>🔊</span>Sensor de ruído</span><span class="d">Ajusta o volume das mensagens sonoras de acordo com o ambiente.</span></button>
+            </div>
+          </div>
+          <div class="panel" id="r2" hidden>
+            <p>O Benchmark pesquisa o que outras pessoas, empresas ou projetos já fizeram em situações semelhantes. Com essa análise dá para aprender com boas práticas, evitar erros comuns e adaptar ideias de forma inovadora ao nosso projeto.</p>
+            <div class="row" style="margin-top:8px">
+  <a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/wje7HPm62oMb1ueUBNRLAu/Benchmark?node-id=0-1&t=oM7CGOKYJ6GfKNh2-0">Nosso Benchmark no Figma</a>
+            </div>
+          </div>
+        </div>
+      </section>
+</section><section class="etapa" id="e5" aria-labelledby="h-e5">
+  <div class="etapa-cab surge"><span class="n" aria-hidden="true">05</span><div><h2 id="h-e5">Modelagem e planejamento</h2><p>Organizar a proposta e o tempo do projeto.</p></div><span class="tag sr2">SR2</span></div>
+  <section class="chapter" id="sr2-canvas" data-emoji="💻" data-label="Canvas de modelagem prática">
+    <h2><span class="em">💻</span>Canvas de modelagem prática</h2>
+    <p class="lead">O <b>Canvas de Modelagem Prática</b> é uma ferramenta para organizar, de forma simples e visual, os principais elementos do seu projeto. Ele ajuda a alinhar o time, documentar a proposta e dar clareza sobre como a solução funciona.</p>
+    <img class="zoom larga" src="img/sr2/canvas-modelagem.jpg" alt="Canvas de modelagem prática do NoisyLight" loading="lazy">
+    <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/DckLihc2iYdafNpEZWYSKF/Canvas-de-Modelagem-Pr%C3%A1tica--Grupo-15-?node-id=0-1&amp;t=XwKiQMqhmYeNzvF9-1">Nosso Canvas de modelagem prática - Figma</a></div>
+  </section><section class="chapter" id="sr2-cronograma" data-emoji="🗓️" data-label="Cronograma">
+    <h2><span class="em">🗓️</span>Cronograma</h2>
+    <p class="lead">A criação do <b>cronograma</b> consiste em organizar as etapas do projeto no tempo, definindo atividades, prazos, responsáveis e dependências. Ele orienta a execução, facilita o acompanhamento do progresso, reduz riscos e garante alinhamento do time desde o início até a entrega final.</p>
+    <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.figma.com/board/GwmGcS9Gu71pEZaFlCwlbe/Cronograma?node-id=0-1&amp;t=zBPOt20Fd5VdvTFm-1">Nosso Cronograma - Figma</a></div>
+  </section>
+</section><section class="etapa" id="e6" aria-labelledby="h-e6">
+  <div class="etapa-cab surge"><span class="n" aria-hidden="true">06</span><div><h2 id="h-e6">Protótipo não funcional</h2><p>Visualizar e comunicar a solução antes de programar.</p></div><span class="tag sr2">SR2</span></div>
+  <section class="chapter" id="sr2-prototipo" data-emoji="💻" data-label="Protótipo não funcional">
+    <h2><span class="em">💻</span>Protótipo não funcional</h2>
+    <p class="lead">Um <b>protótipo não funcional</b>, também chamado de modelo de aparência, mockup ou protótipo de baixa/média fidelidade, é uma representação da sua solução, sem a necessidade de estar programada ou rodando. O objetivo é visualizar, comunicar e validar a ideia com outras pessoas antes de investir tempo em desenvolvimento.</p>
+    <h3>Wireframe:</h3>
+    <img class="zoom larga" src="img/sr2/wireframe.jpg" alt="Wireframe do semáforo com anotações" loading="lazy">
+    <h3>Protótipo não funcional:</h3>
+    <div class="gal g4"><img class="zoom " src="img/sr2/prototipo-1.jpg" alt="Protótipo não funcional, foto 1" loading="lazy"><img class="zoom " src="img/sr2/prototipo-2.jpg" alt="Protótipo não funcional, foto 2" loading="lazy"><img class="zoom " src="img/sr2/prototipo-3.jpg" alt="Protótipo não funcional, foto 3" loading="lazy"><img class="zoom " src="img/sr2/prototipo-4.jpg" alt="Protótipo não funcional, foto 4" loading="lazy"></div>
+    <h3>⚙️ Registros da montagem:</h3>
+    <div class="gal g3"><img class="zoom " src="img/sr2/montagem-1.jpg" alt="Registro da montagem, foto 1" loading="lazy"><img class="zoom " src="img/sr2/montagem-2.jpg" alt="Registro da montagem, foto 2" loading="lazy"><img class="zoom " src="img/sr2/montagem-3.jpg" alt="Registro da montagem, foto 3" loading="lazy"><img class="zoom " src="img/sr2/montagem-4.jpg" alt="Registro da montagem, foto 4" loading="lazy"><img class="zoom " src="img/sr2/montagem-5.jpg" alt="Registro da montagem, foto 5" loading="lazy"><img class="zoom " src="img/sr2/montagem-6.jpg" alt="Registro da montagem, foto 6" loading="lazy"></div>
+    <p class="hint">Clique em uma foto para ampliar.</p>
+  </section>
+</section><section class="etapa" id="e7" aria-labelledby="h-e7">
+  <div class="etapa-cab surge"><span class="n" aria-hidden="true">07</span><div><h2 id="h-e7">Circuito e componentes</h2><p>Simular o circuito e definir os materiais.</p></div><span class="tag sr2">SR2</span></div>
+  <section class="chapter" id="sr2-tinkercad" data-emoji="⚙️" data-label="Tinkercad">
+    <h2><span class="em">⚙️</span>Tinkercad</h2>
+    <p class="lead">A <b>montagem no Tinkercad</b> consiste em simular o circuito do sistema em ambiente virtual, posicionando os componentes, realizando as conexões e programando o microcontrolador antes da montagem física. Ela permite testar o funcionamento, identificar erros de ligação ou de código com antecedência e reduzir custos e retrabalho, garantindo mais segurança na construção do protótipo real.</p>
+    <img class="zoom larga" src="img/sr2/tinkercad.jpg" alt="Circuito do NoisyLight montado no Tinkercad" loading="lazy">
+    <h3>Como ler o circuito:</h3>
+    <p class="lead">O circuito representa o funcionamento de um semáforo de pedestres acessível. Para facilitar a leitura, ele pode ser dividido em quatro blocos, todos conectados ao mesmo <b>Arduino Uno</b>, que funciona como o “cérebro” do sistema: ele recebe as informações dos sensores e do botão e decide quando acender as luzes, emitir mensagens de voz e acionar a vibração.</p>
+    <div class="tabs" role="tablist" data-tabs="circuito"><button role="tab" aria-selected="true" data-p="cb0">Base do circuito</button><button role="tab" aria-selected="false" data-p="cb1">Botão de acionamento</button><button role="tab" aria-selected="false" data-p="cb2">Áudio e ajuste automático de volume</button><button role="tab" aria-selected="false" data-p="cb3">Sinalização luminosa</button></div>
+    <div class="card"><div class="panel" id="cb0"><p class="olhinho">1. Base do circuito</p><p>Estes componentes são usados por todas as partes do sistema:</p><ul class="pecas"><li><b>Arduino Uno:</b> controla todo o funcionamento e executa a programação.</li><li><b>Protoboard:</b> placa onde os componentes são encaixados e interligados sem necessidade de solda.</li><li><b>Jumpers:</b> fios que fazem as conexões entre o Arduino e os componentes.</li><li><b>Resistores:</b> limitam a corrente elétrica, protegendo LEDs e outros componentes.</li><li><b>Fonte de alimentação:</b> fornece a energia necessária para o sistema funcionar.</li></ul></div><div class="panel" id="cb1" hidden><p class="olhinho">2. Botão de acionamento</p><p>É por aqui que o pedestre solicita a travessia.</p><ul class="pecas"><li><b>Push button (botão tátil):</b> ao ser pressionado, envia um sinal ao Arduino. Na versão real, ele fica em local acessível e é encontrado com auxílio do piso tátil.</li><li><b>Motor vibratório:</b> vibra no botão para transmitir informações pelo toque, como confirmar o acionamento e indicar quando é possível atravessar.</li></ul></div><div class="panel" id="cb2" hidden><p class="olhinho">3. Áudio e ajuste automático de volume</p><p>Responsável pelas mensagens sonoras, com voz de identidade recifense, como “Aguarde”, “Pode atravessar” e avisos sobre o tempo restante.</p><ul class="pecas"><li><b>DFPlayer + cartão microSD:</b> o cartão armazena os áudios gravados e o DFPlayer os reproduz conforme o comando do Arduino.</li><li><b>Alto-falante:</b> emite as mensagens de voz.</li><li><b>Buzzer passivo:</b> emite sinais sonoros curtos de apoio, como bipes de alerta.</li><li><b>Medidor de nível sonoro (dBA, calibrável):</b> mede o barulho do ambiente para que o Arduino aumente ou diminua o volume das mensagens, mantendo-as audíveis sem incomodar.</li></ul></div><div class="panel" id="cb3" hidden><p class="olhinho">4. Sinalização luminosa</p><p>Garante que o sinal seja percebido também por pessoas com baixa visão.</p><ul class="pecas"><li><b>Display TFT colorido:</b> exibe os símbolos do semáforo, o pedestre andando (pode atravessar) e a mão (deve parar).</li><li><b>LEDs (RGB ou comuns) de alta visibilidade:</b> reforçam a indicação de verde e vermelho.</li><li><b>Faixa de LED embutida no piso:</b> com cerca de 60 cm, fica na calçada e acende verde quando o sinal abre e vermelha quando fecha.</li></ul></div></div>
+    <div class="aviso2"><b>Resumindo o funcionamento:</b> o pedestre pressiona o botão → o Arduino registra o pedido → enquanto aguarda, o sistema informa por voz, luz e vibração → quando o sinal abre, os LEDs, o display e a faixa no piso ficam verdes, a mensagem “Pode atravessar” é reproduzida no volume adequado ao ambiente e o botão vibra → próximo ao fim do tempo, avisos indicam o tempo restante até o sinal fechar.</div>
+  </section><section class="chapter" id="sr2-componentes" data-emoji="⚒️" data-label="Componentes">
+    <h2><span class="em">⚒️</span>Componentes</h2>
+    <p class="lead">A definição dos <b>componentes</b> consiste em levantar todos os materiais eletrônicos e estruturais necessários para a construção do sistema, como sensores, atuadores, microcontrolador e itens de conexão. Ela orienta a compra e a organização dos materiais, evita a falta de peças durante a montagem e garante que cada componente seja compatível com o funcionamento planejado do projeto.</p>
+    <h3>Componentes estruturais:</h3>
+    <div class="card"><ul class="pecas">
+      <li>Cano pvc grossura do pulso, meio metro;</li>
+      <li>Tinta preta para pintar o cano(pergunta para o atendente para ter certeza);</li>
+      <li>Ripa de madeira de 50cm x 25 grossura maior que um dedo;</li>
+      <li>Tintas pretas, brancas e amarelas para pintar a madeira.</li></ul></div>
+    <h3>Componentes eletrônicos:</h3>
+    <div class="grupos"><div class="card grupo"><p class="olhinho">--&gt; Base do circuito</p><ul><li>Arduino Uno</li><li>Protoboard</li><li>Kit de resistores</li><li>Jumpers</li><li>Fonte de alimentação</li></ul></div><div class="card grupo"><p class="olhinho">--&gt; Botão de acionamento</p><ul><li>Push button (botão tátil)</li><li>Motor vibratório</li></ul></div><div class="card grupo"><p class="olhinho">--&gt; Áudio e ajuste de volume</p><ul><li>Módulo DFPlayer Mini</li><li>Cartão microSD compatível</li><li>Alto-falante</li><li>Buzzer passivo</li><li>Medidor de nível sonoro em dBA (calibrável)</li></ul></div><div class="card grupo"><p class="olhinho">--&gt; Sinalização luminosa</p><ul><li>Display TFT colorido</li><li>LEDs de alta visibilidade (RGB ou comuns, verde e vermelho)</li><li>Faixa de LED (cerca de 60 cm)</li></ul></div></div>
+  </section>
+</section><section class="etapa" id="e8" aria-labelledby="h-e8">
+  <div class="etapa-cab surge"><span class="n" aria-hidden="true">08</span><div><h2 id="h-e8">Montagem física</h2><p>Construir as partes externa e interna do protótipo.</p></div><span class="tag sr2">SR2</span></div>
+  <section class="chapter" id="sr2-construcao" data-emoji="🔨" data-label="Construção do protótipo">
+    <h2><span class="em">⚒️</span>Construção da parte externa e interna do protótipo</h2>
+    <p class="lead">Começamos a produzir a parte externa, fazendo o corte do cano PVC para a estrutura do poste, lixando e pintando de preto. Como também, começamos a organizar o circuito de forma física, utilizando o nosso circuito feito no Tinkercad, substituindo algumas peças que não tinham no site.</p>
+    <p class="lead">Também foi feita a organização das medidas na escala de 1:4 para o protótipo. E com isso, produzimos uma modelagem 3D para, próxima semana, fazer o corteà laser nas placas de MDF, que foram compradas esta semana.</p>
+  </section><section class="chapter" id="sr2-continuacao" data-emoji="🧰" data-label="Continuação da construção">
+    <h2><span class="em">⚒️</span>Continuação da construção da parte externa e interna do protótipo</h2>
+    <p class="lead">Esta semana, continuamos com a produção da parte externa do protótipo, fazendo as modelagens 3D e os cortes à laser do MDF para a montagemd e algumas partes do semáforo. Como também, continuamos na organização do circuito físico.</p>
+    <p class="lead">Foi criado um GitHub para repositório para nosso código: <a href="https://github.com/TiagoOEmilio/Noisy-light" target="_blank" rel="noopener">Clique aqui!</a></p>
+  </section>
+</section></div>
+</div>
+<nav class="wrap proxima" aria-label="Continuar navegando"><a href="solucao.html"><small>← 03 · Anterior</small><b>A Solução</b></a><a class="dir" href="projeto.html"><small>Próxima · 05 →</small><b>O Projeto</b></a></nav>
+</main>
+<footer class="rodape"><div class="wrap">
+  <div><a class="marca" href="index.html" style="margin-bottom:16px"><img src="img/logo.png" alt=""><span>Noisy<i>Light</i></span></a>
+    <p>Projeto do Grupo 15 de Projeto 1 (2026.2) da CESAR School.</p></div>
+  <div><h4>Páginas</h4><ul><li><a href="index.html">01 · Início</a></li><li><a href="problema.html">02 · O Problema</a></li><li><a href="solucao.html">03 · A Solução</a></li><li><a href="desenvolvimento.html">04 · Desenvolvimento</a></li><li><a href="projeto.html">05 · O Projeto</a></li><li><a href="materiais.html">06 · Materiais</a></li></ul></div>
+  <div><h4>Materiais</h4><ul><li><a href="materiais.html#figma">Quadros no Figma</a></li><li><a href="materiais.html">Apresentação e Notion</a></li><li><a href="https://github.com/TiagoOEmilio/Noisy-light" target="_blank" rel="noopener">Código no GitHub</a></li></ul></div>
+  <div class="base"><span>NoisyLight · Grupo 15 · CESAR School</span><span>Ilustração do Recife: Pedro Melo</span></div>
+</div></footer>
+<div class="lbx" id="lbx" role="dialog" aria-label="Foto ampliada" tabindex="-1"><img alt=""><p></p></div>
+<script src="js/nl.js?v=3"></script>
+<script>
+(function(){var $=(s,r=document)=>r.querySelector(s);var $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+/* ---------- Linha do tempo ---------- */
+  const tlTexts = [
+    'Ponto de partida: o tema ou a questão que dá início à linha do tempo.',
+    'Passado (de onde viemos): o contexto que explica como chegamos até aqui.',
+    'Presente (onde estamos): o problema como ele existe hoje.',
+    'Futuro (para onde queremos ir): a visão que a equipe quer construir.'
+  ];
+  const tlBtns = $$('#tl button');
+  function setTl(i){
+    tlBtns.forEach((b,k)=>{
+      b.setAttribute('aria-selected', k===i);
+      b.classList.toggle('past', k<i);
+    });
+    $('#tlFill').style.width = (i*25) + '%';
+    $('#tlText').textContent = tlTexts[i];
+  }
+  tlBtns.forEach((b,k)=>b.addEventListener('click', ()=>setTl(k)));
+  setTl(0);
+
+  /* ---------- Cartas viráveis ---------- */
+  $$('.flip').forEach(c=>{
+    const toggle = ()=>{ c.setAttribute('aria-pressed', c.classList.toggle('on')); };
+    c.addEventListener('click', toggle);
+    c.addEventListener('keydown', e=>{
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+    });
+  });
+
+  /* ---------- Método 635 ---------- */
+  const nP = $('#nP'), segO = $('#segOrig'), segU = $('#segOurs'), ppl = $('#ppl');
+  function setPeople(n, pop){
+    nP.textContent = n;
+    if(pop){ nP.classList.add('pop'); setTimeout(()=>nP.classList.remove('pop'), 250); }
+    segO.setAttribute('aria-pressed', n===6);
+    segU.setAttribute('aria-pressed', n===7);
+    ppl.innerHTML = '';
+    for(let i=0;i<n;i++){
+      const s = document.createElement('span');
+      s.textContent = '🧑';
+      s.style.animationDelay = (i*60) + 'ms';
+      ppl.appendChild(s);
+    }
+  }
+  segO.addEventListener('click', ()=>setPeople(6,true));
+  segU.addEventListener('click', ()=>setPeople(7,true));
+  setPeople(7,false);
+
+  /* ---------- Matriz: leitura dos quadrantes ---------- */
+  const qText = [
+    '<b>Entregável:</b> entrega muito valor e exige pouco esforço. São as ideias que dá para realizar dentro do projeto.',
+    '<b>Grande aposta:</b> entrega muito valor, mas exige muito esforço. Pedem planejamento e podem ficar como evolução futura.',
+    '<b>Extra:</b> exige pouco esforço, mas entrega pouco valor. Só entram se sobrar tempo.',
+    '<b>Sonho:</b> exige muito esforço para entregar pouco valor. É o que fica de fora por enquanto.'
+  ];
+  const quads = $$('.quad');
+  quads.forEach(q=>q.addEventListener('click', ()=>{
+    quads.forEach(o=>o.setAttribute('aria-pressed', o===q));
+    $('#qdetail').innerHTML = qText[+q.dataset.q];
+  }));
+
+  /* ---------- Simulador da travessia ---------- */
+  const ledStop = $('#ledStop'), ledGo = $('#ledGo'), msg = $('#msg'), submsg = $('#submsg');
+  const press = $('#press'), count = $('#count'), noise = $('#noise'), log = $('#log'), sound = $('#sound');
+  let state = 'wait', presses = 0, tmr2 = null;
+
+  function vol(){ return Math.min(1, 0.3 + 0.7*(+noise.value)/100); }
+  function updVol(){
+    $('#noiseV').textContent = noise.value;
+    const v = Math.round(vol()*100);
+    $('#volV').textContent = v;
+    $('#volBar').style.width = v + '%';
+  }
+  noise.addEventListener('input', updVol); updVol();
+
+  function speak(t){
+    if(!sound.checked || !('speechSynthesis' in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t);
+      u.lang = 'pt-BR'; u.volume = vol();
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function buzz(ms){
+    try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){}
+    press.classList.add('buzz');
+    setTimeout(()=>press.classList.remove('buzz'), Math.min(ms,300));
+  }
+  function setWait(){
+    state = 'wait';
+    ledStop.classList.add('on'); ledGo.classList.remove('on');
+    msg.textContent = 'Aguarde'; msg.className = 'msg stop';
+    submsg.textContent = 'Aperte o botão para pedir a travessia.';
+    count.textContent = ''; press.disabled = false;
+  }
+  function setGo(){
+    state = 'go';
+    ledStop.classList.remove('on'); ledGo.classList.add('on');
+    msg.textContent = 'Pode atravessar'; msg.className = 'msg go';
+    speak('Pode atravessar');
+    let rem = 10;
+    count.textContent = rem + 's';
+    submsg.textContent = 'Tempo restante para atravessar.';
+    tmr2 = setInterval(()=>{
+      rem--; count.textContent = rem + 's';
+      buzz(60);
+      if(rem === 5) speak('Faltam 5 segundos');
+      if(rem <= 0){ clearInterval(tmr2); speak('Aguarde'); setWait(); }
+    }, 1000);
+  }
+  press.addEventListener('click', ()=>{
+    if(state !== 'wait') return;
+    state = 'req'; press.disabled = true;
+    presses++;
+    const li = document.createElement('li');
+    li.textContent = '#' + presses + ' às ' + new Date().toLocaleTimeString('pt-BR') + ' (ruído ' + noise.value + '%, volume ' + Math.round(vol()*100) + '%)';
+    if(presses === 1) log.innerHTML = '';
+    log.insertBefore(li, log.firstChild);
+    while(log.children.length > 5) log.removeChild(log.lastChild);
+    buzz(200);
+    msg.textContent = 'Pedido recebido'; msg.className = 'msg stop';
+    submsg.textContent = 'Aguarde o sinal abrir.';
+    speak('Aguarde');
+    setTimeout(setGo, 2500);
+  });
+  setWait();
+
+  /* ---------- Refinamento: cartões expansíveis ---------- */
+  $$('.feat').forEach(f=>f.addEventListener('click', ()=>{
+    f.setAttribute('aria-expanded', f.getAttribute('aria-expanded') !== 'true');
+  }));
+
+  /* ---------- Copiar prompt ---------- */
+  $('#copyP').addEventListener('click', function(){
+    const btn = this, txt = $('#promptTxt').textContent;
+    const done = ()=>{ btn.textContent = 'Copiado!'; setTimeout(()=>btn.textContent = 'Copiar prompt', 1800); };
+    const fallback = ()=>{
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); done();
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    }else fallback();
+  });
+})();
+
+</script>
+</body>
+</html>

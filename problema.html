@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Problema · NoisyLight</title>
+<meta name="description" content="Como é atravessar hoje no Recife sem enxergar o sinal, e quantos semáforos têm sinal sonoro.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nl.css?v=3">
+<style>
+:root{--primary:var(--noite);--primary-dark:var(--asfalto);--primary-soft:#E2D6BF;--surface:var(--papel);--line:var(--linha);
+--muted:var(--tinta-2);--ink:var(--tinta);--accent:var(--sinal);--accent-ink:var(--noite);--go:var(--siga);--stop:var(--pare);--amber:var(--sinal);
+--font-title:var(--f-tit);--font-body:var(--f-txt);--font-mono:var(--f-mono);--tinta-l:var(--sinal-txt);--bg:var(--calcada)}
+
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:var(--e2)}
+.comp .card{padding:var(--e4)}
+.comp h3{font-size:28px;margin:6px 0 var(--e2)}
+.comp .tipo{display:flex;align-items:center;gap:10px;font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sinal-txt)}
+.comp .tipo svg{width:22px;height:22px;color:var(--noite)}
+@media(max-width:760px){.comp{grid-template-columns:1fr}}
+.dados{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e5);align-items:center}
+.pontos10{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;max-width:460px;margin:var(--e3) 0}
+.pontos10 i{aspect-ratio:1;border-radius:50%;background:rgba(234,224,206,.14)}
+.pontos10 i.on{background:var(--sinal);box-shadow:0 0 0 6px rgba(255,132,0,.18)}
+.stat{display:flex;gap:var(--e3);flex-wrap:wrap}
+.stat div{border-left:3px solid var(--sinal);padding-left:14px}
+.stat b{display:block;font:600 clamp(34px,4.6vw,54px)/1 var(--f-mono);color:#fff;letter-spacing:-.02em}
+.stat span{font-size:14.5px;color:rgba(234,224,206,.75)}
+@media(max-width:820px){.dados{grid-template-columns:1fr}}
+.fecho{text-align:left}
+.fecho .citacao{max-width:30ch}
+#sim-hoje *{box-sizing:border-box}
+#sim-hoje{--creme:#F6F0E4;--creme2:#E2D6BF;--azul:#13244A;--laranja:#FF8400;--ambar:#E8AC4F;--azulclaro:#3B6FB6;--neblina:#9DBBC8;--verde:#2E9E62;--verm:#D64533}
+#sim-hoje h1,#sim-hoje h2,#sim-hoje h3{font-family:Lexend,Arial,sans-serif;margin:0}
+#sim-hoje .top p{font-size:18px;line-height:1.55;max-width:64ch;margin:0}
+#sim-hoje .demo{background:var(--azul);color:#fff;border-radius:22px;padding:18px 20px;margin-top:22px}
+#sim-hoje .demo h2{font-size:20px;font-weight:600}
+#sim-hoje .demo .hint{font-size:13px;line-height:1.4;color:#C9D3E8;margin:4px 0 12px;max-width:80ch}
+#sim-hoje .demo-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+#sim-hoje .cena{border-radius:14px;overflow:hidden;background:#0C1935}
+#sim-hoje .cena svg{display:block;width:100%;height:auto;transition:filter .5s}
+#sim-hoje .cena.cega svg{filter:brightness(.12) blur(2px)}
+#sim-hoje .cena.perigo{animation:perigo .7s}
+@keyframes perigo{0%,100%{box-shadow:none}30%,70%{box-shadow:0 0 0 5px var(--verm) inset}}
+#sim-hoje .status{font-family:Lexend,Arial,sans-serif;font-weight:600;font-size:17px;line-height:1.25;margin:10px 0 0;min-height:44px}
+#sim-hoje .ctrl{display:grid;grid-template-columns:1fr;gap:10px}
+#sim-hoje .grp b{display:block;font-size:12px;color:#C9D3E8;font-weight:700;margin-bottom:5px}
+#sim-hoje .chips{display:flex;flex-wrap:wrap;gap:6px}
+#sim-hoje .chip{border:2px solid #5B6C93;background:transparent;color:#C9D3E8;border-radius:999px;padding:6px 12px;font:700 14px "Atkinson Hyperlegible",Arial,sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+#sim-hoje .chip[aria-pressed=true]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+#sim-hoje .acoes{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+#sim-hoje .btn{border:0;border-radius:999px;background:var(--laranja);color:#fff;font:700 15px "Atkinson Hyperlegible",Arial,sans-serif;padding:11px 16px;cursor:pointer;transition:transform .15s,background .15s}
+#sim-hoje .btn:hover{background:#F08A40}
+#sim-hoje .btn:active{transform:scale(.97)}
+#sim-hoje .btn.b2{background:#2E4A86}
+#sim-hoje .btn.b2:hover{background:var(--azulclaro)}
+#sim-hoje .res{margin-top:12px;background:#1E3260;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;color:#fff;min-height:64px}
+#sim-hoje .placar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#sim-hoje .placar div{background:#1E3260;border-radius:12px;padding:8px 12px;font-size:12px;color:#C9D3E8}
+#sim-hoje .placar b{display:block;font-size:20px;color:#fff;font-family:Lexend,Arial,sans-serif}
+#sim-hoje :focus-visible{outline:3px solid var(--azulclaro);outline-offset:2px}
+#sim-hoje .demo :focus-visible{outline-color:var(--ambar)}
+@media (max-width:760px){#sim-hoje .demo-grid{grid-template-columns:1fr;gap:12px}}
+@media (prefers-reduced-motion:reduce){#sim-hoje *{transition:none!important;animation:none!important}}
+#sim-hoje .demo>h2,#sim-hoje .demo>.hint{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#sim-hoje .demo{position:relative;margin-top:0;padding:24px;border-radius:22px}
+#sim-hoje .demo h2{color:#fff;font-size:22px}
+#sim-hoje .chip[aria-pressed=true]{color:#13244A}
+#sim-hoje .btn{color:#13244A;min-height:48px}
+#sim-hoje .btn.b2{color:#fff}
+#sim-hoje .demo .hint{font-size:14.5px}
+</style>
+</head>
+<body data-p="problema">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="nav"><div class="nav-in">
+  <a class="marca" href="index.html" aria-label="NoisyLight, página inicial"><img src="img/logo.png" alt=""><span>Noisy<i>Light</i></span></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><i></i>Menu</button>
+  <nav aria-label="Páginas do site"><ul class="menu" id="menu"><li><a href="index.html"><small>01</small>Início</a></li><li><a href="problema.html" aria-current=page><small>02</small>O Problema</a></li><li><a href="solucao.html"><small>03</small>A Solução</a></li><li><a href="desenvolvimento.html"><small>04</small>Desenvolvimento</a></li><li><a href="projeto.html"><small>05</small>O Projeto</a></li><li><a href="materiais.html"><small>06</small>Materiais</a></li></ul></nav>
+</div></header>
+<main id="conteudo" tabindex="-1">
+<header class="capa"><div class="wrap"><svg class="aneis" viewBox="0 0 760 760" aria-hidden="true"><circle cx="380" cy="380" r="70"/><circle cx="380" cy="380" r="140"/><circle cx="380" cy="380" r="215"/><circle cx="380" cy="380" r="290"/><circle cx="380" cy="380" r="365"/><circle class="pulso" cx="380" cy="380" r="365"/></svg>
+  <span class="num" aria-hidden="true">02 / 06</span>
+  <p class="olho">O Problema</p><h1>Quando só a <em>luz</em> avisa</h1>
+  <p class="lead">Pessoas com deficiência visual têm dificuldade para identificar o momento certo de atravessar, principalmente onde há muito fluxo de veículos e ruído alto.</p>
+</div><div class="zebra" aria-hidden="true"></div></header>
+<section class="secao" aria-labelledby="t-sim"><div class="wrap">
+  <div class="cab surge"><div><p class="olho">Experimente</p><h2 id="t-sim">Como é atravessar hoje no Recife</h2></div>
+    <p>Simulação de um semáforo de pedestre acionado por botão. Aperte o botão, espere o sinal e atravesse. Depois escolha "Sem enxergar" para ouvir o som da rua e tentar acertar o momento só por ele.</p></div>
+  <div id="sim-hoje" class="surge"><!-- SIMULADOR: semáforo de hoje -->
+  <section class="demo" aria-labelledby="dt">
+    <h2 id="dt">Como é atravessar hoje no Recife</h2>
+    <p class="hint">Simulação de um semáforo de pedestre acionado por botão. Aperte o botão, espere o sinal e atravesse. Depois escolha "Sem enxergar" para ouvir o som da rua e tentar acertar o momento só por ele.</p>
+
+    <div class="demo-grid">
+      <div class="col-cena">
+        <div class="cena" id="cena">
+          <svg viewBox="0 0 600 300" role="img" aria-label="Cruzamento com faixa de pedestres, carros e semáforos">
+            <rect width="600" height="300" fill="#2B3A63"/>
+            <rect y="90" width="600" height="120" fill="#0C1935"/>
+            <g fill="#26365C"><rect x="20" y="147" width="40" height="5"/><rect x="90" y="147" width="40" height="5"/><rect x="160" y="147" width="40" height="5"/><rect x="420" y="147" width="40" height="5"/><rect x="490" y="147" width="40" height="5"/><rect x="560" y="147" width="40" height="5"/></g>
+            <rect x="270" y="92" width="4" height="116" fill="#fff" opacity=".6"/>
+            <g fill="#fff" opacity=".85" id="zebra"></g>
+            <g id="cars"></g>
+            <!-- semáforo de carros -->
+            <rect x="236" y="26" width="24" height="62" rx="6" fill="#000"/>
+            <circle id="cr" cx="248" cy="40" r="7" fill="#26365C"/><circle id="cy" cx="248" cy="57" r="7" fill="#26365C"/><circle id="cg" cx="248" cy="74" r="7" fill="#26365C"/>
+            <!-- semáforo de pedestres + botão -->
+            <rect x="352" y="30" width="24" height="52" rx="6" fill="#000"/>
+            <circle id="pr" cx="364" cy="46" r="8" fill="#26365C"/><circle id="pg" cx="364" cy="68" r="8" fill="#26365C"/>
+            <rect x="386" y="36" width="16" height="30" rx="4" fill="#3A4B7A"/><circle id="bt" cx="394" cy="51" r="5" fill="#8896B8"/>
+            <g id="ped"><circle cx="310" cy="70" r="9" fill="#E8AC4F"/><rect x="304" y="79" width="12" height="16" rx="5" fill="#E8AC4F"/></g>
+          </svg>
+        </div>
+        <div class="status" id="status" aria-live="polite"></div>
+      </div>
+
+      <div class="col-ctrl">
+        <div class="ctrl">
+          <div class="grp"><b>Como você percebe a rua</b>
+            <div class="chips" role="group" aria-label="Percepção">
+              <button class="chip" data-g="modo" data-v="ver" aria-pressed="true">Vendo</button>
+              <button class="chip" data-g="modo" data-v="cego" aria-pressed="false">Sem enxergar</button>
+            </div></div>
+          <div class="grp"><b>Tipo de semáforo</b>
+            <div class="chips" role="group" aria-label="Tipo de semáforo">
+              <button class="chip" data-g="eq" data-v="comum" aria-pressed="true">Comum (só luz)</button>
+              <button class="chip" data-g="eq" data-v="sonoro" aria-pressed="false">Com sinal sonoro</button>
+              <button class="chip" data-g="som" data-v="som" aria-pressed="true">Som ligado</button>
+            </div></div>
+        </div>
+
+        <div class="acoes">
+          <button class="btn b2" id="btn">1. Apertar botão de travessia</button>
+          <button class="btn" id="cross">2. Atravessar agora</button>
+        </div>
+        <div class="res" id="res" aria-live="polite">Aperte o botão para pedir a travessia. Quando achar que é seguro, toque em "Atravessar agora".</div>
+        <div class="placar">
+          <div>Travessias seguras<b id="ok">0</b></div>
+          <div>Travessias com risco<b id="risco">0</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</div></section>
+
+<section class="secao papel" aria-labelledby="t-hoje"><div class="wrap">
+  <div class="cab surge"><div><p class="olho">Semáforos hoje</p><h2 id="t-hoje">Dois tipos de semáforo de pedestre</h2></div>
+    <p>O que existe hoje nos cruzamentos e o que cada modelo informa para quem não enxerga.</p></div>
+  <div class="comp">
+    <article class="card surge"><p class="tipo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3.5"/><circle cx="12" cy="8" r="2.3" fill="currentColor"/><circle cx="12" cy="16" r="2.3"/></svg>Semáforo comum</p><h3>Só a luz avisa</h3>
+      <p>No semáforo de pedestre comum, o pedestre aperta o botão e espera o sinal fechar para os carros. A informação de que já pode atravessar chega só pela luz verde.</p>
+      <div class="aviso">Sem enxergar, sobra ouvir o motor dos carros. É essa escuta que você testou na simulação.</div></article>
+    <article class="card surge"><p class="tipo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M10 8.5a5 5 0 0 1 0 7"/><path d="M13.5 5.5a9.5 9.5 0 0 1 0 13"/><path d="M17 3a13.5 13.5 0 0 1 0 18"/></svg>Com sinal sonoro</p><h3>Som que orienta</h3>
+      <p>O modelo com sinal sonoro usado pela prefeitura tem instruções em braile. O botão é usado como o de um semáforo comum, mas deve ser pressionado por três segundos para ativar o modo sonoro. O equipamento então avisa que a travessia foi solicitada.</p>
+      <p>Na hora certa, o ritmo do som fica mais acelerado e a frequência mais alta. Na simulação, é o que acontece ao escolher "Com sinal sonoro".</p></article>
+  </div>
+</div></section>
+
+<section class="secao escuro" aria-labelledby="t-poucos"><div class="wrap dados">
+  <div class="surge"><p class="olho">Quantos existem</p><h2 id="t-poucos" style="font-size:clamp(32px,4.4vw,52px)">Ainda são poucos</h2>
+    <div class="pontos10" role="img" aria-label="Cerca de um em cada dez semáforos do Recife tinha sinal sonoro em 2019"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="hint" style="color:rgba(234,224,206,.7)">Cerca de um em cada dez, segundo a CTTU em 2019.</p></div>
+  <div class="surge">
+    <div class="stat"><div><b>67<small style="font-size:.45em;opacity:.6"> / 670</small></b><span>semáforos com sinal sonoro (2019)</span></div>
+      <div><b>26</b><span>equipamentos do modelo atual (2021), com meta de 80</span></div></div>
+    <p style="margin-top:var(--e3)">Em reportagem de 2019, a CTTU informou que 67 dos 670 semáforos do Recife tinham sinal sonoro, cerca de um em cada dez. Em 2021, a prefeitura anunciou o modelo atual, com 26 equipamentos instalados e meta de 80 naquele ano.</p>
+    <div class="aviso">Esses números vêm de reportagens e podem ter mudado. Para o dado mais recente, consulte a CTTU.</div>
+  </div>
+</div></section>
+
+<section class="secao compacta fecho"><div class="wrap surge">
+  <p class="olho">Por que isso importa</p>
+  <p class="citacao">Sem sinalização acessível, a segurança fica comprometida e a autonomia dessas pessoas diminui.</p>
+  <div class="row"><a class="btn" href="solucao.html">Veja a resposta do NoisyLight</a></div>
+</div></section>
+<nav class="wrap proxima" aria-label="Continuar navegando"><a href="index.html"><small>← 01 · Anterior</small><b>Início</b></a><a class="dir" href="solucao.html"><small>Próxima · 03 →</small><b>A Solução</b></a></nav>
+</main>
+<footer class="rodape"><div class="wrap">
+  <div><a class="marca" href="index.html" style="margin-bottom:16px"><img src="img/logo.png" alt=""><span>Noisy<i>Light</i></span></a>
+    <p>Projeto do Grupo 15 de Projeto 1 (2026.2) da CESAR School.</p></div>
+  <div><h4>Páginas</h4><ul><li><a href="index.html">01 · Início</a></li><li><a href="problema.html">02 · O Problema</a></li><li><a href="solucao.html">03 · A Solução</a></li><li><a href="desenvolvimento.html">04 · Desenvolvimento</a></li><li><a href="projeto.html">05 · O Projeto</a></li><li><a href="materiais.html">06 · Materiais</a></li></ul></div>
+  <div><h4>Materiais</h4><ul><li><a href="materiais.html#figma">Quadros no Figma</a></li><li><a href="materiais.html">Apresentação e Notion</a></li><li><a href="https://github.com/TiagoOEmilio/Noisy-light" target="_blank" rel="noopener">Código no GitHub</a></li></ul></div>
+  <div class="base"><span>NoisyLight · Grupo 15 · CESAR School</span><span>Ilustração do Recife: Pedro Melo</span></div>
+</div></footer>
+<div class="lbx" id="lbx" role="dialog" aria-label="Foto ampliada" tabindex="-1"><img alt=""><p></p></div>
+<script src="js/nl.js?v=3"></script>
+<script>
+(function(){var R=document.getElementById('sim-hoje');
+
+
+  var $=function(s){return R.querySelector(s)};
+  var W=64,STOP=272,V=4.5,LY=[100,155];
+  var st="idle",tt=0,flow=true,walking=false,wt=0,cega=false,sonoro=false,som=true,started=false;
+  var ctx=null,ok=0,risco=0,lastBip=-1;
+  var mg=null,vozes=[],amb=[]; /* mg = volume geral do som da rua; vozes = som de cada carro; amb = barulho de fundo */
+  var cars=[{x:-70,l:0},{x:190,l:0},{x:400,l:0},{x:30,l:1},{x:280,l:1},{x:480,l:1}];
+
+  /* faixa de pedestres e carros */
+  var z="";for(var y=94;y<208;y+=16)z+='<rect x="285" y="'+y+'" width="50" height="8" rx="2"/>';
+  $("#zebra").innerHTML=z;
+  var cols=["#9DBBC8","#E8AC4F","#3B6FB6","#D64533","#F3E7D3","#2E9E62"];
+  cars.forEach(function(c,i){
+    var g=document.createElementNS("http://www.w3.org/2000/svg","g");
+    g.innerHTML='<rect width="'+W+'" height="30" rx="8" fill="'+cols[i]+'"/><rect x="38" y="4" width="18" height="22" rx="4" fill="#14264B" opacity=".55"/>';
+    $("#cars").appendChild(g);c.el=g;
+  });
+
+  var TXT={
+    idle:"Sinal aberto para os carros. Pedestres: aperte o botão.",
+    wait:"Botão apertado. Aguarde, os carros ainda passam.",
+    yellow:"Amarelo para os carros. Eles vão parar.",
+    ped:"Verde para pedestres. Pode atravessar.",
+    flash:"Vermelho piscando: não comece a atravessar."
+  };
+  function say(t){$("#res").textContent=t}
+  function setStatus(){
+    $("#status").textContent=cega?"Sem enxergar: você só tem o som da rua.":TXT[st];
+  }
+  function go(s){
+    st=s;tt=0;lastBip=-1;flow=(s==="idle"||s==="wait");setStatus();
+    if(s==="idle")say("Semáforo reiniciado. Aperte o botão para pedir a travessia.");
+  }
+
+  /* áudio */
+  function audio(){
+    if(started)return;started=true;
+    try{
+      ctx=new (window.AudioContext||window.webkitAudioContext)();
+      var n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);
+      for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
+      var ruido=function(){var s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.start(0,Math.random()*1.5);return s};
+      mg=ctx.createGain();mg.gain.value=0;mg.connect(ctx.destination);
+
+      /* barulho constante da rua: um grave (distante) e um médio (ar/pneus ao longe) */
+      [[300,"lowpass",.09],[1400,"bandpass",.03]].forEach(function(a){
+        var s=ruido(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+        f.type=a[1];f.frequency.value=a[0];g.gain.value=a[2];
+        s.connect(f);f.connect(g);g.connect(mg);amb.push({g:g,base:a[2]});
+      });
+
+      /* uma "voz" (motor + pneu) para cada carro */
+      cars.forEach(function(c,i){
+        var o=ctx.createOscillator(),of=ctx.createBiquadFilter(),og=ctx.createGain(),
+            s=ruido(),f=ctx.createBiquadFilter(),ng2=ctx.createGain(),out=ctx.createGain(),
+            pan=ctx.createStereoPanner?ctx.createStereoPanner():null;
+        o.type="sawtooth";o.frequency.value=85+i*6;
+        of.type="lowpass";of.frequency.value=380;og.gain.value=0;
+        f.type="bandpass";f.frequency.value=650;f.Q.value=.7;ng2.gain.value=0;
+        o.connect(of);of.connect(og);og.connect(out);
+        s.connect(f);f.connect(ng2);ng2.connect(out);
+        if(pan){out.connect(pan);pan.connect(mg)}else out.connect(mg);
+        o.start();
+        vozes.push({o:o,og:og,ng:ng2,pan:pan,base:85+i*6});
+      });
+    }catch(e){ctx=null}
+  }
+  function bip(f){
+    if(!ctx||!som)return;
+    var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+    o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);
+    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.13);
+  }
+  function buzina(){
+    if(!ctx||!som)return;
+    var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+    o.type="sawtooth";o.frequency.value=260;g.gain.setValueAtTime(.12,t);g.gain.linearRampToValueAtTime(0,t+.6);
+    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.6);
+  }
+  function fala(t){
+    try{if(som&&window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";speechSynthesis.speak(u)}}catch(e){}
+  }
+
+  /* botões de escolha */
+  Array.prototype.forEach.call(R.querySelectorAll(".chip"),function(c){
+    c.addEventListener("click",function(){
+      audio();
+      var g=c.getAttribute("data-g"),v=c.getAttribute("data-v");
+      if(g==="som"){som=!som;c.setAttribute("aria-pressed",som);if(!som&&window.speechSynthesis)speechSynthesis.cancel();return}
+      Array.prototype.forEach.call(R.querySelectorAll('.chip[data-g="'+g+'"]'),function(x){x.setAttribute("aria-pressed",x===c)});
+      if(g==="modo"){cega=v==="cego";$("#cena").classList.toggle("cega",cega);setStatus()}
+      if(g==="eq")sonoro=v==="sonoro";
+    });
+  });
+
+  $("#btn").addEventListener("click",function(){
+    audio();
+    if(st!=="idle"){say("Você já pediu a travessia. Aguarde o sinal.");return}
+    go("wait");
+    if(sonoro){say("Travessia solicitada. Aguarde.");fala("Travessia solicitada. Aguarde.")}
+    else say(cega?"Você apertou o botão. Não há aviso sonoro: só dá para ouvir os carros.":"Botão apertado. Aguarde o verde.");
+  });
+
+  $("#cross").addEventListener("click",function(){
+    audio();
+    if(walking)return;
+    walking=true;wt=0;
+    if(st==="ped"){ok++;say("Travessia segura. Você atravessou com o sinal verde.")}
+    else if(st==="flash"){risco++;say("Com risco: você saiu no vermelho piscando e chegou por pouco.")}
+    else{
+      risco++;buzina();
+      var c=$("#cena");c.classList.remove("perigo");void c.offsetWidth;c.classList.add("perigo");
+      say("Perigo! Os carros ainda estavam passando. Sem aviso claro, é fácil errar o momento.");
+    }
+    $("#ok").textContent=ok;$("#risco").textContent=risco;
+  });
+
+  function lamp(id,on,col){$(id).setAttribute("fill",on?col:"#26365C")}
+
+  function tick(){
+    tt+=50;
+    if(st==="wait"&&tt>=4000)go("yellow");
+    else if(st==="yellow"&&tt>=2000)go("ped");
+    else if(st==="ped"&&tt>=7000)go("flash");
+    else if(st==="flash"&&tt>=3000)go("idle");
+
+    /* carros */
+    [0,1].forEach(function(l){
+      var arr=cars.filter(function(c){return c.l===l}).sort(function(a,b){return b.x-a.x});
+      arr.forEach(function(c,i){
+        var lim=1e9;
+        if(!flow&&c.x+W<=STOP)lim=STOP-W;
+        if(i>0)lim=Math.min(lim,arr[i-1].x-W-14);
+        var nx=Math.min(c.x+V,lim);
+        c.mov=nx-c.x>.1; /* o carro está andando neste instante? */
+        c.x=nx;
+        if(c.x>640){var m=Math.min.apply(null,arr.map(function(q){return q.x}));c.x=Math.min(m,0)-140-Math.random()*80}
+        c.el.setAttribute("transform","translate("+c.x+" "+LY[l]+")");
+      });
+    });
+
+    /* luzes */
+    var cg=(st==="idle"||st==="wait"),cy=st==="yellow",cr=(st==="ped"||st==="flash");
+    lamp("#cg",cg,"#2E9E62");lamp("#cy",cy,"#E8AC4F");lamp("#cr",cr,"#D64533");
+    var pg=st==="ped",pr=(st==="flash"?Math.floor(tt/250)%2===0:!pg);
+    lamp("#pg",pg,"#2E9E62");lamp("#pr",pr,"#D64533");
+    $("#bt").setAttribute("fill",st==="idle"?"#8896B8":"#E4762B");
+
+    /* pedestre */
+    if(walking){
+      wt+=50;
+      var p=Math.min(1,wt/3500);
+      $("#ped").setAttribute("transform","translate(0 "+(165*p)+")");
+      if(wt>=4700){walking=false;$("#ped").setAttribute("transform","translate(0 0)")}
+    }
+
+    /* som da rua: ambiente constante + cada carro com volume, pitch e lado próprios */
+    if(ctx&&mg){
+      var t0=ctx.currentTime;
+      mg.gain.setTargetAtTime((som&&cega&&!document.hidden)?1:0,t0,.15);
+      /* a rua "respira": o ambiente varia de leve de vez em quando */
+      if(Math.random()<.03)amb.forEach(function(a){a.g.gain.setTargetAtTime(a.base*(.7+Math.random()*.7),t0,.8)});
+      cars.forEach(function(c,i){
+        var v=vozes[i];if(!v)return;
+        var d=(c.x+W/2)-310;                     /* distância do carro até o pedestre */
+        var prox=Math.max(0,1-Math.abs(d)/260);  /* 1 = bem perto, 0 = longe */
+        var lane=c.l===0?1:.7;                   /* pista de cima é mais próxima */
+        v.og.gain.setTargetAtTime(lane*prox*prox*(c.mov?.16:.025),t0,.1); /* parado = motor em ponto morto */
+        v.ng.gain.setTargetAtTime(c.mov?lane*prox*prox*.35:0,t0,.1);      /* pneu só com carro andando */
+        v.o.frequency.setTargetAtTime(v.base*(d<0?1.12:.88),t0,.15);      /* efeito Doppler */
+        if(v.pan)v.pan.pan.setTargetAtTime(Math.max(-1,Math.min(1,d/220)),t0,.1); /* passa da esquerda p/ direita */
+      });
+    }
+    if(sonoro&&st!=="idle"){
+      var pat={wait:[330,1000],yellow:[330,1000],ped:[880,250],flash:[660,500]}[st];
+      var k=Math.floor(tt/pat[1]);
+      if(k!==lastBip){lastBip=k;bip(pat[0])}
+    }
+  }
+  setStatus();
+  setInterval(tick,50);
+
+  
+})();
+</script>
+</body>
+</html>

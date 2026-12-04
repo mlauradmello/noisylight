@@ -1,3 +1,6 @@
 # NoisyLight · Grupo 15
 
-Páginas do site do projeto NoisyLight (Projeto 1, CESAR School), publicadas pelo GitHub Pages para incorporar no Google Sites.
+Site do projeto NoisyLight (Projeto 1, CESAR School, 2026.2), publicado pelo GitHub Pages e incorporado no Google Sites como "Incorporação de página inteira".
+
+Páginas: `index.html` (Início), `problema.html`, `solucao.html`, `desenvolvimento.html`, `projeto.html`, `materiais.html`.
+Estilo e comportamentos comuns: `css/nl.css` e `js/nl.js`. A pasta `antigo/` guarda as versões anteriores.
