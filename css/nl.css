@@ -207,3 +207,5 @@ details.acc .body{padding:0 18px 16px;color:var(--tinta-2)}
 .tag{width:max-content;align-self:flex-start}
 .capa h1{max-width:18ch}
 .flips{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important}
+
+[hidden]{display:none!important}
