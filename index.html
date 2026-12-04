@@ -19,6 +19,19 @@
 .capa.home .lead{max-width:44ch}
 .capa.home .citacao{color:#fff;margin:var(--e3) 0 0;font-size:clamp(20px,2.3vw,27px);max-width:24ch}
 .capa.home .aneis{left:auto;right:-6%;top:50%;transform:translateY(-50%);width:820px;height:820px}
+.modelo{position:relative;justify-self:end;width:min(100%,460px);margin:0}
+.modelo-palco{position:relative;width:100%;aspect-ratio:4/5;border-radius:230px 230px 28px 28px;overflow:hidden;cursor:grab;
+  background:radial-gradient(circle at 50% 45%,rgba(234,224,206,.34),rgba(234,224,206,.1) 45%,rgba(234,224,206,.02) 72%),rgba(12,24,51,.5);border:1px solid rgba(234,224,206,.14)}
+.modelo-palco::after{content:"";position:absolute;left:12%;right:12%;bottom:9%;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);pointer-events:none}
+.modelo-palco.girando{cursor:grabbing}
+.modelo-palco canvas{display:block;width:100%!important;height:100%!important;outline-offset:-4px;border-radius:inherit}
+.modelo-palco.sem3d{display:grid;place-items:center;text-align:center;padding:24px;color:var(--creme-txt)}
+.modelo figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.modelo .estado{display:inline-flex;align-items:center;gap:10px;background:var(--papel);color:var(--noite);border-radius:99px;padding:8px 14px;font:600 13px/1 var(--f-mono);letter-spacing:.04em}
+.modelo .estado i{width:10px;height:10px;border-radius:50%;background:var(--pare);box-shadow:0 0 0 4px rgba(214,69,51,.25);transition:background .3s,box-shadow .3s}
+.modelo .estado:has(.siga) i{background:var(--siga);box-shadow:0 0 0 4px rgba(46,158,98,.25)}
+.dica3d{font:600 12px var(--f-mono);letter-spacing:.08em;color:rgba(234,224,206,.6);text-transform:uppercase}
+@media(max-width:860px){.modelo{justify-self:center;width:min(86%,380px);margin-top:var(--e2)}}
 .foto-heroi{position:relative;justify-self:end;width:min(100%,430px);aspect-ratio:3/4}
 .foto-heroi img{width:100%;height:100%;object-fit:cover;border-radius:220px 220px 26px 26px;border:6px solid rgba(234,224,206,.12);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .foto-heroi figcaption{position:absolute;left:-22px;bottom:34px;background:var(--papel);color:var(--noite);border-radius:14px;padding:10px 14px;font:600 13px/1.3 var(--f-mono);letter-spacing:.04em;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center}
@@ -78,8 +91,10 @@
     <p class="lead">Em Recife, pessoas com deficiência visual atravessam as ruas todos os dias sem contar com sinais realmente acessíveis.</p>
     <div class="row"><a class="btn sinal" href="solucao.html">Conheça a solução</a><a class="btn vazado" href="desenvolvimento.html">Veja o desenvolvimento</a></div>
   </div>
-  <figure class="foto-heroi surge"><img src="img/sr2/prototipo-2.jpg" alt="Protótipo não funcional do NoisyLight: poste preto com o semáforo de pedestres, botão e faixa de pedestres com piso tátil amarelo">
-    <figcaption><i aria-hidden="true"></i>Protótipo não funcional</figcaption></figure>
+  <figure class="modelo surge">
+    <div id="modelo3d" class="modelo-palco"><noscript><p>O modelo 3D precisa de JavaScript.</p></noscript></div>
+    <figcaption><span class="estado"><i aria-hidden="true"></i><span id="modelo-estado" aria-live="off">Aguarde</span></span><span class="dica3d">Modelo 3D · arraste para girar</span></figcaption>
+  </figure>
 </div><div class="zebra" aria-hidden="true"></div></header>
 
 <section class="secao sentidos" aria-labelledby="t-sentidos"><div class="wrap">
@@ -130,6 +145,6 @@
 </div></footer>
 <div class="lbx" id="lbx" role="dialog" aria-label="Foto ampliada" tabindex="-1"><img alt=""><p></p></div>
 <script src="js/nl.js?v=3"></script>
-
+<script src="js/three.min.js?v=149"></script><script src="js/modelo3d.js?v=1"></script>
 </body>
 </html>
