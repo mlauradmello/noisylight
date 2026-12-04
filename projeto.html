@@ -29,6 +29,13 @@
 @media(max-width:900px){.metodo{grid-template-columns:1fr 1fr;gap:var(--e4) 0}.metodo::before{display:none}}
 @media(max-width:520px){.metodo{grid-template-columns:1fr}}
 #equipe .wrap{padding-top:0}
+.orient{display:flex;align-items:center;gap:var(--e3);background:var(--noite);color:var(--creme-txt);border-radius:var(--raio);padding:var(--e3) var(--e4);margin-bottom:var(--e2);position:relative;overflow:hidden;isolation:isolate}
+.orient::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--pontos-escuro);background-size:24px 24px}
+.o-ico{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--sinal);color:var(--noite);font:700 24px var(--f-tit);flex:none;box-shadow:0 0 0 8px rgba(255,132,0,.18),0 0 0 16px rgba(255,132,0,.08)}
+.orient .tag{background:rgba(234,224,206,.1);color:var(--sinal);border-color:rgba(234,224,206,.2)}
+.o-nome{margin:8px 0 2px;font:700 clamp(22px,2.6vw,30px)/1.15 var(--f-tit);color:#fff}
+.o-txt{margin:0;color:rgba(234,224,206,.75);font-size:15.5px}
+@media(max-width:520px){.orient{flex-direction:column;align-items:flex-start}}
 #licoes .lc{padding-top:0}
 #equipe .ferr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:30px 0 18px}
 #equipe .ferr input{flex:1 1 220px;max-width:300px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font:inherit;font-size:15px;color:var(--ink)}
@@ -122,6 +129,7 @@
 <section class="secao" id="equipe" aria-labelledby="t-eq"><div class="wrap">
   <div class="cab surge"><div><p class="olho">Integrantes · Grupo 15</p><h2 id="t-eq">Nossa equipe</h2></div>
     <p>Estudantes de Ciência da Computação e Design da CESAR School.</p></div>
+  <div class="orient surge"><span class="o-ico" aria-hidden="true">RN</span><div><span class="tag claro">Orientadora</span><p class="o-nome">Profa. Renatta Nigro</p><p class="o-txt">Orientação do projeto do Grupo 15.</p></div></div>
   
   <div class="ferr"><input id="eq-q" type="search" placeholder="Buscar integrante" aria-label="Buscar integrante">
     <button type="button" class="chip" data-f="Todos" aria-pressed="true">Todos</button>
