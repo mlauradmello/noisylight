@@ -95,6 +95,27 @@
 #licoes .cols{display:flex;flex-wrap:wrap;gap:6px}
 #licoes .cols span{padding:6px 11px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:13.5px}
 #licoes .vazio{color:var(--muted);text-align:center;padding:24px 0}
+
+.atalhos{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.eq-grupo{margin-top:30px}
+.eq-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px;font:700 clamp(20px,2.2vw,26px)/1.2 var(--f-tit);color:var(--noite);border-bottom:2px solid var(--noite);padding-bottom:8px}
+.eq-h small{font:600 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2)}
+#equipe .pessoas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-bottom:6px}
+#equipe .pc{cursor:default;display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden;background:var(--surface,#F6F0E6);border:1px solid var(--line,var(--linha));border-radius:18px}
+#equipe .pc:hover{transform:none;border-color:var(--noite)}
+#equipe .pc .ph{aspect-ratio:4/5;border-radius:0;overflow:hidden;background:var(--noite);display:grid;place-items:center;color:#fff;font:700 40px var(--f-tit)}
+#equipe .pc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#equipe .pc-txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+#equipe .pc .nm{margin:0;font:700 18px/1.25 var(--f-tit);color:var(--noite)}
+#equipe .pc .cr{font:600 11.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#B45A00}
+#equipe .contato{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px;font-size:15px}
+#equipe .contato li{display:flex;flex-direction:column;gap:1px;min-width:0}
+#equipe .contato .rot{font:600 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2)}
+#equipe .contato .ml{color:var(--noite);font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#equipe .contato .sl{color:var(--tinta);overflow-wrap:anywhere}
+#equipe .copiar{margin-top:auto;align-self:flex-start;min-height:40px;padding:0 16px;border-radius:99px;border:2px solid var(--noite);background:transparent;color:var(--noite);font:700 14px var(--f-tit);cursor:pointer}
+#equipe .copiar:hover,#equipe .copiar:focus-visible{background:var(--sinal);border-color:var(--sinal)}
+@media(max-width:560px){#equipe .pessoas{grid-template-columns:1fr 1fr;gap:10px}#equipe .pc-txt{padding:10px 10px 12px}#equipe .pc .nm{font-size:16px}#equipe .contato{font-size:13.5px}#equipe .copiar{font-size:13px;padding:0 12px}}
 </style>
 </head>
 <body data-p="projeto">
@@ -102,14 +123,25 @@
 <header class="nav"><div class="nav-in">
   <a class="marca" href="index.html" aria-label="NoisyLight, página inicial"><img src="img/logo.png" alt=""><span>Noisy<i>Light</i></span></a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><i></i>Menu</button>
-  <nav aria-label="Páginas do site"><ul class="menu" id="menu"><li><a href="index.html"><small>01</small>Início</a></li><li><a href="problema.html"><small>02</small>O Problema</a></li><li><a href="solucao.html"><small>03</small>A Solução</a></li><li><a href="desenvolvimento.html"><small>04</small>Desenvolvimento</a></li><li><a href="projeto.html" aria-current=page><small>05</small>O Projeto</a></li><li><a href="apresentacoes.html"><small>06</small>Apresentações</a></li><li><a href="materiais.html"><small>07</small>Materiais</a></li></ul></nav>
+  <nav aria-label="Páginas do site"><ul class="menu" id="menu"><li><a href="index.html"><small>01</small>Início</a></li><li><a href="problema.html"><small>02</small>O Problema</a></li><li><a href="solucao.html"><small>03</small>A Solução</a></li><li><a href="desenvolvimento.html"><small>04</small>Desenvolvimento</a></li><li><a href="projeto.html" aria-current=page><small>05</small>Projeto e Equipe</a></li><li><a href="apresentacoes.html"><small>06</small>Apresentações</a></li><li><a href="materiais.html"><small>07</small>Materiais</a></li></ul></nav>
 </div></header>
 <main id="conteudo" tabindex="-1">
 <header class="capa"><div class="wrap"><svg class="aneis" viewBox="0 0 760 760" aria-hidden="true"><circle cx="380" cy="380" r="70"/><circle cx="380" cy="380" r="140"/><circle cx="380" cy="380" r="215"/><circle cx="380" cy="380" r="290"/><circle cx="380" cy="380" r="365"/><circle class="pulso" cx="380" cy="380" r="365"/></svg>
   <span class="num" aria-hidden="true">05 / 07</span>
-  <p class="olho">O Projeto</p><h1>Um projeto do <em>Grupo 15</em></h1>
+  <p class="olho">Projeto e Equipe</p><h1>Um projeto do <em>Grupo 15</em></h1>
   <p class="lead">Projeto do Grupo 15 de Projeto 1 (2026.2) da CESAR School. Um semáforo inteligente que fala com o pedestre com deficiência visual e ajusta o volume ao barulho da rua, para uma travessia mais segura e autônoma.</p>
+  <nav class="atalhos" aria-label="Nesta página"><a class="btn sinal" href="#equipe">Conheça a equipe ↓</a><a class="btn vazado" href="#t-ctx">Contexto</a><a class="btn vazado" href="#t-met">Métodos</a><a class="btn vazado" href="#licoes">Lições aprendidas</a></nav>
 </div><div class="zebra" aria-hidden="true"></div></header>
+<section class="secao" id="equipe" aria-labelledby="t-eq"><div class="wrap">
+  <div class="cab surge"><div><p class="olho">Integrantes · Grupo 15</p><h2 id="t-eq">Nossa equipe</h2></div>
+    <p>Estudantes de Design e Ciência da Computação da CESAR School. O e-mail e o Slack de cada integrante estão no próprio card.</p></div>
+  <div class="orient surge"><span class="o-ico" aria-hidden="true">RN</span><div><span class="tag claro">Orientadora</span><p class="o-nome">Profa. Renatta Nigro</p><p class="o-txt">Orientação do projeto do Grupo 15.</p></div></div>
+  
+  <div class="eq-grupo"><h3 class="eq-h">Design <small>2 integrantes</small></h3><div class="pessoas" id="eq-design"></div></div>
+  <div class="eq-grupo"><h3 class="eq-h">Ciência da Computação <small>7 integrantes</small></h3><div class="pessoas" id="eq-cc"></div></div>
+
+</div></section>
+
 <section class="secao" aria-labelledby="t-ctx"><div class="wrap">
   <div class="cab surge"><div><p class="olho">Contexto</p><h2 id="t-ctx">Por que e para quem</h2></div>
     <p>Projeto acadêmico de inovação pública para a Prefeitura do Recife.</p></div>
@@ -124,20 +156,6 @@
   <div class="cab surge"><div><p class="olho">Metodologia</p><h2 id="t-met">Métodos usados no caminho</h2></div>
     <p>As ferramentas aplicadas em cada fase, conforme os Status Reports. Cada uma leva ao registro completo em Desenvolvimento.</p></div>
   <ol class="metodo" style="padding:0;margin:0"><li class="surge"><span class="n">01</span><h3>Pesquisa</h3><div class="chips"><a href="desenvolvimento.html#desk">Desk Research</a><a href="desenvolvimento.html#tempo">Máquina do Tempo</a><a href="desenvolvimento.html#canvas">Canvas do Problema</a></div></li><li class="surge"><span class="n">02</span><h3>Ideação e validação</h3><div class="chips"><a href="desenvolvimento.html#m635">Método 635</a><a href="desenvolvimento.html#matriz">Matriz de priorização</a><a href="desenvolvimento.html#dbt">Don’t Build This</a><a href="desenvolvimento.html#bench">Benchmark</a></div></li><li class="surge"><span class="n">03</span><h3>Prototipagem</h3><div class="chips"><a href="desenvolvimento.html#sr2-canvas">Canvas de modelagem prática</a><a href="desenvolvimento.html#sr2-cronograma">Cronograma</a><a href="desenvolvimento.html#sr2-prototipo">Protótipo não funcional</a><a href="desenvolvimento.html#sr2-tinkercad">Tinkercad</a></div></li><li class="surge"><span class="n">04</span><h3>Montagem</h3><div class="chips"><a href="desenvolvimento.html#sr2-componentes">Componentes</a><a href="desenvolvimento.html#sr2-construcao">Construção do protótipo</a></div></li></ol>
-</div></section>
-
-<section class="secao" id="equipe" aria-labelledby="t-eq"><div class="wrap">
-  <div class="cab surge"><div><p class="olho">Integrantes · Grupo 15</p><h2 id="t-eq">Nossa equipe</h2></div>
-    <p>Estudantes de Ciência da Computação e Design da CESAR School.</p></div>
-  <div class="orient surge"><span class="o-ico" aria-hidden="true">RN</span><div><span class="tag claro">Orientadora</span><p class="o-nome">Profa. Renatta Nigro</p><p class="o-txt">Orientação do projeto do Grupo 15.</p></div></div>
-  
-  <div class="ferr"><input id="eq-q" type="search" placeholder="Buscar integrante" aria-label="Buscar integrante">
-    <button type="button" class="chip" data-f="Todos" aria-pressed="true">Todos</button>
-    <button type="button" class="chip" data-f="Ciência da Computação" aria-pressed="false">Ciência da Computação</button>
-    <button type="button" class="chip" data-f="Design" aria-pressed="false">Design</button></div>
-  <p class="dica">Clique em um integrante para ver o e-mail e o Slack.</p>
-  <div class="pessoas" id="eq-grid" aria-live="polite"></div>
-
 </div></section>
 
 <section class="secao papel" id="licoes" aria-labelledby="t-li"><div class="wrap">
@@ -158,7 +176,7 @@
 <footer class="rodape"><div class="wrap">
   <div><a class="marca" href="index.html" style="margin-bottom:16px"><img src="img/logo.png" alt=""><span>Noisy<i>Light</i></span></a>
     <p>Projeto do Grupo 15 de Projeto 1 (2026.2) da CESAR School.</p></div>
-  <div><h4>Páginas</h4><ul><li><a href="index.html">01 · Início</a></li><li><a href="problema.html">02 · O Problema</a></li><li><a href="solucao.html">03 · A Solução</a></li><li><a href="desenvolvimento.html">04 · Desenvolvimento</a></li><li><a href="projeto.html">05 · O Projeto</a></li><li><a href="apresentacoes.html">06 · Apresentações</a></li><li><a href="materiais.html">07 · Materiais</a></li></ul></div>
+  <div><h4>Páginas</h4><ul><li><a href="index.html">01 · Início</a></li><li><a href="problema.html">02 · O Problema</a></li><li><a href="solucao.html">03 · A Solução</a></li><li><a href="desenvolvimento.html">04 · Desenvolvimento</a></li><li><a href="projeto.html">05 · Projeto e Equipe</a></li><li><a href="apresentacoes.html">06 · Apresentações</a></li><li><a href="materiais.html">07 · Materiais</a></li></ul></div>
   <div><h4>Materiais</h4><ul><li><a href="materiais.html#figma">Quadros no Figma</a></li><li><a href="apresentacoes.html">Apresentações</a></li><li><a href="materiais.html">Diário de bordo e Notion</a></li><li><a href="https://github.com/TiagoOEmilio/Noisy-light" target="_blank" rel="noopener">Código no GitHub</a></li></ul></div>
   <div class="base"><span>NoisyLight · Grupo 15 · CESAR School</span><span>Ilustração do Recife: Pedro Melo</span></div>
 </div></footer>
@@ -168,23 +186,21 @@
 (function(){var R=document.getElementById('equipe');
 
 var P=[["Bernardo Goudel Vieira Alves", "Ciência da Computação", "bgva@cesar.school", "@Bernardo Goudel"], ["Francisco Bispo", "Ciência da Computação", "fbbb@cesar.school", "@Francisco Bispo"], ["Gustavo Almeida Borba", "Ciência da Computação", "gab2@cesar.school", "@Gustavo Almeida Borba"], ["Lucas Lapa", "Ciência da Computação", "lcl4@cesar.school", "@Lucas Cabral Lapa"], ["Maria Laura de Méllo", "Design", "mlglm@cesar.school", "@Laura de Méllo"], ["Mariana Santo", "Ciência da Computação", "mles@cesar.school", "@Mariana Santo"], ["Matheus Didini", "Ciência da Computação", "mdpn@cesar.school", "@Matheus Didini"], ["Nicolas Mário", "Design", "nmdf@cesar.school", "@Nícolas Mário Dantas Félix"], ["Tiago Oliveira", "Ciência da Computação", "toe@cesar.school", "@Tiago Oliveira"]],F=["img/equipe/01.jpg?v=2", "img/equipe/02.jpg?v=2", "img/equipe/03.jpg?v=2", "img/equipe/04.jpg?v=2", "img/equipe/05.jpg?v=2", "img/equipe/06.jpg?v=2", "img/equipe/07.jpg?v=2", "img/equipe/08.jpg?v=2", "img/equipe/09.jpg"];
-var grid=R.querySelector("#eq-grid"),q=R.querySelector("#eq-q"),filtro="Todos";
-function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
-function render(){grid.innerHTML="";var n=0,t=norm(q.value);
- P.forEach(function(p,i){if(filtro!=="Todos"&&p[1]!==filtro)return;if(t&&norm(p[0]+" "+p[3]).indexOf(t)<0)return;n++;
-  var c=document.createElement("div");c.className="pc";c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-expanded","false");
-  c.innerHTML='<div class="ph"></div><p class="nm"></p><span class="cr"></span><div class="mais"><p class="nm"></p><p class="ml"></p><p class="sl"></p><button type="button" class="copiar">Copiar e-mail</button></div>';
-  var ph=c.querySelector(".ph");if(F[i]){var im=new Image();im.alt="Foto de "+p[0];im.src=F[i];im.onerror=function(){ph.textContent=p[0].charAt(0)};ph.appendChild(im)}else ph.textContent=p[0].charAt(0);
-  [].forEach.call(c.querySelectorAll(".nm"),function(e){e.textContent=p[0]});c.querySelector(".cr").textContent=p[1];c.querySelector(".ml").textContent=p[2];c.querySelector(".sl").textContent=p[3];
-  var b=c.querySelector(".copiar");b.onclick=function(e){e.stopPropagation();var d=function(){b.textContent="E-mail copiado";setTimeout(function(){b.textContent="Copiar e-mail"},1800)};
-   if(navigator.clipboard){navigator.clipboard.writeText(p[2]).then(d,d)}else d()};
-  var tg=function(){c.setAttribute("aria-expanded",c.getAttribute("aria-expanded")==="true"?"false":"true")};
-  c.onclick=tg;c.onkeydown=function(e){if(e.target===c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();tg()}};
-  c.onmouseleave=function(){c.setAttribute("aria-expanded","false")};grid.appendChild(c)});
- if(!n){var v=document.createElement("div");v.className="vazio";v.textContent="Nenhum integrante encontrado. Tente outro nome.";grid.appendChild(v)}}
-q.oninput=render;
-[].forEach.call(R.querySelectorAll(".chip"),function(b){b.onclick=function(){filtro=b.dataset.f;[].forEach.call(R.querySelectorAll(".chip"),function(x){x.setAttribute("aria-pressed",x===b)});render()}});
-render();
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+P.forEach(function(p,i){
+ var c=el("article","pc");
+ var ph=el("div","ph");var im=new Image();im.alt="Foto de "+p[0];im.loading="lazy";im.src=F[i];im.onerror=function(){ph.textContent=p[0].charAt(0)};ph.appendChild(im);c.appendChild(ph);
+ var b=el("div","pc-txt");b.appendChild(el("h4","nm",p[0]));b.appendChild(el("span","cr",p[1]));
+ var ct=el("ul","contato");
+ var li=el("li");li.appendChild(el("span","rot","E-mail"));var a=el("a","ml",p[2]);a.href="mailto:"+p[2];a.target="_blank";a.rel="noopener";li.appendChild(a);ct.appendChild(li);
+ var li2=el("li");li2.appendChild(el("span","rot","Slack"));li2.appendChild(el("span","sl",p[3]));ct.appendChild(li2);
+ b.appendChild(ct);
+ var bt=el("button","copiar","Copiar e-mail");bt.type="button";bt.setAttribute("aria-label","Copiar o e-mail de "+p[0]);
+ bt.onclick=function(){var ok=function(){bt.textContent="E-mail copiado ✓";setTimeout(function(){bt.textContent="Copiar e-mail"},1800)};
+  try{if(navigator.clipboard){navigator.clipboard.writeText(p[2]).then(ok,function(){fallback()})}else fallback()}catch(e){fallback()}
+  function fallback(){var t=document.createElement("textarea");t.value=p[2];document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove();ok()}};
+ b.appendChild(bt);c.appendChild(b);
+ R.querySelector(p[1]==="Design"?"#eq-design":"#eq-cc").appendChild(c)});
 })();
 (function(){var R=document.getElementById('licoes');
 
