@@ -14,7 +14,7 @@ const BAR=58;
    ========================================================= */
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-renderer.shadowMap.enabled=true;
+renderer.shadowMap.enabled=false; // sem sombras projetadas
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -28,7 +28,7 @@ scene.add(new THREE.HemisphereLight(0xfffaf0,0xc9b99a,0.6));
 const key=new THREE.DirectionalLight(0xfff6ea,1.25);
 /* luz principal vindo da esquerda e um pouco da frente: a sombra do poste cai ao longo da base de madeira */
 key.position.set(-1700,3000,650); key.target.position.set(250,0,0); scene.add(key.target);
-key.castShadow=true; key.shadow.mapSize.set(2048,2048);
+key.castShadow=false; key.shadow.mapSize.set(2048,2048);
 Object.assign(key.shadow.camera,{left:-1400,right:1400,top:1400,bottom:-1400,near:500,far:7000});
 key.shadow.bias=-0.0003; key.shadow.normalBias=1.5; key.shadow.radius=3; scene.add(key);
 const rim=new THREE.DirectionalLight(0xffffff,0.9); rim.position.set(-2200,1400,-1600); scene.add(rim);
