@@ -98,7 +98,7 @@
 .capa.home.som .row{margin-top:var(--e4);flex-wrap:wrap;gap:12px}
 .ouvir{cursor:pointer;font:inherit;font:700 15.5px/1.2 var(--f-tit)}
 .ouvir .ouvir-ico{color:var(--sinal);font-size:12px}
-.ouvir[aria-pressed="true"]{background:rgba(255,132,0,.14);border-color:var(--sinal)}
+.capa.home.som .ouvir[aria-pressed="true"],.capa.home.som .ouvir[aria-pressed="true"]:hover{background:rgba(255,132,0,.16);border-color:var(--sinal);color:#fff;box-shadow:0 0 0 6px rgba(255,132,0,.12)}
 .capa.home.som .modelo{position:relative}
 .capa.home.som .modelo-palco{background:none;border:0;border-radius:0;cursor:default;aspect-ratio:3/4}
 .fala{position:absolute;z-index:2;top:12%;right:-6%;margin:0;display:inline-flex;align-items:center;gap:10px;background:#EAE0CE;color:#13244A;border-radius:22px 22px 22px 4px;padding:12px 18px;font:700 clamp(16px,1.5vw,21px)/1.2 var(--f-tit);box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap;transition:transform .25s}
@@ -142,7 +142,7 @@
     <div class="row"><a class="btn sinal" href="solucao.html">Conheça a solução →</a><button type="button" class="btn vazado ouvir" id="ouvir" aria-pressed="false"><span class="ouvir-ico" aria-hidden="true">▶</span><span class="ouvir-txt">Ouça a rua com som</span></button></div>
   </div>
   <figure class="modelo surge">
-    <p class="fala" aria-live="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#FF8400" stroke-width="2" stroke-linecap="round"/></svg><span>“<span id="modelo-estado">Aguarde</span>.”</span></p>
+    <p class="fala" aria-live="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#FF8400" stroke-width="2" stroke-linecap="round"/></svg><span>“<span id="fala-txt">Aguarde.</span>”</span></p>
     <div id="modelo3d" class="modelo-palco"><noscript><p>O modelo 3D precisa de JavaScript.</p></noscript></div>
     <div class="sensor" aria-label="Sensor de ruído do semáforo"><p><span>Ruído da rua</span><b><span id="s-db">64</span> dB</b></p><p><span>Volume da voz</span><b class="laranja"><span id="s-vol">70</span>%</b></p></div>
     <figcaption><span class="dica3d">Modelo 3D do protótipo · arraste para girar</span></figcaption>
@@ -213,7 +213,7 @@ window.nlClose={pos:[900,600,1900],alvo:[40,880,0],fov:28}; /* close no protóti
 (function(){
   var H=document.getElementById('abertura'), cv=document.getElementById('espectro'); if(!H||!cv||!cv.getContext) return;
   var ctx=cv.getContext('2d'), fig=H.querySelector('.modelo'), eDb=document.getElementById('s-db'), eVol=document.getElementById('s-vol');
-  var fala=H.querySelector('.fala'), lbl=document.getElementById('modelo-estado'), bt=document.getElementById('ouvir');
+  var fala=H.querySelector('.fala'), lbl=document.getElementById('fala-txt'), bt=document.getElementById('ouvir');
   var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W=0,Hh=0,dpr=1,bars=[],pitch=15,bw=9,base=0,cx=0,db=64,alvoDb=64,agito=0,mx=-1,vol=70,visivel=true;
   function tam(){ var r=H.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,2); W=r.width; Hh=r.height; cv.width=W*dpr; cv.height=Hh*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -244,7 +244,7 @@ window.nlClose={pos:[900,600,1900],alvo:[40,880,0],fov:28}; /* close no protóti
   }
   function desenha(t){
     ctx.clearRect(0,0,W,Hh);
-    var verde=lbl&&lbl.className==='siga', sig=W<600?150:200, bt0=verde?1:.82;
+    var verde=window.nlSinal===1, sig=W<600?150:200, bt0=verde?1:.82;
     /* brilho da voz */
     var g=ctx.createRadialGradient(cx,base-120,10,cx,base-120,W<600?260:460); g.addColorStop(0,'rgba(255,132,0,'+(.18+.12*(vol-40)/56)+')'); g.addColorStop(1,'rgba(255,132,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,Hh);
     for(var i=0;i<bars.length;i++){ var x=i*pitch+3, b=bars[i], d=Math.abs(x+bw/2-cx), env=Math.exp(-d*d/(2*sig*sig));
@@ -260,20 +260,36 @@ window.nlClose={pos:[900,600,1900],alvo:[40,880,0],fov:28}; /* close no protóti
   function quadro(now){ var dt=Math.min(.05,(now-last)/1000); last=now; desenha(passo(dt)); if(visivel&&!reduz) requestAnimationFrame(quadro); }
   if(reduz){ for(var k=0;k<40;k++) passo(.05); desenha(0); setInterval(function(){ passo(.5); desenha(0); },2500); } else requestAnimationFrame(quadro);
   /* o balão acompanha o semáforo 3D e, com o som ligado, a voz fala no volume calculado */
-  var ultimo=lbl?lbl.textContent:'';
-  function vozBR(){var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];return v.filter(function(x){return /pt[-_]BR/i.test(x.lang)})[0]||v.filter(function(x){return /^pt/i.test(x.lang)})[0]||null}
-  if(lbl&&'MutationObserver' in window) new MutationObserver(function(){ var t=lbl.textContent; if(t===ultimo) return; ultimo=t; fala.classList.add('muda'); setTimeout(function(){fala.classList.remove('muda')},250);
-    if(ruidoAudio&&window.speechSynthesis){ try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t+'.'); u.lang='pt-BR'; var v=vozBR(); if(v)u.voice=v; u.volume=Math.max(.3,vol/100); speechSynthesis.speak(u);}catch(e){} } }).observe(lbl,{childList:true,characterData:true,subtree:true});
-  /* "Ouça a rua com som": ruído de rua gerado no navegador, com volume que acompanha o sensor */
+  /* ciclo igual ao do protótipo, com as vozes gravadas pela equipe (audio/*.mp3).
+     [início no ciclo (s), arquivo]  e  [início, fim, texto do balão]  — tempos medidos nas gravações */
+  var CICLO=22.6, VERDE=[4.6,22.4];
+  var AUD=[[0.3,'audio/voz-fechado-aguarde.mp3'],[4.6,'audio/voz-aberto-30s.mp3'],[8.6,'audio/voz-20s.mp3'],[10.8,'audio/voz-contagem.mp3']];
+  var FALAS=[[0,0.3,'Aguarde.'],[0.3,2.5,'Semáforo fechado.'],[2.5,4.6,'Aguarde.'],[4.6,6.2,'Semáforo aberto.'],[6.2,8.6,'30 segundos.'],[8.6,10.8,'20 segundos.'],
+    [10.8,12.12,'10 segundos.'],[12.12,13.16,'9'],[13.16,14.22,'8'],[14.22,15.44,'7'],[15.44,16.63,'6'],[16.63,17.62,'5'],[17.62,19.08,'4'],[19.08,20.45,'3'],[20.45,21.37,'2'],[21.37,22.6,'1']];
+  var sons=AUD.map(function(a){var el=new Audio(a[1]);el.preload='auto';return el;});
+  var t0=performance.now(), tPrev=-1, falaAtual='';
+  function cicloT(){ return ((performance.now()-t0)/1000)%CICLO; }
+  function voltaSons(){ sons.forEach(function(a){try{a.pause();a.currentTime=0;}catch(e){}}); }
+  function tick(){
+    var t=cicloT();
+    window.nlSinal=(t>=VERDE[0]&&t<VERDE[1])?1:0;
+    var txt='Aguarde.'; for(var i=0;i<FALAS.length;i++){ if(t>=FALAS[i][0]&&t<FALAS[i][1]){ txt=FALAS[i][2]; break; } }
+    if(txt!==falaAtual){ falaAtual=txt; lbl.textContent=txt; fala.classList.add('muda'); setTimeout(function(){fala.classList.remove('muda')},250); }
+    if(ruidoAudio){ for(var k=0;k<AUD.length;k++){ var at=AUD[k][0]; var passou=(tPrev<=t)?(tPrev<at&&t>=at):(t>=at||tPrev<at); if(passou){ var a=sons[k]; try{ a.volume=Math.max(.35,Math.min(1,vol/100)); a.currentTime=0; var pr=a.play(); if(pr&&pr.catch)pr.catch(function(){}); }catch(e){} } } }
+    tPrev=t;
+  }
+  setInterval(tick,100); tick();
+  /* ao ligar o som no meio de uma fala, a gravação começa do ponto certo */
+  function entraNoMeio(){ var t=cicloT(); for(var k=0;k<AUD.length;k++){ var a=sons[k], at=AUD[k][0], dur=a.duration||0; if(t>=at&&dur&&t<at+dur){ try{ a.volume=Math.max(.35,Math.min(1,vol/100)); a.currentTime=t-at; var pr=a.play(); if(pr&&pr.catch)pr.catch(function(){}); }catch(e){} } } }
   bt.addEventListener('click',function(){
     var on=bt.getAttribute('aria-pressed')!=='true';
     if(on){ try{ var AC=window.AudioContext||window.webkitAudioContext; var ac=new AC(); var len=ac.sampleRate*2, buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0), last=0;
         for(var i=0;i<len;i++){ var w=Math.random()*2-1; last=(last+.02*w)/1.02; d[i]=last*3.2; }
         var src=ac.createBufferSource(); src.buffer=buf; src.loop=true; var lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=900; var gn=ac.createGain(); gn.gain.value=.1;
         src.connect(lp); lp.connect(gn); gn.connect(ac.destination); src.start(); ruidoAudio={ac:ac,gain:gn};
-        if(window.speechSynthesis){ var u=new SpeechSynthesisUtterance((lbl?lbl.textContent:'Aguarde')+'.'); u.lang='pt-BR'; var v=vozBR(); if(v)u.voice=v; u.volume=Math.max(.3,vol/100); speechSynthesis.speak(u); }
+        tPrev=cicloT(); entraNoMeio();
       }catch(e){ on=false; } }
-    else { if(ruidoAudio){ try{ruidoAudio.ac.close()}catch(e){} ruidoAudio=null; } if(window.speechSynthesis) speechSynthesis.cancel(); }
+    else { if(ruidoAudio){ try{ruidoAudio.ac.close()}catch(e){} ruidoAudio=null; } voltaSons(); }
     bt.setAttribute('aria-pressed',on); bt.querySelector('.ouvir-txt').textContent=on?'Desligar o som':'Ouça a rua com som'; bt.querySelector('.ouvir-ico').textContent=on?'■':'▶';
   });
 })();
