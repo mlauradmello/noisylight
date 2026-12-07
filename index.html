@@ -22,7 +22,6 @@
 .modelo{position:relative;justify-self:end;width:min(100%,460px);margin:0}
 .modelo-palco{position:relative;width:100%;aspect-ratio:4/5;border-radius:230px 230px 28px 28px;overflow:hidden;cursor:grab;
   background:radial-gradient(circle at 50% 45%,rgba(234,224,206,.34),rgba(234,224,206,.1) 45%,rgba(234,224,206,.02) 72%),rgba(12,24,51,.5);border:1px solid rgba(234,224,206,.14)}
-.modelo-palco::after{content:"";position:absolute;left:12%;right:12%;bottom:9%;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);pointer-events:none}
 .modelo-palco.girando{cursor:grabbing}
 .modelo-palco canvas{display:block;width:100%!important;height:100%!important;outline-offset:-4px;border-radius:inherit}
 .modelo-palco.sem3d{display:grid;place-items:center;text-align:center;padding:24px;color:var(--creme-txt)}
@@ -145,6 +144,6 @@
 </div></footer>
 <div class="lbx" id="lbx" role="dialog" aria-label="Foto ampliada" tabindex="-1"><img alt=""><p></p></div>
 <script src="js/nl.js?v=5"></script>
-<script src="js/three.min.js?v=149"></script><script src="js/modelo3d.js?v=2"></script>
+<script src="js/three.min.js?v=149"></script><script src="js/modelo3d.js?v=3"></script>
 </body>
 </html>

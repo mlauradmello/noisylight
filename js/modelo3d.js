@@ -33,14 +33,7 @@ Object.assign(key.shadow.camera,{left:-1400,right:1400,top:1400,bottom:-1400,nea
 key.shadow.bias=-0.0003; key.shadow.normalBias=1.5; key.shadow.radius=3; scene.add(key);
 const rim=new THREE.DirectionalLight(0xffffff,0.9); rim.position.set(-2200,1400,-1600); scene.add(rim);
 const fill=new THREE.DirectionalLight(0xfff0dc,0.35); fill.position.set(-1600,500,2200); scene.add(fill);
-/* sem chão invisível: a sombra fica só na base de madeira. Embaixo dela, uma sombra de contato suave */
-(function(){
-  const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');
-  const g=x.createRadialGradient(128,64,8,128,64,124);g.addColorStop(0,'rgba(5,10,25,.55)');g.addColorStop(.55,'rgba(5,10,25,.22)');g.addColorStop(1,'rgba(5,10,25,0)');
-  x.setTransform(1,0,0,.5,0,32);x.fillStyle=g;x.fillRect(0,-64,256,256);
-  const sh=new THREE.Mesh(new THREE.PlaneGeometry(1500,700),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
-  sh.rotation.x=-Math.PI/2; sh.position.set(300,-27,0); sh.renderOrder=-1; scene.add(sh);
-})();
+/* sem chão: a sombra só aparece em cima da base de madeira, que é a única superfície da cena */
 const root=new THREE.Group(); scene.add(root);
 
 /* ---------- materiais ---------- */
