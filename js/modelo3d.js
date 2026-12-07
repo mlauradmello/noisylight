@@ -323,10 +323,13 @@ const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const alvo=V(80,700,0); let az=-0.55, el=0.1, dist=3150, vel=0, arrasto=null, ocioso=0;
 function cam(){camera.position.set(alvo.x+dist*Math.sin(az)*Math.cos(el),alvo.y+dist*Math.sin(el),alvo.z+dist*Math.cos(az)*Math.cos(el));camera.lookAt(alvo);}
 function tam(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;
-  dist=(w/h<.72)?3400:3150;camera.updateProjectionMatrix();}
+  dist=(w/h<.72)?3400:3150;if(window.nlClose)camera.fov=window.nlClose.fov;camera.updateProjectionMatrix();}
+/* window.nlClose = {pos:[x,y,z], alvo:[x,y,z], fov}: câmera fixa em close, sem girar */
+function camClose(){const c=window.nlClose;camera.position.set(c.pos[0],c.pos[1],c.pos[2]);camera.lookAt(c.alvo[0],c.alvo[1],c.alvo[2]);}
 if('ResizeObserver' in window)new ResizeObserver(tam).observe(host);else addEventListener('resize',tam);tam();
 const cv=renderer.domElement;cv.style.touchAction='pan-y';cv.tabIndex=0;cv.setAttribute('role','img');
 cv.setAttribute('aria-label','Modelo 3D do semáforo NoisyLight: poste preto sobre base de madeira, cabeça com a mão vermelha e o pedestre verde, e a caixa do botão no meio do poste. Use as setas para girar.');
+if(window.nlClose){cv.tabIndex=-1;cv.setAttribute('aria-label','Close do protótipo do semáforo NoisyLight: a cabeça com a mão vermelha e o pedestre verde, e a caixa do botão no poste.');}
 cv.addEventListener('pointerdown',e=>{arrasto={x:e.clientX,y:e.clientY,az,el};cv.setPointerCapture(e.pointerId);host.classList.add('girando');});
 cv.addEventListener('pointermove',e=>{if(!arrasto)return;az=arrasto.az-(e.clientX-arrasto.x)*.008;el=Math.max(-.05,Math.min(.6,arrasto.el+(e.clientY-arrasto.y)*.004));ocioso=0;});
 const solta=()=>{arrasto=null;host.classList.remove('girando');};
@@ -340,7 +343,7 @@ function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;ocioso+=dt;
   if(window.nlFrente&&!arrasto){const d=((-0.42-az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;az+=d*Math.min(1,dt*2.2);ocioso=0;} /* durante a travessia, o semáforo vira de frente */
   else if(!arrasto&&!reduz&&ocioso>1.2)az-=dt*.22;
-  cam();
+  if(window.nlClose)camClose();else cam();
   const ph=((now-t0)/1000)%8, want=(window.nlSinal==null)?(ph<4?[1,0]:[0,1]):(window.nlSinal?[0,1]:[1,0]); /* window.nlSinal: null = ciclo automático; 0 = vermelho; 1 = verde */
   if(lbl){const e=want[0]?0:1;if(e!==estado){estado=e;lbl.textContent=e?'Pode atravessar':'Aguarde';lbl.className=e?'siga':'pare';}}
   for(let i=0;i<2;i++){
