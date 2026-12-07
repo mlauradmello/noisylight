@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>try{if(localStorage.getItem("nl-tema")==="escuro")document.documentElement.dataset.tema="escuro"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>O Problema · NoisyLight</title>
 <meta name="description" content="Como é atravessar hoje no Recife sem enxergar o sinal, e quantos semáforos têm sinal sonoro.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/nl.css?v=5">
+<link rel="stylesheet" href="css/nl.css?v=6">
 <style>
 :root{--primary:var(--noite);--primary-dark:var(--asfalto);--primary-soft:#E2D6BF;--surface:var(--papel);--line:var(--linha);
 --muted:var(--tinta-2);--ink:var(--tinta);--accent:var(--sinal);--accent-ink:var(--noite);--go:var(--siga);--stop:var(--pare);--amber:var(--sinal);
@@ -17,7 +17,7 @@
 .comp .card{padding:var(--e4)}
 .comp h3{font-size:28px;margin:6px 0 var(--e2)}
 .comp .tipo{display:flex;align-items:center;gap:10px;font:600 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sinal-txt)}
-.comp .tipo svg{width:22px;height:22px;color:var(--noite)}
+.comp .tipo svg{width:22px;height:22px;color:var(--tit)}
 @media(max-width:760px){.comp{grid-template-columns:1fr}}
 .dados{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e5);align-items:center}
 .pontos10{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;max-width:460px;margin:var(--e3) 0}
@@ -187,7 +187,7 @@
   <div class="base"><span>NoisyLight · Grupo 15 · CESAR School</span><span>Ilustração do Recife: Pedro Melo</span></div>
 </div></footer>
 <div class="lbx" id="lbx" role="dialog" aria-label="Foto ampliada" tabindex="-1"><img alt=""><p></p></div>
-<script src="js/nl.js?v=5"></script>
+<script src="js/nl.js?v=6"></script>
 <script>
 (function(){var R=document.getElementById('sim-hoje');
 

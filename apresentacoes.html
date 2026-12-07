@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>try{if(localStorage.getItem("nl-tema")==="escuro")document.documentElement.dataset.tema="escuro"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apresentações · NoisyLight</title>
 <meta name="description" content="As apresentações do NoisyLight: a primeira, no Canva, e a apresentação 3D do protótipo físico.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/nl.css?v=5">
+<link rel="stylesheet" href="css/nl.css?v=6">
 <style>
 :root{--primary:var(--noite);--primary-dark:var(--asfalto);--primary-soft:#E2D6BF;--surface:var(--papel);--line:var(--linha);
 --muted:var(--tinta-2);--ink:var(--tinta);--accent:var(--sinal);--accent-ink:var(--noite);--go:var(--siga);--stop:var(--pare);--amber:var(--sinal);
@@ -18,7 +18,7 @@
 .ap .n{font:600 13px var(--f-mono);letter-spacing:.14em;color:var(--sinal-txt);display:block;margin-bottom:10px}
 .ap h2{font-size:clamp(30px,3.8vw,44px);margin:12px 0 var(--e2)}
 .ap .etapas3d{list-style:none;margin:var(--e2) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.ap .etapas3d li{font:600 13px var(--f-tit);padding:6px 12px;border-radius:99px;background:var(--papel);border:1px solid var(--linha);color:var(--noite)}
+.ap .etapas3d li{font:600 13px var(--f-tit);padding:6px 12px;border-radius:99px;background:var(--papel);border:1px solid var(--linha);color:var(--tit)}
 .ap .etapas3d li span{font-family:var(--f-mono);color:var(--sinal-txt);margin-right:6px}
 .tela{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--noite);border:1px solid var(--linha);box-shadow:0 24px 60px rgba(19,36,74,.2)}
 .tela img,.tela iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
@@ -27,7 +27,7 @@
 .tela .play:hover span{transform:scale(1.05)}
 .tela.canva{display:grid;place-items:center;background:var(--noite);isolation:isolate}
 .tela.canva::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--pontos-escuro);background-size:24px 24px}
-.tela.canva .slide{width:62%;aspect-ratio:16/9;border-radius:12px;background:var(--calcada);display:grid;place-items:center;gap:6px;padding:18px;text-align:center;box-shadow:16px 16px 0 rgba(255,132,0,.85)}
+.tela.canva .slide{width:62%;aspect-ratio:16/9;border-radius:12px;background:#EAE0CE;display:grid;place-items:center;gap:6px;padding:18px;text-align:center;box-shadow:16px 16px 0 rgba(255,132,0,.85)}
 .tela.canva .slide img{position:static;width:58px;height:58px}
 .tela.canva .slide b{font:800 clamp(18px,2.4vw,28px) var(--f-tit);color:var(--noite)}
 .dica-ap{margin-top:12px;font-size:14px;color:var(--tinta-2)}
@@ -83,7 +83,7 @@
   <div class="base"><span>NoisyLight · Grupo 15 · CESAR School</span><span>Ilustração do Recife: Pedro Melo</span></div>
 </div></footer>
 <div class="lbx" id="lbx" role="dialog" aria-label="Foto ampliada" tabindex="-1"><img alt=""><p></p></div>
-<script src="js/nl.js?v=5"></script>
+<script src="js/nl.js?v=6"></script>
 <script>
 (function(){var b=document.getElementById('carrega3d');if(!b)return;b.addEventListener('click',function(){
 var t=document.getElementById('tela3d'),f=document.createElement('iframe');f.src='apresentacao-3d/';f.title='Apresentação 3D do protótipo NoisyLight';

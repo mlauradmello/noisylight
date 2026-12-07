@@ -338,9 +338,10 @@ if('IntersectionObserver' in window)new IntersectionObserver(es=>{visivel=es[0].
 let last=performance.now(),t0=last,sig=[1,0];const lbl=document.getElementById('modelo-estado');let estado=-1;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;ocioso+=dt;
-  if(!arrasto&&!reduz&&ocioso>1.2)az-=dt*.22;
+  if(window.nlFrente&&!arrasto){const d=((-0.42-az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;az+=d*Math.min(1,dt*2.2);ocioso=0;} /* durante a travessia, o semáforo vira de frente */
+  else if(!arrasto&&!reduz&&ocioso>1.2)az-=dt*.22;
   cam();
-  const ph=((now-t0)/1000)%8, want=ph<4?[1,0]:[0,1];
+  const ph=((now-t0)/1000)%8, want=(window.nlSinal==null)?(ph<4?[1,0]:[0,1]):(window.nlSinal?[0,1]:[1,0]); /* window.nlSinal: null = ciclo automático; 0 = vermelho; 1 = verde */
   if(lbl){const e=want[0]?0:1;if(e!==estado){estado=e;lbl.textContent=e?'Pode atravessar':'Aguarde';lbl.className=e?'siga':'pare';}}
   for(let i=0;i<2;i++){
     sig[i]+=(want[i]-sig[i])*Math.min(1,dt*7);
