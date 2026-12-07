@@ -26,13 +26,21 @@ const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(30,1,10,30000);
 scene.add(new THREE.HemisphereLight(0xfffaf0,0xc9b99a,0.6));
 const key=new THREE.DirectionalLight(0xfff6ea,1.25);
-key.position.set(1400,2800,1900); key.castShadow=true; key.shadow.mapSize.set(2048,2048);
-Object.assign(key.shadow.camera,{left:-1100,right:1300,top:1600,bottom:-600,near:500,far:6000});
-key.shadow.bias=-0.0004; scene.add(key);
+/* luz principal vindo da esquerda e um pouco da frente: a sombra do poste cai ao longo da base de madeira */
+key.position.set(-1700,3000,650); key.target.position.set(250,0,0); scene.add(key.target);
+key.castShadow=true; key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-1400,right:1400,top:1400,bottom:-1400,near:500,far:7000});
+key.shadow.bias=-0.0003; key.shadow.normalBias=1.5; key.shadow.radius=3; scene.add(key);
 const rim=new THREE.DirectionalLight(0xffffff,0.9); rim.position.set(-2200,1400,-1600); scene.add(rim);
 const fill=new THREE.DirectionalLight(0xfff0dc,0.35); fill.position.set(-1600,500,2200); scene.add(fill);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000),new THREE.ShadowMaterial({opacity:.15}));
-ground.rotation.x=-Math.PI/2; ground.position.y=-25; ground.receiveShadow=true; scene.add(ground);
+/* sem chão invisível: a sombra fica só na base de madeira. Embaixo dela, uma sombra de contato suave */
+(function(){
+  const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');
+  const g=x.createRadialGradient(128,64,8,128,64,124);g.addColorStop(0,'rgba(5,10,25,.55)');g.addColorStop(.55,'rgba(5,10,25,.22)');g.addColorStop(1,'rgba(5,10,25,0)');
+  x.setTransform(1,0,0,.5,0,32);x.fillStyle=g;x.fillRect(0,-64,256,256);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(1500,700),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
+  sh.rotation.x=-Math.PI/2; sh.position.set(300,-27,0); sh.renderOrder=-1; scene.add(sh);
+})();
 const root=new THREE.Group(); scene.add(root);
 
 /* ---------- materiais ---------- */
