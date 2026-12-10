@@ -94,3 +94,35 @@
     alvos.forEach(function(a){ io2.observe(a); });
   }
 })();
+
+/* ===== Rastro da travessia: o mouse vira pedestre (só com mouse/trackpad e sem "reduzir movimento") =====
+   1) piso tátil: os pontos do fundo acendem em laranja perto do mouse (some sobre texto, botões e imagens)
+   2) cada clique solta uma onda de som laranja */
+(function(){
+  if(!window.matchMedia || !matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var camada=document.createElement('div'); camada.className='rastro'; camada.setAttribute('aria-hidden','true');
+  var piso=document.createElement('div'); piso.className='rastro-piso'; camada.appendChild(piso);
+  document.body.appendChild(camada);
+  var CONTEUDO='a,button,input,select,textarea,label,summary,img,video,canvas,iframe,svg,h1,h2,h3,h4,h5,p,li,figcaption,blockquote,pre,code,small,b,strong,em,td,th,[role=button],.btn,.nav,.fala,.sensor';
+  var mx=-999,my=-999,vis=0,alvoVis=0,pedido=false;
+  function sobreConteudo(el){ return !!(el&&el.closest&&el.closest(CONTEUDO)); }
+  function desenha(){
+    pedido=false; vis+=(alvoVis-vis)*.25; if(Math.abs(alvoVis-vis)<.01) vis=alvoVis;
+    var m='radial-gradient(circle 120px at '+mx+'px '+my+'px,#000 0,rgba(0,0,0,.55) 45%,transparent 100%)';
+    piso.style.webkitMaskImage=m; piso.style.maskImage=m; piso.style.opacity=vis.toFixed(3);
+    piso.style.backgroundPosition=(-scrollX%28)+'px '+(-scrollY%28)+'px';
+    if(vis!==alvoVis){ pedido=true; requestAnimationFrame(desenha); }
+  }
+  function pede(){ if(!pedido){ pedido=true; requestAnimationFrame(desenha); } }
+  addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse') return;
+    mx=e.clientX; my=e.clientY; alvoVis=sobreConteudo(e.target)?0:1; pede();
+  },{passive:true});
+  addEventListener('scroll',pede,{passive:true});
+  document.addEventListener('mouseleave',function(){ alvoVis=0; pede(); });
+  addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse') return;
+    var o=document.createElement('i'); o.className='onda-clique'; o.style.left=e.clientX+'px'; o.style.top=e.clientY+'px';
+    camada.appendChild(o); setTimeout(function(){ o.remove(); },750);
+  },{passive:true});
+})();
