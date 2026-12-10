@@ -7,7 +7,7 @@
 <meta name="description" content="As etapas do NoisyLight: pesquisa, ideação, validação, refinamento, modelagem, protótipo, circuito e montagem física.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/nl.css?v=6">
+<link rel="stylesheet" href="css/nl.css?v=9">
 <style>
 :root{--primary:var(--noite);--primary-dark:var(--asfalto);--primary-soft:#E2D6BF;--surface:var(--papel);--line:var(--linha);
 --muted:var(--tinta-2);--ink:var(--tinta);--accent:var(--sinal);--accent-ink:var(--noite);--go:var(--siga);--stop:var(--pare);--amber:var(--sinal);
@@ -32,7 +32,7 @@
  .trilho a span{width:30px;height:30px;font-size:11px}.trilho a small{display:none}}
 .etapa{scroll-margin-top:100px;margin-bottom:var(--e6)}
 .etapa-cab{display:flex;align-items:flex-end;gap:var(--e3);padding-bottom:var(--e3);margin-bottom:var(--e3);border-bottom:2px solid var(--tit);position:relative}
-.etapa-cab .n{font:600 clamp(54px,7vw,88px)/.8 var(--f-mono);color:var(--sinal);letter-spacing:-.04em}
+.etapa-cab .n{font:600 clamp(54px,7vw,88px)/.8 var(--f-mono);color:var(--sinal-txt);letter-spacing:-.04em}
 .etapa-cab h2{font-size:clamp(28px,3.4vw,40px)}
 .etapa-cab .tag{margin-left:auto;align-self:center}
 .etapa-cab p{margin:6px 0 0;color:var(--tinta-2)}
@@ -495,8 +495,8 @@ Responda em formato fixo: nome da ideia, problema/solução, feedback da IA, ver
     <p class="lead">Foi criado um GitHub para repositório para nosso código: <a href="https://github.com/TiagoOEmilio/Noisy-light" target="_blank" rel="noopener">Clique aqui!</a></p>
   </section><section class="chapter" id="sr2-registros" data-emoji="📸" data-label="Registros da montagem">
     <h2><span class="em">📸</span>Registros da montagem física</h2>
-    <p class="lead">Da base de madeira à pintura do poste: as etapas de construção do protótipo físico, na escala 1:4.</p>
-    <div class="gal g4 registros"><figure><img class="zoom" src="img/montagem/registro-01-canaleta-base.jpg" alt="Vista de cima: dois integrantes da equipe abrindo com martelo e formão a canaleta marcada na base de madeira, onde entra a fita de LED" loading="lazy"><figcaption>Abrindo a canaleta da fita de LED na base de madeira</figcaption></figure><figure><img class="zoom" src="img/montagem/registro-02-pecas-mdf.jpg" alt="Peças de MDF cortadas a laser e pintadas de preto sobre a mesa: laterais da cabeça com encaixes de dentes, painel com as duas janelas dos sinais, molduras, ripas do pescoço e a placa com o furo do botão" loading="lazy"><figcaption>Peças de MDF cortadas a laser e pintadas de preto</figcaption></figure><figure><img class="zoom" src="img/montagem/registro-03-base-do-cano.jpg" alt="Base do cano montada em MDF cru sobre a mesa: oito aletas curvas encaixadas em dois anéis, com uma mão apoiada no anel de cima" loading="lazy"><figcaption>Base do cano montada: aletas e anéis encaixados</figcaption></figure><figure><img class="zoom" src="img/montagem/registro-04-pintura-cano.jpg" alt="No laboratório, um integrante segura o cano de PVC em pé sobre a mesa enquanto outro pinta o cano com tinta spray preta" loading="lazy"><figcaption>Pintura do poste de PVC com spray preto</figcaption></figure></div>
+    <p class="lead">Da base de madeira ao teste do circuito: as etapas de construção do protótipo físico, na escala 1:4.</p>
+    <div class="gal g3 registros"><figure><img class="zoom" src="img/montagem/registro-01-canaleta-base.jpg" alt="Vista de cima: dois integrantes da equipe abrindo com martelo e formão a canaleta marcada na base de madeira, onde entra a fita de LED" loading="lazy"><figcaption>Abrindo a canaleta da fita de LED na base de madeira</figcaption></figure><figure><img class="zoom" src="img/montagem/registro-02-pecas-mdf.jpg" alt="Peças de MDF cortadas a laser e pintadas de preto sobre a mesa: laterais da cabeça com encaixes de dentes, painel com as duas janelas dos sinais, molduras, ripas do pescoço e a placa com o furo do botão" loading="lazy"><figcaption>Peças de MDF cortadas a laser e pintadas de preto</figcaption></figure><figure><img class="zoom" src="img/montagem/registro-03-base-do-cano.jpg" alt="Base do cano montada em MDF cru sobre a mesa: oito aletas curvas encaixadas em dois anéis, com uma mão apoiada no anel de cima" loading="lazy"><figcaption>Base do cano montada: aletas e anéis encaixados</figcaption></figure><figure><img class="zoom" src="img/montagem/registro-04-pintura-cano.jpg" alt="No laboratório, um integrante segura o cano de PVC em pé sobre a mesa enquanto outro pinta o cano com tinta spray preta" loading="lazy"><figcaption>Pintura do poste de PVC com spray preto</figcaption></figure><figure><img class="zoom" src="img/montagem/registro-05-circuito.jpg" alt="Dois integrantes da equipe montando o circuito na mesa do laboratório: um aperta um terminal com chave de fenda, a outra prende fios no módulo relé, ao lado do Arduino, da protoboard e da fita de LED" loading="lazy"><figcaption>Montando o circuito: Arduino, protoboard, relé e a fiação da fita de LED</figcaption></figure><figure><img class="zoom" src="img/montagem/registro-06-teste-caixa-botao.jpg" alt="Teste do circuito: um integrante segura a caixa do botão pintada de preto, com os furos do alto-falante e o botão arcade branco, enquanto outro ajusta os fios no Arduino; ao fundo, a fita de LED acesa em verde" loading="lazy"><figcaption>Teste do circuito com a caixa do botão e a fita de LED acesa em verde</figcaption></figure></div>
     <p class="hint">Clique em uma foto para ampliar.</p>
   </section><section class="chapter" id="sr2-pecas" data-emoji="📐" data-label="Peças e arquivos de corte">
     <h2><span class="em">📐</span>Peças e arquivos de corte</h2>
@@ -520,6 +520,12 @@ Responda em formato fixo: nome da ideia, problema/solução, feedback da IA, ver
 </section></div>
 </div>
 <nav class="wrap proxima" aria-label="Continuar navegando"><a href="solucao.html"><small>← 03 · Anterior</small><b>A Solução</b></a><a class="dir" href="projeto.html"><small>Próxima · 05 →</small><b>Projeto e Equipe</b></a></nav>
+<section class="secao escuro eq-faixa" aria-labelledby="t-quem"><div class="wrap">
+  <div class="eqf-txt"><p class="olho">Grupo 15 · CESAR School</p><h2 id="t-quem">Quem faz o NoisyLight</h2>
+    <p>Nove estudantes de Design e Ciência da Computação, com orientação da Profa. Renatta Nigro. Veja o e-mail e o Slack de cada um.</p>
+    <a class="btn sinal" href="projeto.html#equipe">Conheça a equipe →</a></div>
+  <a class="eqf-fotos" href="projeto.html#equipe" aria-label="Conheça a equipe: Bernardo, Francisco, Gustavo, Lucas, Maria Laura, Mariana, Matheus, Nícolas, Tiago"><ul><li><i class="av"><img src="img/equipe/01.jpg?v=2" alt="" loading="lazy"></i><span>Bernardo</span></li><li><i class="av"><img src="img/equipe/02.jpg?v=2" alt="" loading="lazy"></i><span>Francisco</span></li><li><i class="av"><img src="img/equipe/03.jpg?v=2" alt="" loading="lazy"></i><span>Gustavo</span></li><li><i class="av"><img src="img/equipe/04.jpg?v=2" alt="" loading="lazy"></i><span>Lucas</span></li><li><i class="av"><img src="img/equipe/05.jpg?v=2" alt="" loading="lazy"></i><span>Maria Laura</span></li><li><i class="av"><img src="img/equipe/06.jpg?v=2" alt="" loading="lazy"></i><span>Mariana</span></li><li><i class="av"><img src="img/equipe/07.jpg?v=2" alt="" loading="lazy"></i><span>Matheus</span></li><li><i class="av"><img src="img/equipe/08.jpg?v=2" alt="" loading="lazy"></i><span>Nícolas</span></li><li><i class="av"><img src="img/equipe/09.jpg" alt="" loading="lazy"></i><span>Tiago</span></li></ul></a>
+</div></section>
 </main>
 <footer class="rodape"><div class="wrap">
   <div><a class="marca" href="index.html" style="margin-bottom:16px"><img src="img/logo.png" alt=""><span>Noisy<i>Light</i></span></a>

@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--sinal);outline-offset:3px;border-radius:8px}
 .escuro :focus-visible,.nav :focus-visible{outline-color:var(--ambar)}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pular{position:absolute;left:12px;top:-60px;z-index:200;background:var(--sinal);color:var(--tit);font:700 15px var(--f-tit);padding:10px 16px;border-radius:99px;text-decoration:none;transition:top .15s}
+.pular{position:absolute;left:12px;top:-60px;z-index:200;background:var(--sinal);color:#13244A;font:700 15px var(--f-tit);padding:10px 16px;border-radius:99px;text-decoration:none;transition:top .15s}
 .pular:focus{top:12px}
 .wrap{max-width:var(--larg);margin:0 auto;padding:0 var(--e3)}
 @media(max-width:600px){.wrap{padding:0 18px}body{font-size:16.5px}}
@@ -99,7 +99,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .capa h1{color:#fff;font-weight:800;font-size:clamp(38px,6.4vw,72px);letter-spacing:-.03em;max-width:16ch}
 .capa h1 em{font-style:normal;color:var(--sinal)}
 .capa .lead{color:rgba(234,224,206,.88);margin-top:var(--e3)}
-.capa .num{position:absolute;right:var(--e3);top:var(--e5);font:600 13px/1 var(--f-mono);letter-spacing:.14em;color:rgba(234,224,206,.55)}
+.capa .num{position:absolute;right:var(--e3);top:var(--e5);font:600 13px/1 var(--f-mono);letter-spacing:.14em;color:rgba(234,224,206,.72)}
 .zebra{position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,rgba(234,224,206,.9) 0 40px,transparent 40px 68px);opacity:.9}
 .zebra.clara{background:repeating-linear-gradient(90deg,var(--noite) 0 40px,transparent 40px 68px);opacity:.9}
 /* anéis de som */
@@ -245,3 +245,35 @@ html[data-tema="escuro"] .nav{background:rgba(6,13,32,.96)}
 html[data-tema="escuro"] .tema .lua{display:none}html[data-tema="escuro"] .tema .sol{display:block}
 html[data-tema="escuro"] #equipe .chip[aria-pressed=true],html[data-tema="escuro"] #licoes .chip[aria-pressed=true],
 html[data-tema="escuro"] #teste .publico button[aria-pressed=true],html[data-tema="escuro"] #para-quem .publico button[aria-pressed=true]{background:var(--sinal);border-color:var(--sinal);color:#13244A}
+
+/* ---- modo escuro: superfícies que eram creme ou brancas fixas ---- */
+html[data-tema="escuro"]{--primary-soft:#26396A;--creme2:#26396A}
+html[data-tema="escuro"] #etapas .arq{background:var(--papel)}
+html[data-tema="escuro"] #etapas .arq .baixar{border-color:rgba(244,237,224,.55)}
+html[data-tema="escuro"] #etapas pre.prompt{background:#0B1631;color:var(--tinta)}
+html[data-tema="escuro"] #etapas .press{background:#22355F;border-color:var(--linha);color:var(--tit)}
+html[data-tema="escuro"] .metodo .chips a:hover{background:rgba(244,237,224,.1)}
+html[data-tema="escuro"] .filtros input{background:var(--papel);color:var(--tinta)}
+html[data-tema="escuro"] .filtros input::placeholder{color:var(--tinta-2)}
+html[data-tema="escuro"] .mat[data-t=codigo] .tp{background:#33487A;color:#fff}
+/* números dentro de filtros e chips marcados (fundo laranja): sempre escuros */
+html[data-tema="escuro"] .filtros button[aria-pressed=true] small,html[data-tema="escuro"] #licoes .chip[aria-pressed=true] small,html[data-tema="escuro"] .chip[aria-pressed=true] small{color:#13244A;opacity:.85}
+
+/* a linha laranja pequena sobre o azul da abertura usa o laranja vivo nos dois modos */
+.capa .olho{color:var(--sinal)}
+
+/* faixa "Quem faz o NoisyLight": em todas as páginas, depois de "Próxima" e antes do rodapé */
+.eq-faixa .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eqf-txt h2{margin:6px 0 12px;font-size:clamp(28px,3.4vw,42px);line-height:1.1}
+.eqf-txt p{margin:0 0 20px;max-width:46ch}
+.eqf-fotos{text-decoration:none;display:block}
+.eqf-fotos ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px 10px}
+.eqf-fotos li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.eqf-fotos li:nth-child(6){grid-column-start:1}
+.eqf-fotos .av{display:block;width:100%;max-width:96px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid rgba(234,224,206,.25);transition:transform .2s,border-color .2s}
+.eqf-fotos .av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.45);transform-origin:50% 28%;display:block}
+.eqf-fotos span{font:600 13px/1.2 var(--f-tit);color:var(--creme-txt,#EAE0CE)}
+.eqf-fotos:hover .av,.eqf-fotos:focus-visible .av{border-color:var(--sinal)}
+.eqf-fotos li:hover .av{transform:translateY(-4px)}
+@media(max-width:820px){.eq-faixa .wrap{grid-template-columns:1fr}.eqf-fotos ul{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:480px){.eqf-fotos ul{grid-template-columns:repeat(3,1fr)}.eqf-fotos li:nth-child(6){grid-column-start:auto}}
