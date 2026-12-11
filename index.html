@@ -107,6 +107,37 @@
   .dica-som{display:none}
 }
 @media(max-width:480px){.fala{font-size:15px;padding:10px 14px}.sensor b{font-size:18px}.som-h1 span,.som-h1 em{white-space:normal}}
+/* ===== Tour 3D: closes do protótipo guiados pela rolagem ===== */
+.tour{position:relative;padding:var(--e6) 0 var(--e5)}
+.tour-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px)}
+.tour-passos{position:relative;z-index:2}
+.tour-passo{min-height:88vh;display:flex;align-items:center}
+.tour-passo:first-child{min-height:70vh}
+.tour-card{max-width:440px;background:var(--papel);border:1px solid var(--linha);border-radius:var(--raio);padding:var(--e3) var(--e3) calc(var(--e3) + 2px);opacity:.42;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease,border-color .45s}
+.tour-passo.ativo .tour-card{opacity:1;transform:none;border-color:var(--sinal)}
+.tour-card h2{font-size:clamp(28px,3.4vw,40px);margin:6px 0 12px}
+.tour-card h3{font-size:24px;margin:8px 0 10px}
+.tour-card p{margin:0 0 10px;color:var(--tinta-2)}
+.tour-card p:last-child{margin-bottom:0}
+.tour-n{display:inline-block;font:600 12.5px/1 var(--f-mono);letter-spacing:.12em;color:var(--sinal-txt)}
+.tour-palco{position:sticky;top:68px;height:calc(100vh - 68px);min-height:440px;align-self:start;z-index:1}
+.tour-3d{position:absolute;inset:0}
+.tour-3d canvas{display:block;width:100%!important;height:100%!important}
+.tour-palco::before{content:"";position:absolute;inset:8% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none}
+html[data-tema="escuro"] .tour-palco::before{background:radial-gradient(closest-side,rgba(234,224,206,.2),rgba(234,224,206,0))}
+.tour-pontos{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.tour-pontos li{width:8px;height:8px;border-radius:50%;background:var(--linha);transition:background .3s,transform .3s}
+.tour-pontos li.ativo{background:var(--sinal);transform:scale(1.4)}
+.tour-rotulo{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);margin:0;white-space:nowrap;font:600 12.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-2);background:var(--papel);border:1px solid var(--linha);border-radius:99px;padding:8px 14px}
+@media(max-width:860px){
+  .tour-grade{grid-template-columns:1fr}
+  .tour-palco{grid-row:1;height:56vh;min-height:320px;z-index:3;background:var(--calcada) var(--pontos-claro);background-size:24px 24px;border-bottom:1px solid var(--linha)}
+  .tour-passos{grid-row:2}
+  .tour-passo,.tour-passo:first-child{min-height:72vh;align-items:flex-start}
+  .tour-card{max-width:none;opacity:.9}
+  .tour-palco::before{inset:6% 10%}
+  .tour-pontos{display:none}
+}
 </style>
 </head>
 <body data-p="inicio">
@@ -136,6 +167,21 @@
   </div>
   <p class="dica-som" aria-hidden="true">Passe o mouse no espectro: o ruído sobe e a voz acompanha</p>
 </header>
+
+<section class="tour" id="tour" aria-labelledby="t-tour"><div class="wrap tour-grade">
+  <div class="tour-passos">
+    <div class="tour-passo" data-shot="0"><div class="tour-card"><p class="olho">O protótipo de perto</p><h2 id="t-tour">Role a página e veja cada parte do semáforo</h2><p>Modelo 3D do protótipo físico na escala 1:4: poste de PVC com 1,30 m, cabeça e caixa do botão em MDF cortado a laser.</p></div></div>
+    <div class="tour-passo" data-shot="1"><div class="tour-card"><span class="tour-n">01 · Ver</span><h3>Sinais que acendem por inteiro</h3><p>A mão vermelha e o pedestre verde ficam na frente da cabeça. Atrás de cada grade há uma fita de LED com um difusor quadrado, que espalha a luz por toda a janela e deixa o sinal forte e uniforme.</p></div></div>
+    <div class="tour-passo" data-shot="2"><div class="tour-card"><span class="tour-n">02 · Ouvir e tocar</span><h3>Botão, voz e vibração</h3><p>No meio do poste fica a caixa do botão. Ao apertar o botão arcade, a voz diz o estado do sinal e o motor de vibração, logo acima do botão, faz a mão sentir o aviso.</p><p>A voz sai pelas caixinhas de som, com o volume ajustado ao barulho da rua medido pelo sensor de ruído.</p></div></div>
+    <div class="tour-passo" data-shot="3"><div class="tour-card"><span class="tour-n">03 · No chão</span><h3>Luz no chão</h3><p>Uma fita de LED embutida na base acende verde quando pode atravessar e vermelha quando é preciso esperar. É um aviso a mais para quem tem baixa visão.</p></div></div>
+    <div class="tour-passo" data-shot="4"><div class="tour-card"><span class="tour-n">Do modelo ao protótipo</span><h3>Montado peça por peça</h3><p>Cada parte foi modelada, cortada a laser, pintada e montada pela equipe.</p><p><a class="btn" href="desenvolvimento.html#e8">Veja a montagem física →</a></p></div></div>
+  </div>
+  <div class="tour-palco" aria-hidden="true">
+    <div class="tour-3d" data-tour3d></div>
+    <ol class="tour-pontos"><li></li><li></li><li></li><li></li><li></li></ol>
+    <p class="tour-rotulo">Protótipo · escala 1:4</p>
+  </div>
+</div></section>
 
 <section class="secao sentidos" aria-labelledby="t-sentidos"><div class="wrap">
   <div class="cab surge"><div><p class="olho">Como o NoisyLight se comunica</p><h2 id="t-sentidos">Uma travessia que se ouve, se toca e se vê</h2></div>
@@ -281,6 +327,35 @@ window.nlClose={pos:[900,600,1900],alvo:[40,880,0],fov:28}; /* close no protóti
 })();
 </script>
 <script src="js/nl.js?v=7"></script>
-<script src="js/three.min.js?v=149"></script><script src="js/modelo3d.js?v=7"></script>
+<script>
+/* Tour 3D: cada passo leva a câmera para um close do protótipo */
+(function(){
+  var host=document.querySelector('[data-tour3d]'); if(!host) return;
+  var passos=[].slice.call(document.querySelectorAll('.tour-passo')), pontos=[].slice.call(document.querySelectorAll('.tour-pontos li')), rot=document.querySelector('.tour-rotulo');
+  var SHOTS=[
+    {pos:[1350,1050,3050],alvo:[190,640,0],fov:30,sinal:null,r:'Protótipo · escala 1:4'},
+    {pos:[560,1320,1060],alvo:[50,1170,20],fov:27,sinal:null,r:'Cabeça · sinais de LED'},
+    {pos:[520,720,980],alvo:[30,580,50],fov:27,sinal:0,r:'Caixa do botão'},
+    {pos:[1300,760,1750],alvo:[470,40,0],fov:28,sinal:1,r:'Base · LED no chão'},
+    {pos:[-1250,850,2900],alvo:[160,640,0],fov:30,sinal:null,r:'Protótipo · escala 1:4'}
+  ];
+  var atual=-1;
+  function vai(i){
+    if(i===atual) return; atual=i; var s=SHOTS[i];
+    Object.assign(host.nl,{pos:s.pos,alvo:s.alvo,fov:s.fov,sinal:s.sinal});
+    passos.forEach(function(p,k){p.classList.toggle('ativo',k===i);});
+    pontos.forEach(function(p,k){p.classList.toggle('ativo',k===i);});
+    if(rot) rot.textContent=s.r;
+  }
+  function mede(){
+    var lim=innerHeight*(innerWidth<=860?0.82:0.58), i=0;
+    passos.forEach(function(p,k){ if(p.querySelector('.tour-card').getBoundingClientRect().top<lim) i=k; });
+    vai(i);
+  }
+  host.nl={pos:SHOTS[0].pos,alvo:SHOTS[0].alvo,fov:SHOTS[0].fov,sinal:null};
+  addEventListener('scroll',mede,{passive:true}); addEventListener('resize',mede); mede();
+})();
+</script>
+<script src="js/three.min.js?v=149"></script><script src="js/modelo3d.js?v=8"></script>
 </body>
 </html>
