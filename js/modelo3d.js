@@ -1,12 +1,8 @@
 /* NoisyLight · modelo 3D do semáforo (mesma modelagem da apresentação) */
 (function(){
 "use strict";
-/* #modelo3d = modelo da abertura; [data-tour3d] = closes guiados pela rolagem (host.nl = {pos,alvo,fov,sinal}) */
-const hosts=document.querySelectorAll('#modelo3d,[data-tour3d]');
-if(!hosts.length||!window.THREE)return;
-hosts.forEach(iniciar);
-function iniciar(host){
-const tour=host.hasAttribute('data-tour3d')?(host.nl=host.nl||{pos:[1500,900,3200],alvo:[150,650,0],fov:30,sinal:null}):null;
+const host=document.getElementById('modelo3d');
+if(!host||!window.THREE)return;
 try{
 const $=s=>document.querySelector(s);
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -325,37 +321,30 @@ anchor("cut",rIn,-14,BOXY+BH-60,50);
 /* ---------- visualizador do site: girar, sinal alternando ---------- */
 const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const alvo=V(80,700,0); let az=-0.55, el=0.1, dist=3150, vel=0, arrasto=null, ocioso=0;
-const tv=tour?{pos:V(...tour.pos),alvo:V(...tour.alvo),fov:tour.fov}:null; /* câmera atual do tour, segue o alvo com suavidade */
-function camTour(dt){const k=(reduz||dt<0)?1:1-Math.exp(-dt*3.2);
-  tv.pos.lerp(V(...tour.pos),k);tv.alvo.lerp(V(...tour.alvo),k);const f=tv.fov+(tour.fov-tv.fov)*k;
-  if(Math.abs(f-camera.fov)>.01){tv.fov=f;camera.fov=f;camera.updateProjectionMatrix();}
-  camera.position.copy(tv.pos);camera.lookAt(tv.alvo);}
 function cam(){camera.position.set(alvo.x+dist*Math.sin(az)*Math.cos(el),alvo.y+dist*Math.sin(el),alvo.z+dist*Math.cos(az)*Math.cos(el));camera.lookAt(alvo);}
 function tam(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;
-  dist=(w/h<.72)?3400:3150;if(tour)camera.fov=tv.fov;else if(window.nlClose)camera.fov=window.nlClose.fov;camera.updateProjectionMatrix();}
+  dist=(w/h<.72)?3400:3150;if(window.nlClose)camera.fov=window.nlClose.fov;camera.updateProjectionMatrix();}
 /* window.nlClose = {pos:[x,y,z], alvo:[x,y,z], fov}: câmera fixa em close, sem girar */
 function camClose(){const c=window.nlClose;camera.position.set(c.pos[0],c.pos[1],c.pos[2]);camera.lookAt(c.alvo[0],c.alvo[1],c.alvo[2]);}
 if('ResizeObserver' in window)new ResizeObserver(tam).observe(host);else addEventListener('resize',tam);tam();
 const cv=renderer.domElement;cv.style.touchAction='pan-y';cv.tabIndex=0;cv.setAttribute('role','img');
 cv.setAttribute('aria-label','Modelo 3D do semáforo NoisyLight: poste preto sobre base de madeira, cabeça com a mão vermelha e o pedestre verde, e a caixa do botão no meio do poste. Use as setas para girar.');
-if(tour){cv.tabIndex=-1;cv.setAttribute('aria-hidden','true');cv.removeAttribute('role');host.style.cursor='default';}
-else if(window.nlClose){cv.tabIndex=-1;cv.setAttribute('aria-label','Close do protótipo do semáforo NoisyLight: a cabeça com a mão vermelha e o pedestre verde, e a caixa do botão no poste.');}
-if(!tour)cv.addEventListener('pointerdown',e=>{arrasto={x:e.clientX,y:e.clientY,az,el};cv.setPointerCapture(e.pointerId);host.classList.add('girando');});
+if(window.nlClose){cv.tabIndex=-1;cv.setAttribute('aria-label','Close do protótipo do semáforo NoisyLight: a cabeça com a mão vermelha e o pedestre verde, e a caixa do botão no poste.');}
+cv.addEventListener('pointerdown',e=>{arrasto={x:e.clientX,y:e.clientY,az,el};cv.setPointerCapture(e.pointerId);host.classList.add('girando');});
 cv.addEventListener('pointermove',e=>{if(!arrasto)return;az=arrasto.az-(e.clientX-arrasto.x)*.008;el=Math.max(-.05,Math.min(.6,arrasto.el+(e.clientY-arrasto.y)*.004));ocioso=0;});
 const solta=()=>{arrasto=null;host.classList.remove('girando');};
 cv.addEventListener('pointerup',solta);cv.addEventListener('pointercancel',solta);
-if(!tour)cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){az+=.25;e.preventDefault();}if(e.key==='ArrowRight'){az-=.25;e.preventDefault();}
+cv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){az+=.25;e.preventDefault();}if(e.key==='ArrowRight'){az-=.25;e.preventDefault();}
   if(e.key==='ArrowUp'){el=Math.min(.6,el+.08);e.preventDefault();}if(e.key==='ArrowDown'){el=Math.max(-.05,el-.08);e.preventDefault();}ocioso=0;});
 let visivel=true;
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{visivel=es[0].isIntersecting;if(visivel)requestAnimationFrame(frame);}).observe(host);
-let last=performance.now(),t0=last,sig=[1,0];const lbl=tour?null:document.getElementById('modelo-estado');let estado=-1;
+let last=performance.now(),t0=last,sig=[1,0];const lbl=document.getElementById('modelo-estado');let estado=-1;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;ocioso+=dt;
-  if(tour){/* nada: a câmera do tour não gira sozinha */}
-  else if(window.nlFrente&&!arrasto){const d=((-0.42-az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;az+=d*Math.min(1,dt*2.2);ocioso=0;} /* durante a travessia, o semáforo vira de frente */
+  if(window.nlFrente&&!arrasto){const d=((-0.42-az)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;az+=d*Math.min(1,dt*2.2);ocioso=0;} /* durante a travessia, o semáforo vira de frente */
   else if(!arrasto&&!reduz&&ocioso>1.2)az-=dt*.22;
-  if(tour)camTour(dt);else if(window.nlClose)camClose();else cam();
-  const ph=((now-t0)/1000)%8, sn=tour?tour.sinal:window.nlSinal, want=(sn==null)?(ph<4?[1,0]:[0,1]):(sn?[0,1]:[1,0]); /* window.nlSinal: null = ciclo automático; 0 = vermelho; 1 = verde */
+  if(window.nlClose)camClose();else cam();
+  const ph=((now-t0)/1000)%8, want=(window.nlSinal==null)?(ph<4?[1,0]:[0,1]):(window.nlSinal?[0,1]:[1,0]); /* window.nlSinal: null = ciclo automático; 0 = vermelho; 1 = verde */
   if(lbl){const e=want[0]?0:1;if(e!==estado){estado=e;lbl.textContent=e?'Pode atravessar':'Aguarde';lbl.className=e?'siga':'pare';}}
   for(let i=0;i<2;i++){
     sig[i]+=(want[i]-sig[i])*Math.min(1,dt*7);
@@ -373,5 +362,4 @@ host.classList.add('pronto');
 requestAnimationFrame(frame);
 
 }catch(err){host.classList.add('sem3d');console.warn(err);}
-}
 })();
